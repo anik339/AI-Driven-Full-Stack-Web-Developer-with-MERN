@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/items",
+  "expected": {
+    "limit": 10
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

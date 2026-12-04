@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/old",
+  "expected": "",
+  "body": null,
+  "headers": {},
+  "status": 302,
+  "response_headers": {
+    "location": "/new"
+  }
+}

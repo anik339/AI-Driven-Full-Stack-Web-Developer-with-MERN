@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "/welcome",
+  "expected": "<h1>Welcome</h1>",
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

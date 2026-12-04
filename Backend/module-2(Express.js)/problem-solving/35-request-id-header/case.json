@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/request-id",
+  "expected": {
+    "requestId": "demo-123"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

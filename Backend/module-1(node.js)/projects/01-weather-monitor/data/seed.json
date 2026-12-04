@@ -1,0 +1,17 @@
+{
+  "stations": [
+    {
+      "id": "st-1",
+      "name": "Dhaka Central",
+      "city": "Dhaka",
+      "thresholdC": 35
+    },
+    {
+      "id": "st-2",
+      "name": "Chattogram Port",
+      "city": "Chattogram",
+      "thresholdC": 34
+    }
+  ],
+  "readings": []
+}

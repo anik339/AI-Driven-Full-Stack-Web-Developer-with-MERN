@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Hello</title>
+    </head>
+    <body>
+        <h1>Hello World</h1>
+        <div>
+            <div id="one">Div One</div>
+            <p>Paragraph</p>
+            <div>
+                <h3>Div Two</h3>
+            </div>
+        </div>
+        <p>d    adas</p>
+        <h2>Heading</h2>
+        <div>Random div</div>
+    </body>
+    <script>
+        const width = window.innerWidth;
+        const one = document.getElementById('one');
+        console.log(one, width);
+
+        one.addEventListener('click',() => {
+            const newDiv = document.createElement('div');
+            const secondDiv = document.createElement('div');
+            secondDiv.textContent = 'Second Div';
+            newDiv.textContent = 'New Div';
+            one.appendChild(newDiv);
+        })
+
+        const two = document.querySelectorAll('div');
+        console.log(two);
+    </script>
+</html>

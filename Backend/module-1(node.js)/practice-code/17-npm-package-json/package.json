@@ -1,0 +1,9 @@
+{
+  "name": "lesson-17-npm-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js"
+  }
+}

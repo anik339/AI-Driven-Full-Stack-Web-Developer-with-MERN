@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/orders/abc",
+  "expected": {
+    "error": "Positive integer id required"
+  },
+  "body": null,
+  "headers": {},
+  "status": 400,
+  "response_headers": {}
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Monitoring & Alerts API</title><style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f7fb;color:#1c2938}*{box-sizing:border-box}
+body{margin:0}.wrap{max-width:1050px;margin:auto;padding:28px 20px}header{background:#17273b;color:white;padding:34px 0}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,35px)}header p{color:#c1d1e4;margin:0}
+.badge{display:inline-block;background:#e6f4ec;color:#197146;padding:7px 12px;border-radius:30px;font-size:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:20px;margin-top:25px}.panel{background:white;border:1px solid #dce3ea;box-shadow:0 3px 14px #1a33400c;border-radius:14px;padding:22px}h2{margin-top:0;font-size:19px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}input{width:100%;padding:11px;border:1px solid #b6c3d3;border-radius:8px;font:inherit}
+button{background:#1e63d8;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;margin-top:16px;font-weight:700}
+button:hover{background:#154db0}.item{border-bottom:1px solid #e6ebf1;padding:14px 0}.item:last-child{border-bottom:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#28415d;font-size:13px;margin:8px 0}
+#message{min-height:28px;margin-top:12px;font-size:14px}.error{color:#c53030}.success{color:#087e5d}
+@media(max-width:750px){.grid{grid-template-columns:1fr}}.muted{color:#5e6c7e;font-size:13px}
+</style></head><body>
+<header><div class="wrap"><span class="badge">NODE.JS • LOCAL LEARNING DEMO</span><h1>Weather Monitoring & Alerts API</h1><p>Weather stations, readings, threshold-based alerts; no external weather API or fake live-forecast claims.</p></div></header>
+<main class="wrap"><div class="grid"><section class="panel"><h2>Record a weather reading</h2><form id="form"></form><div id="message" role="status"></div><p class="muted">Data is saved locally in <code>data/db.json</code>. Demo only: no sign-in or public deployment security.</p></section>
+<section class="panel"><h2>Records / /api/stations</h2><p class="muted" id="summary">Loading…</p><div id="list">Loading records…</div><button id="refresh" type="button">Refresh</button></section></div>
+<section class="panel" style="margin-top:20px"><h2>API Explorer</h2><p class="muted">GET <code>/health</code> for status, GET <code>/api/stations</code> for records, GET <code>/api/summary</code> for statistics. Open DevTools → Network to see each request.</p><pre id="result">Submit the form to inspect the API response.</pre></section></main>
+<script>
+// This browser script uses Fetch API; server handles validation and persistence.
+const schema={"title": "Record a weather reading", "endpoint": "/api/readings", "fields": [["stationId", "Station ID", "st-1"], ["temperature", "Temperature (°C)", "36"], ["humidity", "Humidity (%)", "65"]]};
+const listEndpoint="/api/stations";
+const form=document.getElementById('form');
+const info=document.getElementById('message');
+const list=document.getElementById('list');
+const summary=document.getElementById('summary');
+for(const field of schema.fields){
+ const label=document.createElement('label');label.textContent=field[1];
+ const input=document.createElement('input');input.name=field[0];input.value=field[2];input.required=true;
+ form.append(label,input);
+}
+const submit=document.createElement('button');submit.type='submit';submit.textContent='Save record';form.append(submit);
+// textContent avoids inserting API data as unsafe HTML.
+function show(value){document.getElementById('result').textContent=JSON.stringify(value,null,2);}
+async function refresh(){
+ try{
+  const [records,stats]=await Promise.all([fetch(listEndpoint),fetch('/api/summary')]);
+  const dataset=await records.json();const metrics=await stats.json();
+  summary.textContent=JSON.stringify(metrics);
+  list.replaceChildren();
+  for(const item of dataset.items||[]){const div=document.createElement('div');div.className='item';const pre=document.createElement('pre');pre.textContent=JSON.stringify(item,null,2);div.append(pre);list.append(div);}
+  if(!dataset.items?.length)list.textContent='No records yet. Use the form to create one.';
+ }catch(err){list.textContent='Could not load: '+err.message;}
+}
+form.addEventListener('submit',async(event)=>{
+ event.preventDefault();const data=Object.fromEntries(new FormData(form));
+ for(const key of ['temperature','humidity','quantity'])if(key in data)data[key]=Number(data[key]);
+ try{
+  const response=await fetch(schema.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const body=await response.json();show({httpStatus:response.status,response:body});
+  info.textContent=response.ok?'Saved successfully!':(body.error||'Request failed');info.className=response.ok?'success':'error';
+  await refresh();
+ }catch(err){info.textContent=err.message;info.className='error';}
+});
+document.getElementById('refresh').addEventListener('click',refresh);
+refresh();
+</script></body></html>

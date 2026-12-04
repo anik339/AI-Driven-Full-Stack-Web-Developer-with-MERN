@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "url": "/products?category=tech",
+  "expected": [
+    {
+      "name": "Mouse",
+      "category": "tech"
+    }
+  ],
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

@@ -1,0 +1,17 @@
+{
+  "products": [
+    {
+      "id": "p-1",
+      "name": "Node.js Handbook",
+      "priceCents": 1899,
+      "stock": 25
+    },
+    {
+      "id": "p-2",
+      "name": "Developer Notebook",
+      "priceCents": 999,
+      "stock": 30
+    }
+  ],
+  "orders": []
+}

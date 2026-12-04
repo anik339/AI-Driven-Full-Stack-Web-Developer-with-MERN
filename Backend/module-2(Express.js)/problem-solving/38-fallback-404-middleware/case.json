@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/not-a-route",
+  "expected": {
+    "error": "Unknown endpoint"
+  },
+  "body": null,
+  "headers": {},
+  "status": 404,
+  "response_headers": {}
+}

@@ -1,0 +1,14 @@
+{
+  "method": "GET",
+  "url": "/api/teams",
+  "expected": [
+    {
+      "id": 1,
+      "name": "Dev"
+    }
+  ],
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

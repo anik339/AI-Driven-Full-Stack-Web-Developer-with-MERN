@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/scores?order=desc",
+  "expected": [
+    12,
+    8,
+    3
+  ],
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

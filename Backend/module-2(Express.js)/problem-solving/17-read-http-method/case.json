@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "url": "/method",
+  "expected": {
+    "method": "POST"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

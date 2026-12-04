@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/secure",
+  "expected": {
+    "secureHeaders": true
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {
+    "x-content-type-options": "nosniff"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/missing",
+  "expected": {
+    "error": "Missing record"
+  },
+  "body": null,
+  "headers": {},
+  "status": 404,
+  "response_headers": {}
+}

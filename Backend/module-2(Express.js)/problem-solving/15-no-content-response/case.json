@@ -1,0 +1,9 @@
+{
+  "method": "DELETE",
+  "url": "/cache",
+  "expected": "",
+  "body": null,
+  "headers": {},
+  "status": 204,
+  "response_headers": {}
+}

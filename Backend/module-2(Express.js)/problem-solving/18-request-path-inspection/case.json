@@ -1,0 +1,12 @@
+{
+  "method": "GET",
+  "url": "/path?a=2",
+  "expected": {
+    "path": "/path",
+    "query": "2"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

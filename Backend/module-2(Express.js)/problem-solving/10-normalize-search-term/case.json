@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/search?q=%20NODE%20",
+  "expected": {
+    "q": "node"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

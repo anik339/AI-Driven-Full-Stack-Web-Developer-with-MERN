@@ -1,0 +1,10 @@
+{
+  "name": "05-inventory-store",
+  "private": true,
+  "type": "commonjs",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

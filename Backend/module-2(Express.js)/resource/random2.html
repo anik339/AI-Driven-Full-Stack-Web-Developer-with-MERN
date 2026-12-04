@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Hello</title>
+    </head>
+    <body>
+        <form onsubmit="handleSubmit(event)">
+            <input name="username" placeholder="Enter your name">
+            <input name="email" placeholder="Enter your email">
+            <input type="submit" value="Submit">
+        </form>
+    </body>
+    <script>
+        function handleSubmit(e){
+            e.preventDefault();
+            alert(e.target.email.value);
+            // api call
+        }
+    </script>
+</html>

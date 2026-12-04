@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/invalid",
+  "expected": {
+    "error": "Invalid input"
+  },
+  "body": null,
+  "headers": {},
+  "status": 400,
+  "response_headers": {}
+}

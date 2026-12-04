@@ -1,0 +1,26 @@
+{
+  "list": "/api/appointments",
+  "label": "Appointments",
+  "fields": [
+    [
+      "customer",
+      "Customer",
+      "text",
+      "Asha"
+    ],
+    [
+      "serviceId",
+      "Service ID",
+      "number",
+      "1"
+    ],
+    [
+      "startsAt",
+      "Start time (UTC ISO or local datetime)",
+      "datetime-local",
+      ""
+    ]
+  ],
+  "submit": "/api/appointments",
+  "secondary": "/api/services"
+}

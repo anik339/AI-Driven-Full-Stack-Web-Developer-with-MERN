@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "url": "/tasks/2",
+  "expected": {
+    "id": 2,
+    "status": "done"
+  },
+  "body": {
+    "status": "done"
+  },
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

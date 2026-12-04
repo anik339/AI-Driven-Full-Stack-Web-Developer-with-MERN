@@ -1,0 +1,13 @@
+{
+  "method": "PATCH",
+  "url": "/shipments/3",
+  "expected": {
+    "status": "shipped"
+  },
+  "body": {
+    "status": "shipped"
+  },
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "url": "/assets/hello.txt",
+  "expected": "Hello static route!",
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/users/7",
+  "expected": {
+    "userId": "7"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

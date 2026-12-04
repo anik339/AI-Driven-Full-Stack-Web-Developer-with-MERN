@@ -1,0 +1,26 @@
+{
+  "list": "/api/articles",
+  "label": "Articles",
+  "fields": [
+    [
+      "title",
+      "Article title",
+      "text",
+      "Intro to Express"
+    ],
+    [
+      "body",
+      "Article content",
+      "text",
+      "Express is a Node.js backend framework."
+    ],
+    [
+      "tags",
+      "Tags (comma separated)",
+      "text",
+      "express,node"
+    ]
+  ],
+  "submit": "/api/articles",
+  "ask": true
+}

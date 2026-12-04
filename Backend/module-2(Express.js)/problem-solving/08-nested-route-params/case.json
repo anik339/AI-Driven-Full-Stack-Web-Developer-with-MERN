@@ -1,0 +1,12 @@
+{
+  "method": "GET",
+  "url": "/teams/3/members/9",
+  "expected": {
+    "team": "3",
+    "member": "9"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

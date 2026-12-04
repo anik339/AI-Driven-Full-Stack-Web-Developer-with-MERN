@@ -1,0 +1,14 @@
+{
+  "method": "PATCH",
+  "url": "/tickets/1",
+  "expected": {
+    "id": 1,
+    "status": "in-progress"
+  },
+  "body": {
+    "status": "in-progress"
+  },
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

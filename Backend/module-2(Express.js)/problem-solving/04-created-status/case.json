@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "url": "/api/new",
+  "expected": {
+    "id": 10,
+    "created": true
+  },
+  "body": null,
+  "headers": {},
+  "status": 201,
+  "response_headers": {}
+}

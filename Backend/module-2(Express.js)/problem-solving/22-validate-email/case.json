@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "/users",
+  "expected": {
+    "email": "mina@example.com"
+  },
+  "body": {
+    "email": "mina@example.com"
+  },
+  "headers": {},
+  "status": 201,
+  "response_headers": {}
+}

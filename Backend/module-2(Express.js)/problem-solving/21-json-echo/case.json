@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "/echo",
+  "expected": {
+    "name": "Mina"
+  },
+  "body": {
+    "name": "Mina"
+  },
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

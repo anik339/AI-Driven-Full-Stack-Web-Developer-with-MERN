@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "/register",
+  "expected": {
+    "error": "Username too short"
+  },
+  "body": {
+    "username": "Al"
+  },
+  "headers": {},
+  "status": 400,
+  "response_headers": {}
+}

@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "url": "/todos",
+  "expected": {
+    "id": 1,
+    "title": "Study",
+    "done": false
+  },
+  "body": {
+    "title": "Study"
+  },
+  "headers": {},
+  "status": 201,
+  "response_headers": {}
+}

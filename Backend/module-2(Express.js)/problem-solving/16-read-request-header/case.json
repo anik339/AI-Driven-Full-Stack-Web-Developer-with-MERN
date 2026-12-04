@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/agent",
+  "expected": {
+    "platform": "desktop"
+  },
+  "body": null,
+  "headers": {
+    "x-platform": "desktop"
+  },
+  "status": 200,
+  "response_headers": {}
+}

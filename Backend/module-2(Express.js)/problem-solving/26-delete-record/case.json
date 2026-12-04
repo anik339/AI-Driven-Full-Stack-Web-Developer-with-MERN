@@ -1,0 +1,11 @@
+{
+  "method": "DELETE",
+  "url": "/comments/5",
+  "expected": {
+    "deleted": 5
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

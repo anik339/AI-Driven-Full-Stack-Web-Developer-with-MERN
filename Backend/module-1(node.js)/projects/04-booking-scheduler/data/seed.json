@@ -1,0 +1,15 @@
+{
+  "services": [
+    {
+      "id": "svc-1",
+      "name": "Consultation",
+      "durationMinutes": 30
+    },
+    {
+      "id": "svc-2",
+      "name": "Code Review",
+      "durationMinutes": 60
+    }
+  ],
+  "bookings": []
+}

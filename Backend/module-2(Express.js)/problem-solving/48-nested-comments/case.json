@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "url": "/posts/3/comments",
+  "expected": {
+    "postId": 3,
+    "comment": "Nice!"
+  },
+  "body": {
+    "comment": "Nice!"
+  },
+  "headers": {},
+  "status": 201,
+  "response_headers": {}
+}

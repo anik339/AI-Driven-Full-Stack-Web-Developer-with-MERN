@@ -1,0 +1,15 @@
+{
+  "notes": [
+    {
+      "id": "n-1",
+      "title": "Node basics",
+      "body": "Learn modules and HTTP",
+      "tags": [
+        "node",
+        "backend"
+      ],
+      "archived": false,
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    }
+  ]
+}

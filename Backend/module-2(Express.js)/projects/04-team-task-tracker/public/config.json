@@ -1,0 +1,32 @@
+{
+  "list": "/api/tasks",
+  "label": "Tasks",
+  "fields": [
+    [
+      "title",
+      "Task title",
+      "text",
+      "Write integration tests"
+    ],
+    [
+      "assignee",
+      "Assignee",
+      "text",
+      "Anik"
+    ],
+    [
+      "boardId",
+      "Board ID",
+      "number",
+      "1"
+    ],
+    [
+      "priority",
+      "Priority (low/normal/high)",
+      "text",
+      "normal"
+    ]
+  ],
+  "submit": "/api/tasks",
+  "secondary": "/api/boards"
+}

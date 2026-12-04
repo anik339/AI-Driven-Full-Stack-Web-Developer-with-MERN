@@ -1,0 +1,26 @@
+{
+  "list": "/api/orders",
+  "label": "Orders",
+  "fields": [
+    [
+      "customer",
+      "Customer",
+      "text",
+      "Asha"
+    ],
+    [
+      "productId",
+      "Product ID",
+      "number",
+      "1"
+    ],
+    [
+      "qty",
+      "Quantity",
+      "number",
+      "2"
+    ]
+  ],
+  "submit": "/api/orders",
+  "secondary": "/api/products"
+}

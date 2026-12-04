@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/stats",
+  "expected": {
+    "total": 3
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

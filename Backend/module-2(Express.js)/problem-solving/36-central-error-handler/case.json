@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/fail",
+  "expected": {
+    "error": "Server error"
+  },
+  "body": null,
+  "headers": {},
+  "status": 500,
+  "response_headers": {}
+}

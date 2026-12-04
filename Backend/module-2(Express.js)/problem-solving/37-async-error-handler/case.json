@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/async-fail",
+  "expected": {
+    "error": "Async failure"
+  },
+  "body": null,
+  "headers": {},
+  "status": 500,
+  "response_headers": {}
+}

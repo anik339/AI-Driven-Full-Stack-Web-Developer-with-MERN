@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "url": "/api/books",
+  "expected": [
+    {
+      "id": 1,
+      "title": "Clean Code"
+    },
+    {
+      "id": 2,
+      "title": "Node Basics"
+    }
+  ],
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

@@ -1,0 +1,20 @@
+GET http://localhost:4403/api/health
+
+### ----- NEXT REQUEST -----
+
+GET http://localhost:4403/api/analytics
+
+### ----- NEXT REQUEST -----
+
+GET http://localhost:4403/api/appointments
+
+### ----- NEXT REQUEST -----
+
+GET http://localhost:4403/api/services
+
+### ----- NEXT REQUEST -----
+
+POST http://localhost:4403/api/appointments
+Content-Type: application/json
+
+{"customer":"Asha","serviceId":1,"startsAt":"2035-01-01T10:00:00.000Z"}

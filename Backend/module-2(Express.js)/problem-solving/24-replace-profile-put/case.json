@@ -1,0 +1,14 @@
+{
+  "method": "PUT",
+  "url": "/profiles/4",
+  "expected": {
+    "id": 4,
+    "name": "Asha"
+  },
+  "body": {
+    "name": "Asha"
+  },
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

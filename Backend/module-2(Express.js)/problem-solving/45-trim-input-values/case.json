@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "url": "/tags",
+  "expected": {
+    "label": "javascript"
+  },
+  "body": {
+    "label": " JavaScript "
+  },
+  "headers": {},
+  "status": 201,
+  "response_headers": {}
+}

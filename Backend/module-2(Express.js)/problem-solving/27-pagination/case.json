@@ -1,0 +1,15 @@
+{
+  "method": "GET",
+  "url": "/books?page=2&limit=2",
+  "expected": {
+    "page": 2,
+    "items": [
+      3,
+      4
+    ]
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {}
+}

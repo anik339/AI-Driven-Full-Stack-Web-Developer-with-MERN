@@ -1,0 +1,2 @@
+### Lesson 19 test request (VS Code REST Client extension optional)
+GET http://localhost:4319/static/index.html

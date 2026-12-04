@@ -1,0 +1,16 @@
+GET http://localhost:4405/api/health
+
+### ----- NEXT REQUEST -----
+
+GET http://localhost:4405/api/analytics
+
+### ----- NEXT REQUEST -----
+
+GET http://localhost:4405/api/articles
+
+### ----- NEXT REQUEST -----
+
+POST http://localhost:4405/api/assistant/ask
+Content-Type: application/json
+
+{"question":"What is middleware?"}

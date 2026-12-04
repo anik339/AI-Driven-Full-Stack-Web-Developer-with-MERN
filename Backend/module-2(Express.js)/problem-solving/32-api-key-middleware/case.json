@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/private",
+  "expected": {
+    "allowed": true
+  },
+  "body": null,
+  "headers": {
+    "x-api-key": "practice-key"
+  },
+  "status": 200,
+  "response_headers": {}
+}

@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/data",
+  "expected": {
+    "ok": true
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {
+    "x-trace": "practice"
+  }
+}

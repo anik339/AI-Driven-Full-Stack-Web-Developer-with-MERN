@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "url": "/search",
+  "expected": {
+    "error": "q required"
+  },
+  "body": null,
+  "headers": {},
+  "status": 400,
+  "response_headers": {}
+}

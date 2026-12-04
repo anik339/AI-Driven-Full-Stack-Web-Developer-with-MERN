@@ -1,0 +1,25 @@
+{
+  "list": "/api/tickets",
+  "label": "Tickets",
+  "fields": [
+    [
+      "title",
+      "Ticket title",
+      "text",
+      "Login issue"
+    ],
+    [
+      "customer",
+      "Customer",
+      "text",
+      "Mina"
+    ],
+    [
+      "priority",
+      "Priority (low/normal/high/urgent)",
+      "text",
+      "high"
+    ]
+  ],
+  "submit": "/api/tickets"
+}
