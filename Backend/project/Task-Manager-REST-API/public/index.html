@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TaskFlow — task management dashboard powered by Node.js and Express." />
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="TaskFlow home">
+        <span class="brand-symbol">✦</span><span>task<span class="brand-accent">flow</span><small>Workspace / 01</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Task filters">
+        <button class="nav-link active" data-status="" type="button"><span class="nav-icon">▦</span> All Tasks <span id="nav-total" class="nav-count">0</span></button>
+        <button class="nav-link" data-status="todo" type="button"><span class="nav-icon">◌</span> To Do</button>
+        <button class="nav-link" data-status="in_progress" type="button"><span class="nav-icon">◕</span> In Progress</button>
+        <button class="nav-link" data-status="done" type="button"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="online"><span class="online-dot"></span><span>Local workspace</span><span class="pill-local">DEMO</span></div>
+        <div class="mini-help">Node.js + Express.js<br />Learning project · v1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> Task Overview</div>
+        <div class="top-right"><span class="api-indicator"><span class="online-dot"></span> <span id="api-health">Checking API</span></span><div class="avatar">TF</div></div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div><div class="eyebrow">YOUR WORKSPACE / DASHBOARD</div><h1>Good day, Builder <span class="wave">✳</span></h1><p>Plan your day, track what matters, and keep moving forward.</p></div>
+          <button id="new-task" class="btn btn-primary" type="button"><span>＋</span> Create task</button>
+        </section>
+
+        <section class="stats" aria-label="Task statistics">
+          <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon icon-purple">▦</span></div><strong id="stat-total">—</strong><small>Everything in your workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon icon-blue">◕</span></div><strong id="stat-progress">—</strong><small>Actively being worked on</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon icon-green">✓</span></div><strong id="stat-done">—</strong><small>Keep up the great work</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon icon-red">!</span></div><strong id="stat-overdue">—</strong><small>Items requiring attention</small></article>
+        </section>
+
+        <section class="tasks-panel" aria-labelledby="tasks-heading">
+          <div class="section-top"><div><span class="section-subhead">THE WORK</span><h2 id="tasks-heading">Your tasks <span id="task-count" class="count-bubble">0</span></h2></div><div class="section-note">Organize. Focus. Deliver.</div></div>
+          <div class="toolbar">
+            <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search tasks</span><input id="search" type="search" placeholder="Search tasks..." maxlength="100" /></label>
+            <label class="select-wrap"><span class="sr-only">Priority filter</span><select id="priority-filter"><option value="">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select></label>
+            <label class="select-wrap"><span class="sr-only">Sort tasks</span><select id="sort"><option value="createdAt:desc">Newest first</option><option value="createdAt:asc">Oldest first</option><option value="dueDate:asc">Due date</option><option value="priority:desc">Highest priority</option><option value="title:asc">Title A–Z</option></select></label>
+          </div>
+          <div class="table-head"><span>TASK</span><span>PRIORITY</span><span>DUE DATE</span><span>STATUS</span><span>ACTIONS</span></div>
+          <div id="task-list" class="task-list" aria-live="polite"><p class="loading">Loading tasks...</p></div>
+          <div class="panel-footer"><span id="pagination-label">Showing 0 tasks</span><div class="pager"><button id="prev-page" class="page-btn" type="button" aria-label="Previous page" disabled>←</button><span id="page-indicator">1 / 1</span><button id="next-page" class="page-btn" type="button" aria-label="Next page" disabled>→</button></div></div>
+        </section>
+        <footer class="footer">Made for learning, built like a real application. <span>TaskFlow · Express API</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" novalidate>
+      <div class="dialog-header"><div><div class="eyebrow">WORKSPACE / TASK</div><h2 id="dialog-title">Create a task</h2><p>Break your work into clear, achievable steps.</p></div><button id="close-dialog" class="icon-btn" type="button" aria-label="Close form">✕</button></div>
+      <div class="dialog-body">
+        <label for="title">Task title <span class="required">*</span></label><input id="title" name="title" minlength="3" maxlength="120" required placeholder="e.g. Build the REST API" />
+        <label for="description">Description</label><textarea id="description" name="description" rows="3" maxlength="1000" placeholder="Add some helpful context (optional)"></textarea>
+        <div class="form-grid"><div><label for="status">Status</label><select id="status" name="status"><option value="todo">To Do</option><option value="in_progress">In progress</option><option value="done">Completed</option></select></div><div><label for="priority">Priority</label><select id="priority" name="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div></div>
+        <label for="due-date">Due date (optional)</label><input id="due-date" name="dueDate" type="date" />
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-footer"><button id="cancel-dialog" class="btn btn-secondary" type="button">Cancel</button><button id="save-task" class="btn btn-primary" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+</body>
+</html>

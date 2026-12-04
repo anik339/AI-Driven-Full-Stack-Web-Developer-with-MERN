@@ -1,0 +1,23 @@
+{
+  "name": "taskflow-express-rest-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Complete Node.js + Express.js Task Manager REST API and browser dashboard \u2014 Bengali learning edition",
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js tests/repository.test.js tests/validation.test.js",
+    "test:unit": "node --test tests/validation.test.js tests/repository.test.js",
+    "test:api": "node --test tests/api.test.js",
+    "seed": "node scripts/seed.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
