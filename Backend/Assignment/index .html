@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript: V8 Engine and Asynchronous Execution</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #5b6574;
+      --accent: #2457a6;
+      --soft: #f3f6fb;
+      --line: #dce3ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #eef2f7;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    .page {
+      width: min(900px, calc(100% - 32px));
+      margin: 36px auto;
+      padding: 52px 62px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(22, 38, 63, 0.08);
+    }
+    header {
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: #17243a;
+      font-size: 30px;
+      line-height: 1.25;
+    }
+    .intro {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    h2 {
+      margin: 30px 0 9px;
+      color: #173d73;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    p { margin: 8px 0 12px; }
+    .question-number {
+      display: inline-block;
+      min-width: 29px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .example {
+      margin: 12px 0 16px;
+      padding: 13px 17px;
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 5px;
+    }
+    .example strong { color: #173d73; }
+    pre {
+      overflow-x: auto;
+      margin: 10px 0 0;
+      padding: 13px 15px;
+      background: #182235;
+      color: #f3f6fb;
+      border-radius: 6px;
+      font: 13px/1.6 Consolas, Monaco, monospace;
+      white-space: pre-wrap;
+    }
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.94em;
+    }
+    .comparison {
+      width: 100%;
+      margin: 13px 0 16px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .comparison th, .comparison td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .comparison th {
+      background: var(--soft);
+      color: #173d73;
+    }
+    footer {
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .page { margin: 0; width: 100%; padding: 28px 22px; border: 0; border-radius: 0; }
+      h1 { font-size: 25px; }
+      h2 { font-size: 18px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; margin: 0; padding: 20px 26px; border: 0; box-shadow: none; }
+      h2 { break-after: avoid; }
+      .example, pre, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">JavaScript Assignment</p>
+      <h1>V8 Engine and Asynchronous JavaScript</h1>
+      <p class="intro">Answers to the ten questions about how JavaScript is executed and how asynchronous tasks are managed.</p>
+    </header>
+
+    <section>
+      <h2><span class="question-number">1.</span>What is the V8 Engine in JavaScript? What is its main responsibility?</h2>
+      <p>V8 is a JavaScript engine developed by Google. It is used in the Chrome browser and also in environments such as Node.js. Its main job is to read JavaScript code and execute it. V8 first processes the code and then runs it, using techniques such as interpretation and just-in-time compilation to make execution efficient.</p>
+    </section>
+
+    <section>
+      <h2><span class="question-number">2.</span>Why is the V8 Engine important for running JavaScript code?</h2>
+      <p>A computer's processor cannot directly understand ordinary JavaScript code. The V8 engine provides the system that turns JavaScript instructions into actions the computer can perform. It also manages important parts of execution, such as memory and performance improvements. Without a JavaScript engine, JavaScript code would not run in a browser or in Node.js.</p>
+    </section>
+
+    <section>
+      <h2><span class="question-number">3.</span>What is JavaScript Execution Context? Explain its purpose.</h2>
+      <p>An Execution Context is the environment in which JavaScript code is evaluated. It keeps track of the variables, functions, scope, and value of <code>this</code> that are available while the code runs. JavaScript creates a global execution context for the main program and creates a new function execution context whenever a function is called.</p>
+      <p>Its purpose is to give the engine the information it needs to know which variables and functions can be used at a particular point in the program.</p>
+    </section>
+
+    <section>
+      <h2><span class="question-number">4.</span>What is the Call Stack in JavaScript? How does it work?</h2>
+      <p>The Call Stack is a structure that keeps track of the functions currently being executed. It follows the Last In, First Out (LIFO) rule. When a function is called, its execution context is placed on top of the stack. When that function finishes, it is removed, and JavaScript continues with the function below it.</p>
+      <div class="example">
+        <strong>Example:</strong>
+        <pre>function first() {
+  second();
+}
+function second() {
+  console.log("Hello");
+}
+first();</pre>
+        <p>Here, <code>first()</code> is added to the stack. It calls <code>second()</code>, so <code>second()</code> is placed on top. After <code>second()</code> finishes, it is removed first, followed by <code>first()</code>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="question-number">5.</span>What is Asynchronous JavaScript? Why do we need it?</h2>
+      <p>Asynchronous JavaScript allows a program to start an operation that may take time and continue doing other work while waiting for that operation to finish. When the result is ready, JavaScript can handle it later. We need this approach for tasks such as requesting data from a server, reading files, or waiting for a timer. It helps prevent slow operations from unnecessarily blocking the rest of the program and keeps web pages responsive.</p>
+    </section>
+
+    <section>
+      <h2><span class="question-number">6.</span>What is the difference between synchronous and asynchronous JavaScript?</h2>
+      <p>In synchronous JavaScript, instructions normally run one after another. The next instruction waits until the current one has finished. In asynchronous JavaScript, a time-consuming operation can be handled separately, allowing the main code to continue. Its result is processed later through a callback, a Promise, or <code>async/await</code>.</p>
+      <table class="comparison">
+        <thead>
+          <tr><th>Synchronous JavaScript</th><th>Asynchronous JavaScript</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Runs instructions in sequence.</td><td>Allows certain operations to finish later.</td></tr>
+          <tr><td>A slow operation can hold up the following code.</td><td>The program can continue while waiting for an operation.</td></tr>
+          <tr><td>Useful for short, immediate calculations.</td><td>Useful for network requests, timers, and other waiting tasks.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2><span class="question-number">7.</span>What is the Event Loop in JavaScript? Explain its role.</h2>
+      <p>The Event Loop is the mechanism that coordinates the Call Stack with the queues of work waiting to run. It checks whether the Call Stack is empty. When the current JavaScript work has finished, the Event Loop allows waiting callbacks to run in the correct order. It also makes sure that microtasks, such as Promise callbacks, are processed before the next ordinary task begins.</p>
+      <p>This is an important part of how JavaScript handles asynchronous work without stopping the main thread while it waits.</p>
+    </section>
+
+    <section>
+      <h2><span class="question-number">8.</span>What are Browser Web APIs? Give two examples.</h2>
+      <p>Browser Web APIs are features provided by the web browser that JavaScript can use to interact with the page and the browser environment. They are provided by the browser, not by the V8 engine itself.</p>
+      <p>Two examples are:</p>
+      <ul>
+        <li><strong><code>setTimeout()</code>:</strong> schedules a function to run after a specified delay.</li>
+        <li><strong><code>fetch()</code>:</strong> sends a request to a server and makes it possible to receive data from it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="question-number">9.</span>What is the difference between the Microtask Queue and the Callback (Task) Queue?</h2>
+      <p>Both queues hold callbacks that are ready to run after the current JavaScript code finishes, but they are used for different kinds of work. The Microtask Queue usually contains Promise handlers, callbacks added with <code>queueMicrotask()</code>, and similar high-priority work. The Callback or Task Queue contains tasks such as timer callbacks and many browser event callbacks.</p>
+      <p>After the current call stack becomes empty, JavaScript processes the microtasks first. It continues until the microtask queue is empty, and then the Event Loop can move on to the next task. Therefore, a Promise callback usually runs before a <code>setTimeout()</code> callback that is waiting in the task queue.</p>
+    </section>
+
+    <section>
+      <h2><span class="question-number">10.</span>Explain how the Call Stack, Event Loop, and Task Queues work together to execute asynchronous JavaScript code.</h2>
+      <p>These parts work together to manage the order in which JavaScript runs code. The Call Stack executes the current synchronous instructions. When an asynchronous operation is started, the browser or another host environment handles the relevant operation. When a callback becomes ready, it is placed in the appropriate queue. The Event Loop checks the Call Stack and, when it is empty, gives queued work a chance to run. Microtasks are processed before the next task from the Callback (Task) Queue.</p>
+      <div class="example">
+        <strong>Example:</strong>
+        <pre>console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer callback");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("Promise callback");
+});
+
+console.log("End");</pre>
+        <p>The output is:</p>
+        <pre>Start
+End
+Promise callback
+Timer callback</pre>
+        <p><strong>Why?</strong> First, the two direct <code>console.log()</code> statements run on the Call Stack. The Promise handler is placed in the Microtask Queue, while the timer callback is placed in the Task Queue when it is ready. Once the Call Stack is empty, the Event Loop processes the Promise microtask first and then the timer task. This example shows how the Call Stack, queues, and Event Loop cooperate to run asynchronous JavaScript.</p>
+      </div>
+    </section>
+
+    <footer>
+      End of Assignment
+    </footer>
+  </main>
+</body>
+</html>
