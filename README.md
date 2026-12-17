@@ -1,5 +1,18 @@
 # Anik Chandra Dey | Full-Stack Web Development Journey
 
+![Backend CI](https://github.com/anik339/AI-Driven-Full-Stack-Web-Developer-with-MERN/actions/workflows/backend-ci.yml/badge.svg)
+
+![Documentation Quality](https://github.com/anik339/AI-Driven-Full-Stack-Web-Developer-with-MERN/actions/workflows/docs-quality.yml/badge.svg)
+
+![GitHub Pages](https://img.shields.io/badge/Portfolio-Live-success?style=flat-square&logo=githubpages)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow?style=flat-square&logo=javascript)
+
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green?style=flat-square&logo=nodedotjs)
+
+![Express.js](https://img.shields.io/badge/Express.js-Framework-black?style=flat-square&logo=express)
+
+
 <p align="center">
   <img src="https://img.shields.io/badge/Full--Stack-Development-blue?style=for-the-badge" alt="Full Stack Development" />
   <img src="https://img.shields.io/badge/JavaScript-ES6%2B-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
