@@ -1,0 +1,59 @@
+﻿name: Documentation Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-check:
+    name: Validate Project Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Essential Files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          required = [
+              "README.md",
+              "index.html",
+              "CHANGELOG.md",
+              "PRACTICE-INDEX.md",
+              ".github/profile/README.md",
+          ]
+
+          errors = []
+
+          for name in required:
+              path = Path(name)
+              if not path.is_file():
+                  errors.append(f"Missing file: {name}")
+              elif path.stat().st_size == 0:
+                  errors.append(f"Empty file: {name}")
+
+          for path in Path(".").rglob("*.md"):
+              if any(part in {".git", "node_modules"} for part in path.parts):
+                  continue
+
+              try:
+                  path.read_text(encoding="utf-8-sig")
+              except UnicodeDecodeError:
+                  errors.append(f"Invalid UTF-8: {path}")
+
+          if errors:
+              for error in errors:
+                  print(f"ERROR: {error}")
+              raise SystemExit(1)
+
+          print("All documentation checks passed.")
+          PY
