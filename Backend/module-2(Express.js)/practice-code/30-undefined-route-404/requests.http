@@ -1,0 +1,4 @@
+GET http://localhost:4330/
+GET http://localhost:4330/api/health
+GET http://localhost:4330/api/unknown
+POST http://localhost:4330/not-defined

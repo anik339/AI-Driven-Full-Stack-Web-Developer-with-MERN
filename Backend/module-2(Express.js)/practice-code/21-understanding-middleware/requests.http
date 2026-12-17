@@ -1,0 +1,12 @@
+### Global middleware
+GET http://localhost:4321/
+
+### Route middleware without key (expect 401)
+GET http://localhost:4321/private
+
+### Route middleware with key (expect 200)
+GET http://localhost:4321/private
+x-demo-key: learn-express
+
+### Response ends in the route
+GET http://localhost:4321/stop-here

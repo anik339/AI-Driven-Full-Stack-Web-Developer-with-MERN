@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/cookie",
+  "expected": {
+    "theme": "dark"
+  },
+  "body": null,
+  "headers": {
+    "cookie": "theme=dark"
+  },
+  "status": 200,
+  "response_headers": {}
+}

@@ -26,3 +26,7 @@ pnpm-debug.log*
 # Private course resources: keep these out of the public repository
 /module-6(foundation of java script)/Resource/js-booklet.pdf
 /module-6(foundation of java script)/Resource/js-week-3.pdf
+
+# Generated user uploads (keep empty directory placeholders)
+**/uploads/*
+!**/uploads/.gitkeep

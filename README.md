@@ -91,7 +91,7 @@ Practice projects: Weather Monitor, Notes Knowledge Base, Team Kanban, Booking S
 
 ### Module 02 — Express.js
 
-**20 lessons | 50 API challenges | 5 practice projects**
+**30 lessons | 60 API challenges | 6 practice projects**
 
 **Key topics:**
 
@@ -101,14 +101,26 @@ Practice projects: Weather Monitor, Notes Knowledge Base, Team Kanban, Booking S
 - Request/response objects, HTTP methods, and status codes
 - HTML/JSON responses and Nodemon
 - Middleware and Express Router
+- Multer multipart file uploads and third-party middleware (Morgan, CORS, Helmet)
+- Cookies, `.env`, `.gitignore`, and `dotenv`
+- Industry-inspired folder structure, REST API CRUD, undefined routes and 404 handling
 - Validation, centralized error handling, and API security basics
 - Node.js event loop, libuv, V8, and AI API integration concepts
 
 **Folder:** [Backend/module-2(Express.js)](./Backend/module-2%28Express.js%29/)
 
-Practice projects: Helpdesk Tickets, Inventory & Orders, Appointment Booking, Team Task Tracker, and AI Knowledge Desk (demo).
+Practice projects: Helpdesk Tickets, Inventory & Orders, Appointment Booking, Team Task Tracker, AI Knowledge Desk (demo), and Course Library API.
 
 > The backend modules provide practice material. Production-grade databases, multi-user authentication, deployment, and security hardening are separate learning stages.
+
+### New Express Project — Course Library API
+
+A practical project that combines the latest class topics: middleware, Multer file uploads, third-party middleware, signed cookies, dotenv configuration, standard folder structure, REST CRUD, validation, 404 handling and automated tests.
+
+- [Backend API source and full code explanation](./Backend/module-2%28Express.js%29/projects/06-course-library-api/)
+- [Matching HTML/CSS/JavaScript frontend client](./frontend/projects/06-course-library-client/)
+
+The API uses an in-memory repository for learning; it is not MongoDB-backed or production authentication.
 
 ## Featured Backend Project — TaskFlow
 
@@ -145,17 +157,28 @@ TaskFlow is a practical backend capstone with a responsive browser dashboard and
 
 **Current scope:** This project uses local JSON storage, **not MongoDB**. Full HTTP test results and independent implementation still need to be verified locally.
 
+## Study Guides
+
+- [Start Here — Bengali repository guide](./START-HERE-BN.md)
+- [Frontend Code Tour — Bengali](./FRONTEND-CODE-TOUR-BN.md)
+- [Backend Code Tour — Bengali](./Backend/CODE-TOUR-BN.md)
+- [GitHub Push Guide — Bengali](./GITHUB_PUSH_GUIDE_BN.md)
+- [Changelog](./CHANGELOG.md)
+- [QA Report — English](./QA_REPORT.md)
+- [QA Report — বাংলা](./QA_REPORT_BN.md)
+
 ## Problem-Solving Practice
 
 | Area | Organized challenges |
 |---|---:|
 | Frontend Modules 01–09 | 450 |
 | Node.js | 50 |
-| Express.js | 50 |
-| **Total available exercises** | **550** |
+| Express.js | 60 |
+| **Total available exercises** | **560** |
 
-This is the number of **prepared exercises**, not a claim that I personally solved all 550 without help.
+This is the number of **prepared exercises**, not a claim that I personally solved all 560 without help.
 
+- [Combined 560-exercise index](./PRACTICE-INDEX.md)
 - [Frontend Problem Solving](./Problem-Solving/)
 - Node.js: `Backend/module-1(node.js)/problem-solving/`
 - Express.js: `Backend/module-2(Express.js)/problem-solving/`
@@ -168,7 +191,7 @@ This is the number of **prepared exercises**, not a claim that I personally solv
 AI-Driven-Full-Stack-Web-Developer-with-MERN/
 ├── frontend/
 │   ├── modules/                  # Frontend Modules 01–09
-│   └── projects/                 # 5 frontend demo projects
+│   └── projects/                 # 5 frontend demos + 1 API-connected client
 ├── Backend/
 │   ├── package.json
 │   ├── module-1(node.js)/
@@ -224,6 +247,8 @@ From the same `Backend` folder:
 ```powershell
 npm install
 npm run express:lesson:01
+# New class topics: npm run express:lesson:21 ... express:lesson:30
+# Integrated new-topic project: npm run express:project:06
 ```
 
 Stop any active server with `Ctrl + C`, then run:
@@ -231,7 +256,13 @@ Stop any active server with `Ctrl + C`, then run:
 ```powershell
 npm run express:problems:all
 npm run express:problems:outputs
+npm run express:test
+npm run express:verify
 ```
+
+### Course Library — New Express Class Project
+
+From `Backend/` run `npm run express:project:06`. For the matching browser client, open `frontend/projects/06-course-library-client/index.html` with Live Server. The API defaults to `http://127.0.0.1:4606`; if Live Server uses a different origin, update `CLIENT_ORIGIN` in the project `.env`. See the project README for setup and tests.
 
 ### TaskFlow — Task Manager
 
@@ -261,12 +292,12 @@ npm test
 - [x] JavaScript fundamentals, DOM, events, async programming, and OOP
 - [x] Git, GitHub, and AI-assisted coding workflow
 - [x] Node.js — 18 learning topics
-- [x] Express.js — 20 learning topics
+- [x] Express.js — 30 learning topics
 - [x] TaskFlow capstone source code
 
 ### Practical milestones and next modules
 
-- [ ] Independently rebuild TaskFlow features and confirm its HTTP tests
+- [ ] Independently rebuild TaskFlow and Course Library features and confirm their HTTP tests
 - [ ] MongoDB and Mongoose
 - [ ] Authentication and authorization (password hashing, JWT, protected routes)
 - [ ] React.js (components, hooks, routing, state)

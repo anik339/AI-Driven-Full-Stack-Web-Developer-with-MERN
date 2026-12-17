@@ -1,0 +1,6 @@
+### Health / instructions
+GET http://localhost:4322/
+
+### File upload
+# Use Postman: Body -> form-data -> key "file" (type File).
+POST http://localhost:4322/api/upload

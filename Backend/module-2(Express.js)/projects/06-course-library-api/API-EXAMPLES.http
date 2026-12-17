@@ -1,0 +1,46 @@
+### Health check
+GET http://127.0.0.1:4606/api/health
+
+### List courses
+GET http://127.0.0.1:4606/api/courses
+
+### Search courses
+GET http://127.0.0.1:4606/api/courses?search=express
+
+### Get one course (replace ID with an ID from the list)
+GET http://127.0.0.1:4606/api/courses/course-express
+
+### Create course
+POST http://127.0.0.1:4606/api/courses
+Content-Type: application/json
+
+{
+  "title": "JavaScript Essentials",
+  "instructor": "Sam Learner",
+  "level": "Beginner",
+  "description": "A practical JavaScript course."
+}
+
+### Update course (replace ID)
+PATCH http://127.0.0.1:4606/api/courses/course-express
+Content-Type: application/json
+
+{
+  "level": "Advanced"
+}
+
+### Delete course (replace ID)
+DELETE http://127.0.0.1:4606/api/courses/course-express
+
+### Set demo cookie
+POST http://127.0.0.1:4606/api/session/demo
+
+### Read demo cookie (send cookie from previous response)
+GET http://127.0.0.1:4606/api/session
+
+### Clear demo cookie
+DELETE http://127.0.0.1:4606/api/session
+
+### File upload
+# Use Postman Body -> form-data -> key "file" (type File); do not set Content-Type manually.
+POST http://127.0.0.1:4606/api/uploads

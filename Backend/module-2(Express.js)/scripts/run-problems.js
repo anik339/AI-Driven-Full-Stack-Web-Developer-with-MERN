@@ -1,4 +1,4 @@
-// Run 50 independent Express APIs sequentially on random free ports.
+// Run 60 independent Express APIs sequentially on random free ports.
 // Each problem has a case.json containing expected status, body and optional headers.
 // This tests PROVIDED solutions, not a learner's TODO challenge files.
 const fs = require('node:fs');
@@ -21,10 +21,22 @@ const showOutput = process.argv.includes('--outputs');
     try {
       const endpoint = `http://127.0.0.1:${server.address().port}${test.url}`;
       const hasBody = test.body !== null;
+      let requestBody;
+      const requestHeaders = { ...test.headers };
+      if (test.form) {
+        const form = new FormData();
+        for (const field of test.form) {
+          form.append(field.name, new Blob([field.content], { type: field.type }), field.filename);
+        }
+        requestBody = form; // fetch adds the multipart boundary automatically.
+      } else if (hasBody) {
+        requestHeaders['content-type'] = 'application/json';
+        requestBody = JSON.stringify(test.body);
+      }
       const response = await fetch(endpoint, {
         method: test.method, redirect: 'manual',
-        headers: { ...test.headers, ...(hasBody ? { 'content-type':'application/json' } : {}) },
-        ...(hasBody ? {body: JSON.stringify(test.body)} : {})
+        headers: requestHeaders,
+        ...(requestBody !== undefined ? { body: requestBody } : {})
       });
       const txt = await response.text();
       let actual;
@@ -33,6 +45,9 @@ const showOutput = process.argv.includes('--outputs');
       assert.deepEqual(actual, test.expected, `unexpected body for ${folder}`);
       for (const [key, val] of Object.entries(test.response_headers || {})) {
         assert.equal(response.headers.get(key), val, `header ${key}`);
+      }
+      for (const [key, fragment] of Object.entries(test.response_header_includes || {})) {
+        assert.ok((response.headers.get(key) || '').includes(fragment), `header ${key} should include ${fragment}`);
       }
       passed++;
       console.log(`PASS ${folder} - HTTP ${response.status}`);

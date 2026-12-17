@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/library",
+  "expected": {
+    "access": "granted"
+  },
+  "body": null,
+  "headers": {
+    "x-role": "learner"
+  },
+  "status": 200,
+  "response_headers": {}
+}

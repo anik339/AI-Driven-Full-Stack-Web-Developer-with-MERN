@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A learning frontend for practising Express REST APIs, file uploads and cookies.">
+  <title>Course Library | Full-Stack Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Course Library home">
+        <span class="brand-mark">CL</span>
+        <span>Course Library<small>FULL-STACK PRACTICE</small></span>
+      </a>
+      <div class="connection-status" id="connectionStatus" role="status" aria-live="polite">
+        <span class="status-dot"></span><span id="connectionText">Checking API…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container page-content">
+    <section class="hero">
+      <p class="eyebrow">EXPRESS.JS · REST API · VANILLA JAVASCRIPT</p>
+      <h1>Build your <span>learning library.</span></h1>
+      <p class="hero-copy">A small full-stack practice app connecting an HTML, CSS and JavaScript frontend to an Express API.</p>
+      <div class="hero-meta"><span>01 / API connection</span><span>02 / CRUD operations</span><span>03 / file upload & cookies</span></div>
+    </section>
+
+    <section class="workspace-grid" aria-label="Course management workspace">
+      <div class="panel form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">NEW RESOURCE</p><h2>Add a course</h2></div>
+          <span class="step-number">01</span>
+        </div>
+        <form id="courseForm" class="stack-form">
+          <label for="title">Course title</label>
+          <input id="title" name="title" type="text" minlength="3" maxlength="100" placeholder="e.g. JavaScript Essentials" required>
+
+          <label for="instructor">Instructor</label>
+          <input id="instructor" name="instructor" type="text" minlength="2" maxlength="80" placeholder="Instructor name" required>
+
+          <label for="level">Level</label>
+          <select id="level" name="level">
+            <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+          </select>
+
+          <label for="description">Short description</label>
+          <textarea id="description" name="description" rows="3" maxlength="500" placeholder="What will this course teach?"></textarea>
+          <input id="imageUrl" name="imageUrl" type="hidden">
+          <p id="selectedImage" class="field-hint">No course image selected.</p>
+          <button class="button button-primary" type="submit">Create course <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="courseMessage" class="message" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel upload-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">MULTIPART FORM DATA</p><h2>Upload a course image</h2></div>
+          <span class="step-number">02</span>
+        </div>
+        <form id="uploadForm" class="stack-form">
+          <label for="courseImage">Choose an image</label>
+          <input id="courseImage" name="file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+          <p class="field-hint">JPG, PNG or WEBP · Maximum 3 MB</p>
+          <button class="button button-secondary" type="submit">Upload image</button>
+        </form>
+        <p id="uploadMessage" class="message" role="status" aria-live="polite"></p>
+        <div class="upload-note"><strong>Why FormData?</strong><span>The browser sends the file as multipart/form-data. JavaScript must not manually set the Content-Type boundary.</span></div>
+      </div>
+
+      <div class="panel session-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">COOKIE DEMO</p><h2>Session practice</h2></div>
+          <span class="step-number">03</span>
+        </div>
+        <p class="panel-copy">These buttons demonstrate a signed HTTP-only cookie. They do not create a real user account or login system.</p>
+        <div class="button-row">
+          <button id="setCookieButton" class="button button-secondary" type="button">Set demo cookie</button>
+          <button id="checkCookieButton" class="button button-quiet" type="button">Check cookie</button>
+          <button id="clearCookieButton" class="button button-quiet" type="button">Clear</button>
+        </div>
+        <p id="sessionMessage" class="message" role="status" aria-live="polite">Session status has not been checked.</p>
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="library-heading">
+        <div><p class="eyebrow">YOUR API DATA</p><h2>Course library</h2><p class="panel-copy">Records are stored in the backend's in-memory repository and reset when the API restarts.</p></div>
+        <form id="searchForm" class="search-form" role="search">
+          <label class="sr-only" for="searchInput">Search courses</label>
+          <input id="searchInput" type="search" placeholder="Search courses…">
+          <button class="button button-secondary" type="submit">Search</button>
+        </form>
+      </div>
+      <div id="courseGrid" class="course-grid" aria-live="polite">
+        <p class="empty-state">Loading courses…</p>
+      </div>
+    </section>
+
+    <section class="learning-note">
+      <span class="note-icon" aria-hidden="true">↗</span>
+      <div><strong>Learning objective</strong><p>Trace one action from the HTML form, through the JavaScript fetch request, into an Express route, controller, service and repository. Then explain the response that returns to the browser.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container">Course Library · Express.js learning project · Built with HTML, CSS and Vanilla JavaScript</div></footer>
+</body>
+</html>

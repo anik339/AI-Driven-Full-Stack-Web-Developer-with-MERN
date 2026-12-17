@@ -1,14 +1,20 @@
 {
   "name": "expressjs-module-2-practice-lab",
   "version": "1.0.0",
-  "description": "20 Express/Node supplementary lessons, 50 exercises, 5 sample industry-inspired projects",
+  "description": "30 Express lessons, 60 challenges, 6 practical API projects with Bengali learning notes",
   "private": true,
   "type": "commonjs",
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.0"
@@ -18,7 +24,7 @@
     "problems:outputs": "node scripts/run-problems.js --outputs",
     "verify": "node scripts/verify.js",
     "test": "node scripts/run-project-tests.js",
-    "dev": "nodemon practice-code/02-installation-basic-server/index.js",
+    "dev": "nodemon practice-code/02-installing-express-js-and-basic-server/index.js",
     "lesson:01": "node \"practice-code/01-introduction-to-express-js/index.js\"",
     "lesson:02": "node \"practice-code/02-installing-express-js-and-basic-server/index.js\"",
     "lesson:03": "node \"practice-code/03-introduction-to-postman/index.js\"",
@@ -93,6 +99,27 @@
     "project:02": "node \"projects/02-inventory-orders/server.js\"",
     "project:03": "node \"projects/03-appointment-booking/server.js\"",
     "project:04": "node \"projects/04-team-task-tracker/server.js\"",
-    "project:05": "node \"projects/05-ai-knowledge-desk/server.js\""
+    "project:05": "node \"projects/05-ai-knowledge-desk/server.js\"",
+    "lesson:21": "node \"practice-code/21-understanding-middleware/index.js\"",
+    "lesson:22": "node \"practice-code/22-multipart-form-data-multer/index.js\"",
+    "lesson:23": "node \"practice-code/23-third-party-middleware/index.js\"",
+    "lesson:24": "node \"practice-code/24-cookies-in-express/index.js\"",
+    "lesson:25": "node \"practice-code/25-env-dotenv-and-gitignore/index.js\"",
+    "lesson:26": "node \"practice-code/26-industrial-folder-structure/index.js\"",
+    "lesson:27": "node \"practice-code/27-rest-api-project-part-1/index.js\"",
+    "lesson:28": "node \"practice-code/28-rest-api-project-part-2/index.js\"",
+    "lesson:29": "node \"practice-code/29-rest-api-project-part-3/index.js\"",
+    "lesson:30": "node \"practice-code/30-undefined-route-404/index.js\"",
+    "problem:51": "node \"problem-solving/51-global-middleware-header/solution.js\"",
+    "problem:52": "node \"problem-solving/52-route-middleware-access/solution.js\"",
+    "problem:53": "node \"problem-solving/53-security-middleware-header/solution.js\"",
+    "problem:54": "node \"problem-solving/54-set-signed-cookie/solution.js\"",
+    "problem:55": "node \"problem-solving/55-read-cookie/solution.js\"",
+    "problem:56": "node \"problem-solving/56-environment-mode/solution.js\"",
+    "problem:57": "node \"problem-solving/57-list-books-api/solution.js\"",
+    "problem:58": "node \"problem-solving/58-create-book-api/solution.js\"",
+    "problem:59": "node \"problem-solving/59-undefined-route/solution.js\"",
+    "problem:60": "node \"problem-solving/60-central-error-handler/solution.js\"",
+    "project:06": "node \"projects/06-course-library-api/server.js\""
   }
 }

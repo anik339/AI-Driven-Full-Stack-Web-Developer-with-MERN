@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "url": "/middleware",
+  "expected": {
+    "middleware": "active"
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {
+    "x-practice-middleware": "active"
+  }
+}

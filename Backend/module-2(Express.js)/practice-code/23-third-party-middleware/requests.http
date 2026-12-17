@@ -1,0 +1,10 @@
+GET http://localhost:4323/api/status
+
+### JSON request body
+POST http://localhost:4323/api/echo
+Content-Type: application/json
+
+{
+  "topic": "third-party middleware",
+  "learner": "student"
+}

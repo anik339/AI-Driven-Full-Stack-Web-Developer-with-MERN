@@ -16,7 +16,7 @@ Hello! I'm **Anik Chandra Dey**, a Computer Science and Engineering student at *
 
 I'm passionate about web development, programming, problem-solving, and building practical digital solutions.
 
-This repository represents my development journey — from learning the fundamentals of web technologies to creating interactive frontend applications and progressing toward full-stack development.
+This repository represents my development journey — from learning the fundamentals of web technologies to creating interactive frontend applications and progressing toward full-stack development. The separate root README also documents the Node.js and Express.js backend learning path.
 
 I believe in learning by doing, writing cleaner code, and continuously improving through practical experience.
 
@@ -50,35 +50,35 @@ I believe in learning by doing, writing cleaner code, and continuously improving
 
 ## ◈ LEARNING JOURNEY
 
-A structured collection of my completed learning modules and practical exercises.
+A structured collection of frontend learning modules, lesson files, resources, projects and practical exercises.
 
 | Module | Learning Area | Status |
 |:---:|---|:---:|
-| 01 | HTML Fundamentals | ✅ Completed |
-| 02 | CSS Fundamentals | ✅ Completed |
-| 03 | Tailwind CSS | ✅ Completed |
-| 04 | Responsive Web Design, AI Tools & GitHub Collaboration | ✅ Completed |
-| 05 | Claude Code Setup | ✅ Completed |
-| 06 | Foundation of JavaScript | ✅ Completed |
-| 07 | Important JavaScript Concepts | ✅ Completed |
-| 08 | Asynchronous JavaScript | ✅ Completed |
-| 09 | Git, GitHub, JavaScript & OOP | ✅ Completed |
+| 01 | HTML Fundamentals | Materials available |
+| 02 | CSS Fundamentals | Materials available |
+| 03 | Tailwind CSS | Materials available |
+| 04 | Responsive Web Design, AI Tools & GitHub Collaboration | Materials available |
+| 05 | Claude Code Setup | Materials available |
+| 06 | Foundation of JavaScript | Materials available |
+| 07 | Important JavaScript Concepts | Materials available |
+| 08 | Asynchronous JavaScript | Materials available |
+| 09 | Git, GitHub, JavaScript & OOP | Materials available |
 
-**Learning Progress:** Modules 01–09 completed.
+**Learning archive:** Modules 01–09 have organized lesson materials and exercises. Work through each topic and mark your own mastery as you practise; the presence of a lesson does not mean it has already been independently mastered.
 
 ### Explore Course Materials
 
 | Module | Repository Folder |
 |---|---|
-| Module 01 | `frontend/modules/module-1 (HTML)` |
-| Module 02 | `frontend/modules/module-2 (CSS)` |
-| Module 03 | `frontend/modules/module-3 (Tailwind CSS)` |
-| Module 04 | `frontend/modules/module-4 (Responsive Web Design, AI Tools and GitHub Collaboration)` |
-| Module 05 | `frontend/modules/module-5 (Claude Code Setup)` |
-| Module 06 | `frontend/modules/module-6(foundation of java script)` |
-| Module 07 | `frontend/modules/module-7(foundation of java script important part)` |
-| Module 08 | `frontend/modules/module-8(asynchronous javascript)` |
-| Module 09 | `frontend/modules/module-9` |
+| Module 01 | `modules/module-1 (HTML)` |
+| Module 02 | `modules/module-2 (CSS)` |
+| Module 03 | `modules/module-3 (Tailwind CSS)` |
+| Module 04 | `modules/module-4 (Responsive Web Design, AI Tools and GitHub Collaboration)` |
+| Module 05 | `modules/module-5 (Claude Code Setup)` |
+| Module 06 | `modules/module-6(foundation of java script)` |
+| Module 07 | `modules/module-7(foundation of java script important part)` |
+| Module 08 | `modules/module-8(asynchronous javascript)` |
+| Module 09 | `modules/module-9` |
 
 ---
 
@@ -86,7 +86,7 @@ A structured collection of my completed learning modules and practical exercises
 
 A curated collection of official documentation, guided courses, references, and validation tools for every learning module.
 
-[→ Open the complete Module 01–09 Learning Resources Index](./frontend/modules/LEARNING_RESOURCES_INDEX.md)
+[→ Open the complete Module 01–09 Learning Resources Index](./modules/LEARNING_RESOURCES_INDEX.md)
 
 Each module also includes its own visual `resources.html` page and detailed `RESOURCES.md` guide. These resources are intended for revisiting difficult topics and deepening knowledge over time.
 
@@ -105,7 +105,7 @@ Five practical frontend projects developed to apply my learning through real-wor
 - Contact information
 - Responsive interface
 
-[→ Explore Project 01](./frontend/projects/01-personal-portfolio/)
+[→ Explore Project 01](./projects/01-personal-portfolio/)
 
 ---
 
@@ -119,7 +119,7 @@ Five practical frontend projects developed to apply my learning through real-wor
 - Checkout demonstration
 - Responsive product layouts
 
-[→ Explore Project 02](./frontend/projects/02-ecommerce-storefront/)
+[→ Explore Project 02](./projects/02-ecommerce-storefront/)
 
 ---
 
@@ -133,7 +133,7 @@ Five practical frontend projects developed to apply my learning through real-wor
 - Dashboard settings
 - Interactive navigation
 
-[→ Explore Project 03](./frontend/projects/03-admin-analytics-dashboard/)
+[→ Explore Project 03](./projects/03-admin-analytics-dashboard/)
 
 ---
 
@@ -147,7 +147,7 @@ Five practical frontend projects developed to apply my learning through real-wor
 - Priority and assignee filters
 - Workspace interface
 
-[→ Explore Project 04](./frontend/projects/04-project-management-kanban/)
+[→ Explore Project 04](./projects/04-project-management-kanban/)
 
 ---
 
@@ -161,7 +161,13 @@ Five practical frontend projects developed to apply my learning through real-wor
 - Application form demonstration
 - Responsive navigation
 
-[→ Explore Project 05](./frontend/projects/05-job-internship-portal/)
+[→ Explore Project 05](./projects/05-job-internship-portal/)
+
+---
+
+## ◈ BACKEND LEARNING
+
+The repository also contains Node.js and Express.js lessons, API exercises, and practical backend projects. Start with the [Backend README](../Backend/README.md) and the [Bengali Backend Code Tour](../Backend/CODE-TOUR-BN.md). The latest Express lessons (21–30) cover middleware, Multer uploads, third-party middleware, cookies, dotenv, project structure, REST APIs, and 404 handling.
 
 ---
 
@@ -171,10 +177,10 @@ Beyond course modules, this repository also contains additional learning resourc
 
 | Directory | Description |
 |---|---|
-| `Assignment/` | Course assignments and practical tasks |
-| `Problem-Solving/` | JavaScript exercises and programming challenges |
-| `Ostad_Learning_Tracker/` | Learning progress and course tracking |
-| `frontend/projects/` | Five practical frontend applications |
+| `../Assignment/` | Course assignments and practical tasks |
+| `../Problem-Solving/` | JavaScript exercises and programming challenges |
+| `../Ostad_Learning_Tracker/` | Learning progress and course tracking |
+| `projects/` | Five practical frontend applications |
 
 ---
 
@@ -202,11 +208,16 @@ AI-Driven-Full-Stack-Web-Developer-with-MERN/
 │       ├── 04-project-management-kanban/
 │       └── 05-job-internship-portal/
 │
+├── Backend/
+│   ├── module-1(node.js)/
+│   ├── module-2(Express.js)/
+│   └── project/Task-Manager-REST-API/
 ├── Assignment/
 ├── Problem-Solving/
 ├── Ostad_Learning_Tracker/
 ├── index.html
 ├── README.md
+├── START-HERE-BN.md
 ├── GITHUB_PUSH_GUIDE_BN.md
 ├── PUBLISHING_GUIDE_BN.md
 ├── QA_REPORT_BN.md
@@ -217,7 +228,7 @@ AI-Driven-Full-Stack-Web-Developer-with-MERN/
 
 ## ◈ MY DEVELOPMENT ROADMAP
 
-My next goal is to move from frontend development toward building complete full-stack applications.
+My next goal is to keep strengthening JavaScript, learn React and MongoDB, and connect the frontend with backend APIs to build complete MERN applications.
 
 - [x] HTML, CSS & Tailwind CSS
 - [x] Responsive Web Design
@@ -271,12 +282,12 @@ My long-term goal is to become a capable Full-Stack Developer who can design, de
 
 ## ◈ PROBLEM-SOLVING HUB
 
-Browse all 400 topic-wise practice tasks across eight modules: [Open the Problem-Solving Hub](./Problem-Solving/index.html).
+Browse all 450 prepared topic-wise practice tasks across nine modules: [Open the Problem-Solving Hub](../Problem-Solving/index.html).
 
 
 
 ## ◈ REPOSITORY NAVIGATION & QUALITY
 
-- [Open the Problem-Solving Hub](./Problem-Solving/index.html) — 400 topic-wise practice tasks across eight modules.
-- [GitHub Pages Publishing Guide (বাংলা)](./PUBLISHING_GUIDE_BN.md) — enable the five frontend Live Demos.
-- [Repository QA Report (বাংলা)](./QA_REPORT_BN.md) — link checks and remaining notes.
+- [Open the Problem-Solving Hub](../Problem-Solving/index.html) — 450 topic-wise practice tasks across nine modules.
+- [GitHub Pages Publishing Guide (বাংলা)](../PUBLISHING_GUIDE_BN.md) — enable the five frontend Live Demos.
+- [Repository QA Report (বাংলা)](../QA_REPORT_BN.md) — link checks and remaining notes.

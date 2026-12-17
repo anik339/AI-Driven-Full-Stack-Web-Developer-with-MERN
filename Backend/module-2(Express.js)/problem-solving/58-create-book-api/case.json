@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "url": "/api/books",
+  "expected": {
+    "id": 3,
+    "title": "Express Basics"
+  },
+  "body": {
+    "title": "Express Basics"
+  },
+  "headers": {},
+  "status": 201,
+  "response_headers": {}
+}

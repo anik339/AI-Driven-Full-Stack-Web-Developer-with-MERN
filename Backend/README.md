@@ -1,33 +1,31 @@
 # MERN Backend Learning Workspace — Node.js + Express.js
 
-The original previously generated `module-1(node.js)` is preserved. New `module-2(Express.js)` has been added.
+This folder contains two backend learning modules and practical API projects. Run commands from this `Backend/` directory unless a project README says otherwise.
 
 ```text
 Backend/
-├── package.json           <- RUN npm HERE
-├── module-1(node.js)/     <- 18 lessons, 50 problems, 5 Node projects
-├── module-2(Express.js)/  <- 20 lessons, 50 problems, 5 Express API projects
-│   ├── practice-code/
-│   ├── problem-solving/
-│   ├── projects/
-│   └── resource/
-└── scripts/
+├── package.json                    # Install dependencies and run shared scripts here
+├── module-1(node.js)/               # 18 lessons, 50 challenges, 5 projects
+├── module-2(Express.js)/            # 30 lessons, 60 challenges, 6 projects
+├── project/Task-Manager-REST-API/   # Separate TaskFlow capstone
+├── scripts/                         # Node.js module verification
+└── CODE-TOUR-BN.md                  # Bengali backend code explanation
 ```
 
-## First-time setup (VS Code)
-
-Extract ZIP, open the **inner Backend folder** where `package.json` is located. In a terminal:
+## First-time setup
 
 ```powershell
-dir package.json
 node -v
 npm install
-npm run express:lesson:01
+npm run verify
+npm run express:verify
 ```
 
-Open http://localhost:4301, then Ctrl+C to stop.
+Node.js 18 or newer is required. `npm install` installs Express and the third-party middleware packages used by the new Express lessons/project. It also creates `Backend/package-lock.json`; keep that lockfile in Git after a successful install so future installs use a consistent dependency tree. No `.env` file or API key is required for the basic lessons.
 
-## Node.js Module 1 (original commands kept)
+## Module 01 — Node.js
+
+**18 lessons · 50 problem-solving challenges · 5 practice projects**
 
 ```powershell
 npm run lesson:01
@@ -35,21 +33,47 @@ npm run problems:all
 npm run project:01
 ```
 
-## Express Module 2 (new separate commands)
+Read [Module 01 README](module-1%28node.js%29/README.md) and `module-1(node.js)/practice-code/README.md` first.
+
+## Module 02 — Express.js
+
+**30 lessons · 60 API challenges · 6 practical API projects**
 
 ```powershell
 npm run express:lesson:01
+npm run express:lesson:21
+npm run express:lesson:22
+npm run express:lesson:30
 npm run express:problems:all
-npm run express:problems:outputs
-npm run express:project:01
+npm run express:project:06
 npm run express:test
 npm run express:verify
 ```
 
-Project ports: 4401 Ticket Desk, 4402 Inventory Orders, 4403 Appointments, 4404 Task Tracker, 4405 Knowledge Desk.
+Project ports: 4401 Ticket Desk, 4402 Inventory Orders, 4403 Appointments, 4404 Team Task Tracker, 4405 Knowledge Desk, 4606 Course Library API.
 
-**Important:** `npm install` is required to install Express 5; this ZIP does not include `node_modules`. Node.js >= 18 required. No API key needed for the offline demos.
+Read [Express.js README](module-2%28Express.js%29/README.md) and [Bengali start guide](module-2%28Express.js%29/resource/00-START-HERE-BN.md).
 
-**Learning warning:** `50 passed` refers to provided solutions, not completion of learner `challenge.js`.
+## Course Library API — latest class topics together
 
-**Security note:** The 5 APIs are industry-inspired teaching demos using single-process JSON files. They lack real authentication, database transactions and production hardening.
+`module-2(Express.js)/projects/06-course-library-api/` includes:
+
+- Middleware order, Helmet, Morgan, CORS and cookie-parser
+- Multer multipart image upload with file-size/type limits
+- Signed demo cookie routes
+- `.env` configuration through dotenv
+- Route/controller/service/repository separation
+- REST CRUD endpoints, validation, 404 and central error handling
+- Automated HTTP tests
+
+The matching vanilla JavaScript frontend is `../frontend/projects/06-course-library-client/`. Start the API with `npm run express:project:06` from this folder.
+
+## TaskFlow capstone
+
+`project/Task-Manager-REST-API/` is a separate Node.js + Express task manager. Follow its own README because it has its own `package.json` and scripts.
+
+## Limitations
+
+The Node/Express practice APIs are educational demos. Some use in-memory arrays or local JSON files; they are not MongoDB-backed production systems. The new cookie endpoints demonstrate cookie handling, not real user authentication. Never commit `.env`, secrets, `node_modules/` or generated upload data.
+
+For a detailed Bengali explanation of the backend code layers, read [CODE-TOUR-BN.md](CODE-TOUR-BN.md).

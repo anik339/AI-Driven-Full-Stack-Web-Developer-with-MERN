@@ -1,0 +1,10 @@
+GET http://localhost:4327/api/books
+
+### Create a book
+POST http://localhost:4327/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Code Notes",
+  "author": "A. Student"
+}

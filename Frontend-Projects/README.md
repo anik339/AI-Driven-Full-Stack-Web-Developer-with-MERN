@@ -1,6 +1,6 @@
 # Anik Chandra Dey — Complete Frontend Portfolio Pack
 
-This repository contains five independent frontend learning projects and a root launch page.
+This folder contains a launch page and supporting guides for five frontend projects. The actual project source folders are kept centrally in `../frontend/projects/` so the root repository has one canonical copy of each project.
 
 ## Projects
 
@@ -21,9 +21,9 @@ No framework, package installation, backend, database, or payment integration is
 
 ## Run
 
-Open the root `index.html` with VS Code Live Server, then choose a project. Each project can also run independently from its own `index.html`.
+Open `Frontend-Projects/index.html` with VS Code Live Server, then choose a project. The launcher opens the canonical project folders under `frontend/projects/`. Each project can also run independently from its own `index.html`.
 
-See [START_HERE_BN.md](START_HERE_BN.md) for Bangla setup instructions and limitations. See each project folder's `README.md` for project-specific details.
+See [START_HERE_BN.md](START_HERE_BN.md) for Bangla setup instructions and limitations. See the README inside each `../frontend/projects/` folder for project-specific details.
 
 ## Owner details
 

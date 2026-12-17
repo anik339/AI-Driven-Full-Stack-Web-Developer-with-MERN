@@ -2,7 +2,7 @@
   "name": "mern-backend-node-and-express-learning-lab",
   "version": "1.0.0",
   "private": true,
-  "description": "Module 1 Node.js + Module 2 Express.js | 18+20 lessons, 50+50 problems, 5+5 projects",
+  "description": "Node.js + Express.js learning workspace | 18+30 lessons, 50+60 challenges, 5+6 projects",
   "type": "commonjs",
   "engines": {
     "node": ">=18"
@@ -88,7 +88,7 @@
     "express:problems:outputs": "node \"module-2(Express.js)/scripts/run-problems.js\" --outputs",
     "express:verify": "node \"module-2(Express.js)/scripts/verify.js\"",
     "express:test": "node \"module-2(Express.js)/scripts/run-project-tests.js\"",
-    "express:dev": "nodemon \"module-2(Express.js)/practice-code/02-installation-basic-server/index.js\"",
+    "express:dev": "nodemon \"module-2(Express.js)/practice-code/02-installing-express-js-and-basic-server/index.js\"",
     "express:lesson:01": "node \"module-2(Express.js)/practice-code/01-introduction-to-express-js/index.js\"",
     "express:lesson:02": "node \"module-2(Express.js)/practice-code/02-installing-express-js-and-basic-server/index.js\"",
     "express:lesson:03": "node \"module-2(Express.js)/practice-code/03-introduction-to-postman/index.js\"",
@@ -163,10 +163,37 @@
     "express:project:02": "node \"module-2(Express.js)/projects/02-inventory-orders/server.js\"",
     "express:project:03": "node \"module-2(Express.js)/projects/03-appointment-booking/server.js\"",
     "express:project:04": "node \"module-2(Express.js)/projects/04-team-task-tracker/server.js\"",
-    "express:project:05": "node \"module-2(Express.js)/projects/05-ai-knowledge-desk/server.js\""
+    "express:project:05": "node \"module-2(Express.js)/projects/05-ai-knowledge-desk/server.js\"",
+    "express:lesson:21": "node \"module-2(Express.js)/practice-code/21-understanding-middleware/index.js\"",
+    "express:lesson:22": "node \"module-2(Express.js)/practice-code/22-multipart-form-data-multer/index.js\"",
+    "express:lesson:23": "node \"module-2(Express.js)/practice-code/23-third-party-middleware/index.js\"",
+    "express:lesson:24": "node \"module-2(Express.js)/practice-code/24-cookies-in-express/index.js\"",
+    "express:lesson:25": "node \"module-2(Express.js)/practice-code/25-env-dotenv-and-gitignore/index.js\"",
+    "express:lesson:26": "node \"module-2(Express.js)/practice-code/26-industrial-folder-structure/index.js\"",
+    "express:lesson:27": "node \"module-2(Express.js)/practice-code/27-rest-api-project-part-1/index.js\"",
+    "express:lesson:28": "node \"module-2(Express.js)/practice-code/28-rest-api-project-part-2/index.js\"",
+    "express:lesson:29": "node \"module-2(Express.js)/practice-code/29-rest-api-project-part-3/index.js\"",
+    "express:lesson:30": "node \"module-2(Express.js)/practice-code/30-undefined-route-404/index.js\"",
+    "express:problem:51": "node \"module-2(Express.js)/problem-solving/51-global-middleware-header/solution.js\"",
+    "express:problem:52": "node \"module-2(Express.js)/problem-solving/52-route-middleware-access/solution.js\"",
+    "express:problem:53": "node \"module-2(Express.js)/problem-solving/53-security-middleware-header/solution.js\"",
+    "express:problem:54": "node \"module-2(Express.js)/problem-solving/54-set-signed-cookie/solution.js\"",
+    "express:problem:55": "node \"module-2(Express.js)/problem-solving/55-read-cookie/solution.js\"",
+    "express:problem:56": "node \"module-2(Express.js)/problem-solving/56-environment-mode/solution.js\"",
+    "express:problem:57": "node \"module-2(Express.js)/problem-solving/57-list-books-api/solution.js\"",
+    "express:problem:58": "node \"module-2(Express.js)/problem-solving/58-create-book-api/solution.js\"",
+    "express:problem:59": "node \"module-2(Express.js)/problem-solving/59-undefined-route/solution.js\"",
+    "express:problem:60": "node \"module-2(Express.js)/problem-solving/60-central-error-handler/solution.js\"",
+    "express:project:06": "node \"module-2(Express.js)/projects/06-course-library-api/server.js\""
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.0"

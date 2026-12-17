@@ -1,0 +1,8 @@
+### Set a signed cookie
+POST http://localhost:4324/cookies/set
+
+### Read the cookie (send the same cookie jar)
+GET http://localhost:4324/cookies/read
+
+### Clear the cookie
+POST http://localhost:4324/cookies/clear

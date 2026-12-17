@@ -1,19 +1,17 @@
-# GitHub-এ Repository Push করার বাংলা নির্দেশনা
+# VS Code দিয়ে GitHub-এ Repository Push করার বাংলা গাইড
 
-এই ZIP-এ তোমার আটটি learning module, ৪০০টি problem-solving exercise, JavaScript projects এবং updated Ostad Learning Tracker একসঙ্গে সাজানো হয়েছে।
+এই guide বর্তমান repository update করার জন্য। ZIP-এর মধ্যে `.git` history থাকে না; তাই existing GitHub repository update করলে তোমার আগের local repository folder-এর hidden `.git` folder অক্ষত রাখতে হবে।
 
-## ১ — Backup এবং Extract
+## ১. ZIP extract ও সঠিক folder নির্বাচন
 
-1. তোমার বর্তমান repository folder-এর একটি backup রাখো।
-2. ZIP Extract করো।
-3. Extract করা `AI-Driven-Full-Stack-Web-Developer-with-MERN` folder-এর ভেতরের সব file/folder তোমার আগের local repository root-এ copy/merge করো।
-4. Replace চাইলে updated files replace করবে।
+1. ZIP extract করো।
+2. Extract করা folder-এর ভেতরে `README.md`, `index.html`, `frontend/`, `Backend/`, `Assignment/` আছে কি না দেখো।
+3. তোমার existing local Git repository-এর root folder-এ নতুন files/folders merge করো। Existing `.git` folder delete বা replace করবে না।
+4. VS Code → File → Open Folder দিয়ে সেই existing repository root folder open করো। শুধু ZIP-এর বাইরের wrapper folder open করবে না।
 
-**খুব গুরুত্বপূর্ণ:** আগের repository-এর hidden `.git` folder delete করবে না। এই ZIP-এ `.git` রাখা হয়নি, যাতে তোমার existing Git history এবং remote connection নিরাপদ থাকে।
+## ২. Remote ও branch যাচাই
 
-## ২ — VS Code-এ সঠিক folder খোলো
-
-VS Code → File → Open Folder → তোমার আগের repository root folder নির্বাচন করো। তারপর Terminal → New Terminal খুলে চালাও:
+VS Code → Terminal → New Terminal:
 
 ```powershell
 git status
@@ -21,13 +19,46 @@ git remote -v
 git branch --show-current
 ```
 
-`git remote -v`-তে এই repository URL দেখা উচিত:
+`git remote -v`-এ তোমার expected GitHub repository URL থাকতে হবে। Push-এর আগে existing repository folder-এর একটি backup রাখবে। এই ZIP-এর README-তে পূর্বের repository link `https://github.com/anik339/AI-Driven-Full-Stack-Web-Developer-with-MERN.git` রাখা হয়েছে। তোমার remote আলাদা হলে push করার আগে সেটি যাচাই করো।
 
-```text
-https://github.com/anik339/AI-Driven-Full-Stack-Web-Developer-with-MERN.git
+**যদি remote ভুল হয়:** আগে `git remote -v` দেখে নিশ্চিত হও; তারপর প্রয়োজন হলে:
+
+```powershell
+git remote set-url origin YOUR_GITHUB_REPOSITORY_URL
 ```
 
-## ৩ — Push-এর আগে পরীক্ষা
+কোনো remote না থাকলে এবং তুমি নিশ্চিতভাবে নতুন remote যুক্ত করতে চাইলে:
+
+```powershell
+git remote add origin YOUR_GITHUB_REPOSITORY_URL
+```
+
+## ৩. Push-এর আগে Backend পরীক্ষা
+
+```powershell
+cd Backend
+npm install
+npm run verify
+npm run express:verify
+npm run problems:all
+npm run express:problems:all
+npm run express:test
+cd ..
+```
+
+যেকোনো command fail করলে error না বুঝে push করবে না। সফল `npm install`-এর পরে তৈরি হওয়া `Backend/package-lock.json` review করে commit করবে। Project 06 চালিয়ে দেখতে চাইলে:
+
+```powershell
+cd Backend
+Copy-Item "module-2(Express.js)/projects/06-course-library-api/.env.example" "module-2(Express.js)/projects/06-course-library-api/.env"
+npm run express:project:06
+```
+
+Frontend client `frontend/projects/06-course-library-client/` VS Code Live Server দিয়ে চালাও। `.env`-এর `CLIENT_ORIGIN` Live Server-এর exact origin-এর সঙ্গে মিলতে হবে।
+
+## ৪. GitHub-এ কী commit হবে তা পরীক্ষা
+
+Repository root-এ ফিরে:
 
 ```powershell
 git diff --check
@@ -37,28 +68,62 @@ git diff --cached --check
 git status --short
 ```
 
-Staged changes দেখে নিশ্চিত হও যে কোনো `.env`, password, API secret, `node_modules` বা ব্যক্তিগত ফাইল commit হচ্ছে না।
+Staged list মনোযোগ দিয়ে দেখো। নিচের কিছু commit হওয়া উচিত নয়:
 
-## ৪ — Commit ও Push
+- `.env` বা অন্য secret file
+- `node_modules/`
+- generated `uploads/` files
+- password, API key, personal access token
+- temporary logs বা local runtime data
+
+`.env.example` এবং `uploads/.gitkeep` commit করা ঠিক আছে।
+
+## ৫. Commit ও Push
+
+বর্তমান branch-এর নাম আগে দেখো:
 
 ```powershell
-git commit -m "Complete eight learning modules and add 400 practice problems"
+git branch --show-current
+```
+
+তারপর:
+
+```powershell
+git commit -m "Add Express middleware lessons and Course Library API"
 git push origin main
 ```
 
-যদি `git branch --show-current`-এ `master` দেখায়, তাহলে `git push origin master` ব্যবহার করবে।
+যদি branch-এর নাম `master` হয়, তাহলে `git push origin master` ব্যবহার করবে। অন্য branch হলে সেই branch name ব্যবহার করবে।
 
-## ৫ — GitHub-এ যাচাই
+## ৬. VS Code Source Control দিয়ে push
 
-Push-এর পরে repository refresh করে দেখো:
+Terminal-এর বদলে UI ব্যবহার করতে চাইলে:
 
-- Root `README.md` এবং `index.html` দেখা যাচ্ছে কি না।
-- `Ostad_Learning_Tracker/index.html` আছে কি না।
-- Module 01–08 আটটি folder আছে কি না।
-- `Problem-Solving`-এ আটটি module set এবং প্রতিটিতে ৫০টি problem folder আছে কি না।
-- Module 06, 07 ও 08-এর JavaScript project hub আছে কি না।
-- `Assignment/index.html` এবং `GITHUB_PUSH_GUIDE_BN.md` আছে কি না।
+1. বাম পাশের Source Control icon খোলো।
+2. Changes list review করো।
+3. `+` দিয়ে প্রয়োজনীয় file stage করো; সব file stage করার আগে `.env`/`node_modules` আছে কি না দেখো।
+4. Message box-এ `Add Express middleware lessons and Course Library API` লিখো।
+5. Commit চাপো।
+6. `...` menu → Push অথবা Sync Changes নির্বাচন করো।
 
-## Error হলে
+## ৭. GitHub-এ push-এর পর যাচাই
 
-কোনো command error দিলে error text কপি করে পাঠাবে। Error না বুঝে `.git` delete করবে না, `git init` চালাবে না এবং force push করবে না।
+GitHub repository refresh করে দেখো:
+
+- Root README ও `index.html`-এ updated module counts দেখা যাচ্ছে।
+- `frontend/modules/`-এ Module 01–09 আছে।
+- `Backend/module-1(node.js)/`-এ Node lessons, challenges ও projects আছে।
+- `Backend/module-2(Express.js)/practice-code/`-এ ৩০টি lesson আছে।
+- Express `problem-solving/`-এ ৬০টি challenge আছে।
+- Express `projects/`-এ ৬টি project আছে।
+- `frontend/projects/06-course-library-client/` এবং backend `06-course-library-api/` আছে।
+- কোনো `.env`, `node_modules/` বা uploaded test file commit হয়নি।
+
+## ৮. সমস্যা হলে
+
+- `fatal: not a git repository`: VS Code-এ ভুল folder open করা হয়েছে; existing repository root open করো।
+- `src refspec main does not match any`: branch name `git branch --show-current` দিয়ে যাচাই করো।
+- `rejected / non-fast-forward`: আগে remote changes বুঝে `git pull --rebase origin main` বিবেচনা করো; conflict না বুঝে force push করবে না।
+- `ENOENT package.json`: terminal ভুল folder-এ আছে; `dir package.json` চালিয়ে folder নিশ্চিত করো।
+
+**কখনো `.git` delete, `git push --force`, বা `git reset --hard` চালাবে না—যতক্ষণ না command-এর প্রভাব পুরোপুরি বুঝছ।**

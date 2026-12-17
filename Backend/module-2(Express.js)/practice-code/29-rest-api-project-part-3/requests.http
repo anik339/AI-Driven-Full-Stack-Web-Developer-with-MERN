@@ -1,0 +1,16 @@
+GET http://localhost:4329/api/books
+
+### Valid create
+POST http://localhost:4329/api/books
+Content-Type: application/json
+
+{"title":"Middleware Handbook","author":"D. Student"}
+
+### Invalid create (expect 400)
+POST http://localhost:4329/api/books
+Content-Type: application/json
+
+{"title":"x","author":""}
+
+### Unknown route (expect 404)
+GET http://localhost:4329/not-a-real-route

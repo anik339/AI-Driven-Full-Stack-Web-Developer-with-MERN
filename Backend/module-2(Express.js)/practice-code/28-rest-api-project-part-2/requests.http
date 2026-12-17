@@ -1,0 +1,17 @@
+GET http://localhost:4328/api/books
+GET http://localhost:4328/api/books/1
+
+### Create
+POST http://localhost:4328/api/books
+Content-Type: application/json
+
+{"title":"REST API Design","author":"C. Learner"}
+
+### Update
+PATCH http://localhost:4328/api/books/1
+Content-Type: application/json
+
+{"title":"Node.js from Zero"}
+
+### Delete
+DELETE http://localhost:4328/api/books/2

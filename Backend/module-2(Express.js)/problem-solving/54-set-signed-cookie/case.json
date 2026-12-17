@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "url": "/cookie",
+  "expected": {
+    "cookieSet": true
+  },
+  "body": null,
+  "headers": {},
+  "status": 200,
+  "response_headers": {},
+  "response_header_includes": {
+    "set-cookie": "theme="
+  }
+}

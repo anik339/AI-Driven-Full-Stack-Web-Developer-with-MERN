@@ -5,9 +5,9 @@
 ## কীভাবে চালাবে
 
 1. ZIP Extract করো।
-2. Extract করা `Anik-Chandra-Dey-Frontend-Portfolio-Pack` folder VS Code-এ Open করো।
-3. প্রথমে root-এর `index.html` চালাও (Live Server দিয়ে)। এখান থেকে পাঁচটি project খুলতে পারবে।
-4. প্রতিটি project আলাদাভাবেও চালানো যাবে: সংশ্লিষ্ট folder-এর `index.html` → **Open with Live Server**।
+2. Extract করা main repository folder VS Code-এ Open করো।
+3. `Frontend-Projects/index.html`-এ right-click করে **Open with Live Server** করো। Launcher থেকে পাঁচটি project খুলতে পারবে।
+4. প্রতিটি project-এর source `frontend/projects/`-এর সংশ্লিষ্ট folder-এ আছে; সেখানকার `index.html` → **Open with Live Server** করো।
 5. প্রতিটি project-এর `README.md`-এ feature, file structure, run instruction এবং limitation লেখা আছে।
 
 ## পাঁচটি project
