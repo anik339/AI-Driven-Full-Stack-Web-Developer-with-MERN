@@ -1,0 +1,14 @@
+{
+  "name": "multer-file-upload-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express.js single and multiple file upload assignment using Multer.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/multer.js && node --check src/routes/upload.routes.js && node --check src/middleware/upload-error-handler.js && node --check public/js/app.js"
+  },
+  "engines": { "node": ">=20.11.0" },
+  "dependencies": { "express": "^5.1.0", "multer": "^2.0.2" }
+}

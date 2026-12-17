@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Express.js and Multer single and multiple file upload demo." />
+  <title>Multer File Upload | Express.js Assignment</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Multer Upload home">
+      <span class="brand__mark">MU</span><span>Multer Upload</span>
+    </a>
+    <span class="header-tag">Express.js Assignment</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">EXPRESS.JS · MULTER · FILE HANDLING</p>
+      <h1>Upload files with confidence.</h1>
+      <p class="hero__description">A beginner-friendly demonstration of single and multiple file uploads using Express.js and Multer.</p>
+      <div class="hero__facts">
+        <span>Maximum 5 MB per file</span><span>Up to 5 files at once</span><span>Images and PDF files</span>
+      </div>
+    </section>
+
+    <section class="upload-grid" aria-label="File upload options">
+      <article class="upload-card">
+        <div class="card-icon">01</div>
+        <p class="card-label">SINGLE FILE</p>
+        <h2>Upload one file</h2>
+        <p class="card-description">Select one supported image or PDF file and upload it to the server.</p>
+        <form id="single-upload-form">
+          <label class="file-picker" for="single-file">
+            <span class="file-picker__icon">↑</span>
+            <span class="file-picker__title">Choose a file</span>
+            <span class="file-picker__hint">JPG, PNG, GIF, WEBP or PDF</span>
+            <input id="single-file" name="file" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf" required />
+          </label>
+          <p class="selected-files" id="single-selected" aria-live="polite">No file selected.</p>
+          <button class="button button--primary" type="submit">Upload single file</button>
+        </form>
+        <div class="status" id="single-status" role="status" aria-live="polite"></div>
+      </article>
+
+      <article class="upload-card">
+        <div class="card-icon card-icon--secondary">02</div>
+        <p class="card-label">MULTIPLE FILES</p>
+        <h2>Upload multiple files</h2>
+        <p class="card-description">Select up to five supported files and upload them in one request.</p>
+        <form id="multiple-upload-form">
+          <label class="file-picker" for="multiple-files">
+            <span class="file-picker__icon">↑</span>
+            <span class="file-picker__title">Choose files</span>
+            <span class="file-picker__hint">Select up to 5 files</span>
+            <input id="multiple-files" name="files" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf" multiple required />
+          </label>
+          <p class="selected-files" id="multiple-selected" aria-live="polite">No files selected.</p>
+          <button class="button button--secondary" type="submit">Upload multiple files</button>
+        </form>
+        <div class="status" id="multiple-status" role="status" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section class="info-panel">
+      <div><p class="card-label">HOW IT WORKS</p><h2>Multer handles incoming files.</h2></div>
+      <p>The browser sends a multipart/form-data request. Multer reads the uploaded file, checks configured limits, and saves it in the server's <code>uploads/</code> directory.</p>
+    </section>
+
+    <footer class="site-footer">
+      <span>Built for Express.js and Multer practice.</span>
+      <a href="/api/health" target="_blank" rel="noreferrer">Check API status</a>
+    </footer>
+  </main>
+</body>
+</html>
