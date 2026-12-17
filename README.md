@@ -12,6 +12,8 @@
 
 ![Express.js](https://img.shields.io/badge/Express.js-Framework-black?style=flat-square&logo=express)
 
+![Frontend CI](https://github.com/anik339/AI-Driven-Full-Stack-Web-Developer-with-MERN/actions/workflows/frontend-ci.yml/badge.svg)
+
 
 <p align="center">
   <img src="https://img.shields.io/badge/Full--Stack-Development-blue?style=for-the-badge" alt="Full Stack Development" />
