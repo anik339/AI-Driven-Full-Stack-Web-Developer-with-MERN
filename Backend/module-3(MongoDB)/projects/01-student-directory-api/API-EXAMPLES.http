@@ -1,0 +1,27 @@
+### Health check
+GET http://localhost:4601/api/students
+
+### Filter and paginate
+GET http://localhost:4601/api/students?department=CSE&page=1&limit=5
+
+### Create
+POST http://localhost:4601/api/students
+Content-Type: application/json
+
+{
+  "name": "Arif",
+  "email": "arif@example.com",
+  "department": "EEE",
+  "age": 22
+}
+
+### Replace the ID with one returned by GET/POST
+PATCH http://localhost:4601/api/students/REPLACE_WITH_OBJECT_ID
+Content-Type: application/json
+
+{
+  "active": false
+}
+
+### Delete
+DELETE http://localhost:4601/api/students/REPLACE_WITH_OBJECT_ID

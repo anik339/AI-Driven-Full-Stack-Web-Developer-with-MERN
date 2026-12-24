@@ -1,0 +1,36 @@
+### List products
+GET http://localhost:4602/api/products
+
+### Filter category
+GET http://localhost:4602/api/products?category=Electronics
+
+### Low stock report
+GET http://localhost:4602/api/products/low-stock?threshold=5
+
+### Create product
+POST http://localhost:4602/api/products
+Content-Type: application/json
+
+{
+  "sku": "MON-501",
+  "name": "27-inch Monitor",
+  "category": "Electronics",
+  "price": 18500,
+  "stock": 6
+}
+
+### Add 5 units (replace ID)
+PATCH http://localhost:4602/api/products/REPLACE_WITH_OBJECT_ID/stock
+Content-Type: application/json
+
+{
+  "change": 5
+}
+
+### Remove 2 units
+PATCH http://localhost:4602/api/products/REPLACE_WITH_OBJECT_ID/stock
+Content-Type: application/json
+
+{
+  "change": -2
+}

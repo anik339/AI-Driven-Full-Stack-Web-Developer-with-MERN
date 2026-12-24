@@ -1,0 +1,39 @@
+{
+  "name": "mern-backend-mongodb-learning-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MongoDB learning module: 42 lessons and 20 query challenges with Node.js Driver, Mongoose and Express integration",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "verify": "node scripts/verify.js",
+    "problems": "node scripts/run-problems.js",
+    "seed": "mongosh \"mongodb://127.0.0.1:27017/mern_learning\" --file practice-code/00-setup-sample-data/index.js",
+    "lesson:40": "node practice-code/40-connect-nodejs-to-mongodb-using-the-official-driver/index.js",
+    "lesson:41": "node practice-code/41-mongoose-schema-model-and-crud/index.js",
+    "api": "node practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
+    "dev": "nodemon practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
+    "lesson:42": "node practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
+    "project:01": "npm --prefix \"projects/01-student-directory-api\" start",
+    "project:01:seed": "npm --prefix \"projects/01-student-directory-api\" run seed",
+    "project:02": "npm --prefix \"projects/02-inventory-stock-api\" start",
+    "project:02:seed": "npm --prefix \"projects/02-inventory-stock-api\" run seed",
+    "project:03": "npm --prefix \"projects/03-blog-knowledge-base\" start",
+    "project:03:seed": "npm --prefix \"projects/03-blog-knowledge-base\" run seed",
+    "project:04": "npm --prefix \"projects/04-sales-analytics-api\" start",
+    "project:04:seed": "npm --prefix \"projects/04-sales-analytics-api\" run seed",
+    "project:05": "npm --prefix \"projects/05-helpdesk-ticketing-api\" start",
+    "project:05:seed": "npm --prefix \"projects/05-helpdesk-ticketing-api\" run seed"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

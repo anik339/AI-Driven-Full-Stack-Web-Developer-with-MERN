@@ -1,0 +1,8 @@
+### Dashboard overview ($facet)
+GET http://localhost:4604/api/reports/overview
+
+### Revenue grouped by product category ($lookup + $group)
+GET http://localhost:4604/api/reports/sales-by-category
+
+### Orders with populated references
+GET http://localhost:4604/api/orders

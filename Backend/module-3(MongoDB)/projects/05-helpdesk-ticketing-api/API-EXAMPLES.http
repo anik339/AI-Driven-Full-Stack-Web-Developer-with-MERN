@@ -1,0 +1,27 @@
+### List customers and copy a customer _id
+GET http://localhost:4605/api/customers
+
+### Create ticket (requires replica set / Atlas for transaction)
+POST http://localhost:4605/api/tickets
+Content-Type: application/json
+
+{
+  "customerId": "REPLACE_WITH_CUSTOMER_OBJECT_ID",
+  "subject": "Cannot access my account",
+  "description": "Password reset link is not arriving in my email inbox.",
+  "priority": "high"
+}
+
+### List tickets
+GET http://localhost:4605/api/tickets
+
+### Get ticket with activity history
+GET http://localhost:4605/api/tickets/REPLACE_WITH_TICKET_OBJECT_ID
+
+### Change status (also creates activity event in same transaction)
+PATCH http://localhost:4605/api/tickets/REPLACE_WITH_TICKET_OBJECT_ID/status
+Content-Type: application/json
+
+{
+  "status": "in_progress"
+}

@@ -1,0 +1,28 @@
+### Recent posts
+GET http://localhost:4603/api/posts
+
+### Full-text search
+GET http://localhost:4603/api/posts/search?q=MongoDB
+
+### Tag analytics
+GET http://localhost:4603/api/reports/tags
+
+### Create post
+POST http://localhost:4603/api/posts
+Content-Type: application/json
+
+{
+  "title": "Learning Aggregation",
+  "body": "Aggregation pipelines process documents in ordered stages. Each stage filters, groups, joins or reshapes the documents.",
+  "author": "Your Name",
+  "tags": ["mongodb", "aggregation"]
+}
+
+### Add embedded comment (replace ID)
+POST http://localhost:4603/api/posts/REPLACE_WITH_OBJECT_ID/comments
+Content-Type: application/json
+
+{
+  "author": "Reader",
+  "body": "This example helped me understand embedded documents."
+}
