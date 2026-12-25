@@ -166,5 +166,29 @@
     "folder": "28-javascript-numbers",
     "title": "JavaScript Numbers",
     "duration": "13 min"
+  },
+  {
+    "topic": 29,
+    "folder": "29-generator-functions",
+    "title": "Generator Functions",
+    "duration": "6 min"
+  },
+  {
+    "topic": 30,
+    "folder": "30-recursive-functions",
+    "title": "Recursive Functions",
+    "duration": "6 min"
+  },
+  {
+    "topic": 31,
+    "folder": "31-object-hasownproperty",
+    "title": "Object.hasOwnProperty",
+    "duration": "5 min"
+  },
+  {
+    "topic": 32,
+    "folder": "32-set-and-map-collections",
+    "title": "Set and Map Collections",
+    "duration": "8 min"
   }
 ]
