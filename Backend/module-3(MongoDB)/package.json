@@ -14,7 +14,7 @@
     "lesson:40": "node practice-code/40-connect-nodejs-to-mongodb-using-the-official-driver/index.js",
     "lesson:41": "node practice-code/41-mongoose-schema-model-and-crud/index.js",
     "api": "node practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
-    "dev": "nodemon practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
+    "dev": "node --watch practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
     "lesson:42": "node practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
     "project:01": "npm --prefix \"projects/01-student-directory-api\" start",
     "project:01:seed": "npm --prefix \"projects/01-student-directory-api\" run seed",
@@ -30,10 +30,7 @@
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
-    "mongodb": "^6.12.0",
-    "mongoose": "^8.9.5"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.9"
+    "mongodb": "^7.10.1",
+    "mongoose": "^9.13.6"
   }
 }

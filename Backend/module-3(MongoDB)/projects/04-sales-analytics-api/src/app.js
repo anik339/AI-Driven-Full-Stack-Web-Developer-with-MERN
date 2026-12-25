@@ -1,6 +1,8 @@
-// Sales analytics endpoints powered by aggregation pipelines.
+﻿// Sales analytics endpoints powered by aggregation pipelines.
 const express = require('express'); // Express.
-const Order = require('./models/Order'); // Order model.
+const Order = require('./models/Order');
+require('./models/Customer');
+require('./models/Product'); // Order model.
 const app = express(); // Create API app.
 app.use(express.json()); // Parse JSON.
 
@@ -54,3 +56,4 @@ app.use((error, req, res, next) => { // Central error handler.
   console.error(error); res.status(500).json({ message: 'Internal server error' }); // Generic error.
 });
 module.exports = app;
+

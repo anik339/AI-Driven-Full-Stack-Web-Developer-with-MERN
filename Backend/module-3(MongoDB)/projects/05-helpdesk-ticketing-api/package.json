@@ -14,8 +14,8 @@
     "seed": "node seed.js"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
+    "dotenv": "^16.6.1",
     "express": "^5.3.0",
-    "mongoose": "^8.9.5"
+    "mongoose": "^9.13.6"
   }
 }
