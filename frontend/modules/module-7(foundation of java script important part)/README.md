@@ -48,7 +48,7 @@ module-7(foundation of java script important part)/
 4. Dynamic Product Cart
 5. Smart Signup Form Validator
 
-## How to run any lesson or project
+## বাংলা Study Guide ও Code Tour\n\n- [বাংলা Study Guide](STUDY-GUIDE-BN.md): DOM, selectors, text, attributes, events, propagation, delegation, debugging ও revision।\n- প্রতিটি lesson/project-এর নিজস্ব `README.md`-এ সংশ্লিষ্ট example-এর উদ্দেশ্য ও run instructions দেখো।\n\n## How to run any lesson or project
 
 1. Open the required subfolder in VS Code.
 2. Open `index.html`.
@@ -71,7 +71,7 @@ First complete the 11 Practice Code lessons in order. Then build the five projec
 
 ## Important learning note
 
-The code comments are written in simple English. Try to explain each function in your own words after running it. This will help you understand and maintain the code later.
+The code comments use simple English where a comment adds context. Use the Bengali Study Guide for the concepts, then explain each function in your own words after running it. Comments describe intent and non-obvious decisions; they do not repeat every line.
 
 ## Open the module dashboard
 
