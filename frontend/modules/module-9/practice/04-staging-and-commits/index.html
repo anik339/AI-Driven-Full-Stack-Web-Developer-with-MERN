@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Staging Area and Meaningful Commits | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,27 +20,27 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Staging Area and Meaningful Commits</h1>
 <p>Stage specific changes, inspect what is staged, and write clear commit messages.</p>
-<p>     ## Learn</p>
-<p> - <code>git add</code> moves selected changes into the staging area.</p>
-<p> - A commit records the staged snapshot.</p>
-<p> - Small commits make code review and debugging easier.</p>
-<p> ## Commands</p>
+<h2>Learn</h2>
+<ul><li><code>git add</code> moves selected changes into the staging area.</li><li>A commit records the staged snapshot.</li><li>Small commits make code review and debugging easier.</li></ul>
+
+
+<h2>Commands</h2>
 <pre><code> git add README.md
  git add src/
  git add -A
  git diff --cached
- git commit -m &quot;feat: add project navigation&quot;</code></pre>
-<p> ## Practise</p>
-<p> 1. Change two different files.</p>
-<p> 2. Stage only one file and inspect <code>git status</code>.</p>
-<p> 3. Run <code>git diff --cached</code> before committing.</p>
-<p> 4. Commit the first file, then stage and commit the second file separately.</p>
-<p> ## Commit message examples</p>
-<p> - <code>feat: add task filtering</code></p>
-<p> - <code>fix: handle empty search input</code></p>
-<p> - <code>docs: explain local setup</code></p>
-<p> - <code>refactor: extract task validation</code></p>
-<p> ## Challenge</p>
+ git commit -m "feat: add project navigation"</code></pre>
+<h2>Practise</h2>
+<ol><li>Change two different files.</li><li>Stage only one file and inspect <code>git status</code>.</li><li>Run <code>git diff --cached</code> before committing.</li><li>Commit the first file, then stage and commit the second file separately.</li></ol>
+
+
+
+<h2>Commit message examples</h2>
+<ul><li><code>feat: add task filtering</code></li><li><code>fix: handle empty search input</code></li><li><code>docs: explain local setup</code></li><li><code>refactor: extract task validation</code></li></ul>
+
+
+
+<h2>Challenge</h2>
 <p> Write three commits that each represent one understandable change. Avoid vague messages such as <code>update</code>, <code>final</code>, or <code>changes</code>.</p>
 <h2>Study method</h2>
 <ol>

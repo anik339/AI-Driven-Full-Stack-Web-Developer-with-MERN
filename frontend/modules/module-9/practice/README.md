@@ -1,5 +1,8 @@
 # Module 9 Practice Lessons
 
+বাংলায় পড়ার জন্য Module 09-এর মূল folder-এর [`STUDY-GUIDE-BN.md`](../STUDY-GUIDE-BN.md) দেখো।
+
+
 Complete these 22 lessons in order. Lessons 01–13 focus on Git and GitHub. Lessons 14–22 deepen JavaScript OOP beyond the introductory class/object material covered earlier.
 
 | # | Topic | Practice type |

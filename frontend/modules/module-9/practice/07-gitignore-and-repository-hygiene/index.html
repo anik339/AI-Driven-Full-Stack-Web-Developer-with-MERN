@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>`.gitignore` and Repository Hygiene | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,7 +20,7 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1><code>.gitignore</code> and Repository Hygiene</h1>
 <p>Keep generated files, dependencies, local configuration, and secrets out of Git history.</p>
-<p>     ## Example <code>.gitignore</code></p>
+<h2>Example .gitignore</h2>
 <pre><code> node_modules/
  .env
  .env.*
@@ -30,14 +31,14 @@
  .DS_Store
  Thumbs.db
  *.log</code></pre>
-<p> ## Practise</p>
-<p> 1. Add a <code>.gitignore</code> to the disposable practice repository.</p>
-<p> 2. Create a temporary file named <code>.env</code> and verify it is ignored with <code>git status</code>.</p>
-<p> 3. Run <code>git check-ignore -v .env</code> to see which rule matched.</p>
-<p> 4. Inspect <code>git status --ignored</code>.</p>
-<p> ## Important</p>
+<h2>Practise</h2>
+<ol><li>Add a <code>.gitignore</code> to the disposable practice repository.</li><li>Create a temporary file named <code>.env</code> and verify it is ignored with <code>git status</code>.</li><li>Run <code>git check-ignore -v .env</code> to see which rule matched.</li><li>Inspect <code>git status --ignored</code>.</li></ol>
+
+
+
+<h2>Important</h2>
 <p> <code>.gitignore</code> does not automatically untrack a file that was already committed. If a harmless generated file was tracked by mistake, <code>git rm --cached &lt;path&gt;</code> removes it from the index while keeping the local file. If a secret was committed, rotate/revoke it immediately; deleting the file in a later commit does not erase it from history.</p>
-<p> ## Challenge</p>
+<h2>Challenge</h2>
 <p> Create a <code>.gitignore</code> suitable for a Node.js project and explain why <code>.env.example</code> can be committed while <code>.env</code> should remain local.</p>
 <h2>Study method</h2>
 <ol>

@@ -6,7 +6,7 @@ Use static methods for class-level utilities and factory methods for controlled 
 Open `index.html` with VS Code Live Server. The example runs from `script.js` and prints its result on the page and in DevTools Console.
 
 ## Expected result
-git-github-workflow | valid: true
+Course: Object-Oriented JavaScript (Intermediate)\nFactory returns Course instance: true
 
 ## Challenge
 Create a `Course.fromJSON(data)` static factory method that validates the input and returns a Course instance.

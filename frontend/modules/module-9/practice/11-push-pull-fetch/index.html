@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Push, Pull and Fetch | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,25 +20,25 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Push, Pull and Fetch</h1>
 <p>Synchronize local and remote branches while avoiding accidental overwrites.</p>
-<p>     ## Commands</p>
+<h2>Commands</h2>
 <pre><code> git remote -v
  git fetch origin
  git status -sb
  git pull --ff-only
  git push -u origin feature/your-branch
  git push</code></pre>
-<p> ## Understand</p>
-<p> - <code>fetch</code> downloads remote objects and updates remote-tracking references without merging into your current branch.</p>
-<p> - <code>pull</code> fetches and then integrates remote changes.</p>
-<p> - <code>push</code> sends your local commits to the remote.</p>
-<p> - <code>-u</code> sets the upstream branch for convenient future push/pull commands.</p>
-<p> ## Practise</p>
-<p> 1. Push a feature branch to your practice GitHub repository.</p>
-<p> 2. Edit the README through GitHub&#x27;s web interface.</p>
-<p> 3. Fetch and inspect the remote update.</p>
-<p> 4. Pull the change into your local branch.</p>
-<p> 5. Make another local commit and push it.</p>
-<p> ## Challenge</p>
+<h2>Understand</h2>
+<ul><li><code>fetch</code> downloads remote objects and updates remote-tracking references without merging into your current branch.</li><li><code>pull</code> fetches and then integrates remote changes.</li><li><code>push</code> sends your local commits to the remote.</li><li><code>-u</code> sets the upstream branch for convenient future push/pull commands.</li></ul>
+
+
+
+<h2>Practise</h2>
+<ol><li>Push a feature branch to your practice GitHub repository.</li><li>Edit the README through GitHub's web interface.</li><li>Fetch and inspect the remote update.</li><li>Pull the change into your local branch.</li><li>Make another local commit and push it.</li></ol>
+
+
+
+
+<h2>Challenge</h2>
 <p> Explain why you should inspect <code>git status</code> and fetch remote updates before starting collaborative work.</p>
 <h2>Study method</h2>
 <ol>

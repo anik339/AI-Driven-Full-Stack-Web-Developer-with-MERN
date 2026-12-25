@@ -55,3 +55,41 @@ test("ProjectService rejects malformed backup data", () => {
   const service = new ProjectService(new MemoryRepository());
   assert.throws(() => service.importJSON('{"projects":"not-an-array"}'), /valid codetrack backup/i);
 });
+
+
+test("ProjectService rejects unsupported backup versions without replacing current data", () => {
+  const service = new ProjectService(new MemoryRepository());
+  const originalId = service.getProjects()[0].id;
+  const invalid = JSON.stringify({
+    application: "CodeTrack",
+    schemaVersion: 99,
+    projects: [{ id: "other", name: "Other", tasks: [] }]
+  });
+  assert.throws(() => service.importJSON(invalid), /valid codetrack backup/i);
+  assert.equal(service.getProjects()[0].id, originalId);
+});
+
+test("ProjectService rejects duplicate project names in imported backups", () => {
+  const service = new ProjectService(new MemoryRepository());
+  const backup = {
+    application: "CodeTrack",
+    schemaVersion: 1,
+    projects: [
+      { id: "p1", name: "Portfolio", tasks: [] },
+      { id: "p2", name: "portfolio", tasks: [] }
+    ]
+  };
+  assert.throws(() => service.importJSON(JSON.stringify(backup)), /duplicate project names/i);
+  assert.equal(service.getProjects().length, 1);
+});
+
+test("ProjectService rejects malformed task records in imported backups", () => {
+  const service = new ProjectService(new MemoryRepository());
+  const backup = {
+    application: "CodeTrack",
+    schemaVersion: 1,
+    projects: [{ id: "p1", name: "Portfolio", tasks: [{ title: "Task", status: "blocked" }] }]
+  };
+  assert.throws(() => service.importJSON(JSON.stringify(backup)), /valid task status/i);
+  assert.equal(service.getProjects()[0].name, "My Development Board");
+});

@@ -297,7 +297,7 @@ class AppController {
     link.href = url;
     link.download = "codetrack-backup.json";
     link.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     this.notify("JSON backup exported.");
   }
 
@@ -305,6 +305,12 @@ class AppController {
     const [file] = event.target.files ?? [];
     if (!file) return;
     try {
+      if (file.size > 2_000_000) {
+        throw new Error("Backup file must be smaller than 2 MB.");
+      }
+      if (!file.name.toLowerCase().endsWith(".json")) {
+        throw new Error("Choose a CodeTrack .json backup file.");
+      }
       this.service.importJSON(await file.text());
       this.activeProjectId = this.service.getProjects()[0].id;
       this.resetTaskForm();

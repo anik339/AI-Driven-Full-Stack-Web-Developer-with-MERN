@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Undo Changes Safely | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,21 +20,21 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Undo Changes Safely</h1>
 <p>Choose the correct recovery command for unstaged changes, staged changes, and shared commits.</p>
-<p>     ## Commands to understand</p>
+<h2>Commands to understand</h2>
 <pre><code> git restore &lt;file&gt;
  git restore --staged &lt;file&gt;
  git revert &lt;commit-hash&gt;
  git commit --amend</code></pre>
-<p> ## Decision guide</p>
-<p> - <code>git restore &lt;file&gt;</code> discards unstaged edits in that file. Use only when you are certain you do not need them.</p>
-<p> - <code>git restore --staged &lt;file&gt;</code> unstages a file but keeps its working-tree edits.</p>
-<p> - <code>git revert &lt;commit&gt;</code> creates a new commit that reverses an earlier commit. It is generally appropriate for shared history.</p>
-<p> - <code>git commit --amend</code> replaces the latest local commit; avoid amending commits already shared with others unless your team explicitly agrees.</p>
-<p> ## Practise</p>
+<h2>Decision guide</h2>
+<ul><li><code>git restore &lt;file&gt;</code> discards unstaged edits in that file. Use only when you are certain you do not need them.</li><li><code>git restore --staged &lt;file&gt;</code> unstages a file but keeps its working-tree edits.</li><li><code>git revert &lt;commit&gt;</code> creates a new commit that reverses an earlier commit. It is generally appropriate for shared history.</li><li><code>git commit --amend</code> replaces the latest local commit; avoid amending commits already shared with others unless your team explicitly agrees.</li></ul>
+
+
+
+<h2>Practise</h2>
 <p> In your disposable Git lab, create a change, stage it, unstage it, and inspect the status at each step.</p>
-<p> ## Challenge</p>
+<h2>Challenge</h2>
 <p> For each of these situations, choose a safe command: (1) unstage a file, (2) discard a throwaway local edit, (3) reverse a commit already pushed to GitHub.</p>
-<p> ## Safety</p>
+<h2>Safety</h2>
 <p> Do not experiment with <code>git reset --hard</code>, force-push, or destructive cleanup commands in your main learning repository. They can permanently remove work or rewrite shared history.</p>
 <h2>Study method</h2>
 <ol>

@@ -4,7 +4,9 @@ const output = document.querySelector("#output");
 
     class Task {
   constructor(title) {
-    if (!title.trim()) throw new Error("A task title is required.");
+    if (typeof title !== "string" || !title.trim()) {
+      throw new TypeError("A task title is required.");
+    }
     this.title = title.trim();
     this.completed = false;
   }

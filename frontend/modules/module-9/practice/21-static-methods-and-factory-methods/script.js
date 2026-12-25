@@ -1,24 +1,40 @@
 const output = document.querySelector("#output");
-    const lines = [];
-    const show = (label, value) => lines.push(`${label}: ${value}`);
+const lines = [];
+const show = (label, value) => lines.push(`${label}: ${value}`);
 
-    class Slug {
-  static fromTitle(title) {
-    return title
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+class Course {
+  constructor(name, level) {
+    const cleanName = String(name ?? "").trim();
+    const cleanLevel = String(level ?? "").trim();
+    if (!cleanName || !cleanLevel) {
+      throw new TypeError("Course name and level are required.");
+    }
+    this.name = cleanName;
+    this.level = cleanLevel;
   }
 
-  static isValid(value) {
-    return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+  describe() {
+    return `${this.name} (${this.level})`;
+  }
+
+  static fromJSON(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new TypeError("Course data must be an object.");
+    }
+    return new Course(data.name, data.level);
+  }
+
+  static isCourse(value) {
+    return value instanceof Course;
   }
 }
 
-const slug = Slug.fromTitle("Git & GitHub Workflow");
+const course = Course.fromJSON({
+  name: "Object-Oriented JavaScript",
+  level: "Intermediate"
+});
 
-    show("Generated slug", slug);
-show("Slug valid", Slug.isValid(slug));
-output.textContent = lines.join("\n");
-console.log(lines.join("\n"));
+show("Course", course.describe());
+show("Factory returns Course instance", Course.isCourse(course));
+output.textContent = lines.join("\\n");
+console.log(lines.join("\\n"));

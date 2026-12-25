@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Install and Configure Git | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,24 +20,24 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Install and Configure Git</h1>
 <p>Check Git installation and configure the author identity used in commit metadata.</p>
-<p>     ## Learn</p>
-<p> - Verify the installation and inspect the Git version.</p>
-<p> - Configure a name and email for commit authorship.</p>
-<p> - Understand global configuration versus repository-local configuration.</p>
-<p> ## Commands</p>
+<h2>Learn</h2>
+<ul><li>Verify the installation and inspect the Git version.</li><li>Configure a name and email for commit authorship.</li><li>Understand global configuration versus repository-local configuration.</li></ul>
+
+
+<h2>Commands</h2>
 <pre><code> git --version
- git config --global user.name &quot;Your Name&quot;
- git config --global user.email &quot;you@example.com&quot;
+ git config --global user.name "Your Name"
+ git config --global user.email "you@example.com"
  git config --global --list</code></pre>
 <p> Replace the example name and email with the identity you want recorded in commits. These values are not your GitHub password.</p>
-<p> ## Practise</p>
-<p> 1. Run <code>git --version</code>.</p>
-<p> 2. Set your author name and email.</p>
-<p> 3. Run <code>git config --global --list</code> and verify the values.</p>
-<p> 4. Open a repository and run <code>git config --list --show-origin</code> to see where settings come from.</p>
-<p> ## Challenge</p>
+<h2>Practise</h2>
+<ol><li>Run <code>git --version</code>.</li><li>Set your author name and email.</li><li>Run <code>git config --global --list</code> and verify the values.</li><li>Open a repository and run <code>git config --list --show-origin</code> to see where settings come from.</li></ol>
+
+
+
+<h2>Challenge</h2>
 <p> Set a repository-specific name for a disposable practice repository and explain which configuration takes precedence.</p>
-<p> ## Safety</p>
+<h2>Safety</h2>
 <p> Never place passwords, personal access tokens, or private SSH keys in Git configuration files that you plan to commit.</p>
 <h2>Study method</h2>
 <ol>

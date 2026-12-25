@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Resolve Merge Conflicts | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,23 +20,23 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Resolve Merge Conflicts</h1>
 <p>Recognize conflict markers, choose the intended final content, and complete a merge safely.</p>
-<p>     ## How a conflict happens</p>
+<h2>How a conflict happens</h2>
 <p> Two branches change overlapping lines in the same file. Git cannot choose the correct result automatically.</p>
-<p> ## Conflict markers</p>
+<h2>Conflict markers</h2>
 <pre><code> &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
  content from the current branch
  =======
  content from the branch being merged
  &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/example</code></pre>
-<p> ## Practise</p>
-<p> 1. Create a branch and edit one line in <code>README.md</code>.</p>
-<p> 2. Switch to <code>main</code> and change the same line differently.</p>
-<p> 3. Merge the feature branch into <code>main</code>.</p>
-<p> 4. Open the conflicted file and decide what the final content should be.</p>
-<p> 5. Remove all conflict markers, save the file, run <code>git status</code>, stage the resolved file, and complete the merge commit if Git requires it.</p>
-<p> ## Challenge</p>
+<h2>Practise</h2>
+<ol><li>Create a branch and edit one line in <code>README.md</code>.</li><li>Switch to <code>main</code> and change the same line differently.</li><li>Merge the feature branch into <code>main</code>.</li><li>Open the conflicted file and decide what the final content should be.</li><li>Remove all conflict markers, save the file, run <code>git status</code>, stage the resolved file, and complete the merge commit if Git requires it.</li></ol>
+
+
+
+
+<h2>Challenge</h2>
 <p> Resolve a conflict while preserving both useful changes, then inspect the final diff.</p>
-<p> ## Review</p>
+<h2>Review</h2>
 <p> Never leave <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, or <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers in committed files.</p>
 <h2>Study method</h2>
 <ol>

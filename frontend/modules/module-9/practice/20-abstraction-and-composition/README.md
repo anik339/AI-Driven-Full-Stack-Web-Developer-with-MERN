@@ -6,7 +6,7 @@ Hide implementation details behind a small public API and build behavior by comp
 Open `index.html` with VS Code Live Server. The example runs from `script.js` and prints its result on the page and in DevTools Console.
 
 ## Expected result
-subtotal: 1000 | tax: 50 | total: 1050
+Order summary: subtotal: 1000 | tax: 50 | total: 1050
 
 ## Challenge
 Replace `TaxCalculator` with a different calculator object without changing `OrderSummary`. Explain how composition reduces direct dependency on implementation details.

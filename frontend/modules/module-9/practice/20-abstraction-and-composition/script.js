@@ -19,7 +19,8 @@ class OrderSummary {
   }
 }
 
-const summary = new OrderSummary(new TaxCalculator());
+const orderSummary = new OrderSummary(new TaxCalculator());
+const summary = orderSummary.calculate(1000);
 
     show("Order summary", `subtotal: ${summary.subtotal} | tax: ${summary.tax} | total: ${summary.total}`);
 output.textContent = lines.join("\n");

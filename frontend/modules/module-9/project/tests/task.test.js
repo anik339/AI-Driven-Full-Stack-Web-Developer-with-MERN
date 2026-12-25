@@ -35,3 +35,23 @@ test("Task detects overdue unfinished work", () => {
   assert.equal(overdue.isOverdue, true);
   assert.equal(completed.isOverdue, false);
 });
+
+
+test("Task rejects invalid priority, status, calendar dates and descriptions", () => {
+  assert.throws(() => new Task({ title: "Bad priority", priority: "urgent" }), /valid priority/i);
+  assert.throws(() => new Task({ title: "Bad status", status: "blocked" }), /valid task status/i);
+  assert.throws(() => new Task({ title: "Bad date", dueDate: "2026-02-31" }), /real calendar date/i);
+  assert.throws(() => new Task({ title: "Long description", description: "x".repeat(301) }), /300 characters/i);
+});
+
+test("Task update validates atomically and preserves original values on failure", () => {
+  const task = new Task({ title: "Original title", priority: "low" });
+  assert.throws(() => task.update({ title: "Changed title", priority: "urgent" }), /valid priority/i);
+  assert.equal(task.title, "Original title");
+  assert.equal(task.priority, "low");
+});
+
+test("Task accepts a valid date-only due date", () => {
+  const task = new Task({ title: "Calendar task", dueDate: "2028-02-29" });
+  assert.equal(task.dueDate, "2028-02-29");
+});

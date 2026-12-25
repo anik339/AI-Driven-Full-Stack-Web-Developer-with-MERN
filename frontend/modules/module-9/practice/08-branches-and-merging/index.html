@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Branches and Merging | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,24 +20,24 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Branches and Merging</h1>
 <p>Use feature branches to isolate work and merge completed changes back into the main branch.</p>
-<p>     ## Commands</p>
+<h2>Commands</h2>
 <pre><code> git branch
  git switch -c feature/add-about-page
  git status
  git add .
- git commit -m &quot;feat: add about page&quot;
+ git commit -m "feat: add about page"
  git switch main
  git merge feature/add-about-page
  git branch -d feature/add-about-page</code></pre>
-<p> ## Practise</p>
-<p> 1. Create a feature branch from <code>main</code>.</p>
-<p> 2. Make a small change and commit it.</p>
-<p> 3. Switch back to <code>main</code>.</p>
-<p> 4. Merge the feature branch.</p>
-<p> 5. Inspect the graph with <code>git log --oneline --graph --all</code>.</p>
-<p> ## Challenge</p>
+<h2>Practise</h2>
+<ol><li>Create a feature branch from <code>main</code>.</li><li>Make a small change and commit it.</li><li>Switch back to <code>main</code>.</li><li>Merge the feature branch.</li><li>Inspect the graph with <code>git log --oneline --graph --all</code>.</li></ol>
+
+
+
+
+<h2>Challenge</h2>
 <p> Create two feature branches with separate changes and merge both into <code>main</code>.</p>
-<p> ## Team habit</p>
+<h2>Team habit</h2>
 <p> Keep <code>main</code> stable. Do new work on a short, descriptive branch such as <code>feature/task-search</code> or <code>fix/mobile-navigation</code>.</p>
 <h2>Study method</h2>
 <ol>

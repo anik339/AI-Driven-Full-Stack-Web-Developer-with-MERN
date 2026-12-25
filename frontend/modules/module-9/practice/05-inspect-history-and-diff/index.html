@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Inspect History with Status, Log and Diff | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,7 +20,7 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>Inspect History with Status, Log and Diff</h1>
 <p>Read repository history and compare working-tree, staged, and committed changes.</p>
-<p>     ## Commands</p>
+<h2>Commands</h2>
 <pre><code> git status
  git log --oneline
  git log --oneline --graph --decorate --all
@@ -27,15 +28,15 @@
  git diff
  git diff --cached
  git diff HEAD~1 HEAD</code></pre>
-<p> ## Understand</p>
-<p> - <code>git status</code> explains the current state.</p>
-<p> - <code>git log</code> lists commits.</p>
-<p> - <code>git show</code> inspects one commit.</p>
-<p> - <code>git diff</code> shows unstaged changes.</p>
-<p> - <code>git diff --cached</code> shows staged changes.</p>
-<p> ## Practise</p>
+<h2>Understand</h2>
+<ul><li><code>git status</code> explains the current state.</li><li><code>git log</code> lists commits.</li><li><code>git show</code> inspects one commit.</li><li><code>git diff</code> shows unstaged changes.</li><li><code>git diff --cached</code> shows staged changes.</li></ul>
+
+
+
+
+<h2>Practise</h2>
 <p> Make one edit, inspect the unstaged diff, stage it, inspect the staged diff, commit it, and inspect the new commit with <code>git show</code>.</p>
-<p> ## Challenge</p>
+<h2>Challenge</h2>
 <p> Find the commit that introduced a chosen line and explain how the diff helps you understand what changed.</p>
 <h2>Study method</h2>
 <ol>

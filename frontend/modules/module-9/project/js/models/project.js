@@ -1,18 +1,36 @@
 import { createId } from "../ids.js";
 import { Task } from "./task.js";
 
+function validateTimestamp(value) {
+  if (typeof value !== "string" || !value.trim() || Number.isNaN(Date.parse(value))) {
+    throw new TypeError("Project createdAt must be a valid date-time string.");
+  }
+  return value;
+}
+
 export class Project {
   #name;
   #tasks;
 
-  constructor({ id = createId(), name, tasks = [], createdAt = new Date().toISOString() }) {
+  constructor({ id = createId(), name, tasks = [], createdAt = new Date().toISOString() } = {}) {
     const cleanName = String(name ?? "").trim();
     if (!cleanName) throw new TypeError("Project name is required.");
     if (cleanName.length > 48) throw new RangeError("Project names must be 48 characters or fewer.");
-    this.id = id;
+    if (typeof id !== "string" || !id.trim()) {
+      throw new TypeError("Project ID must be a non-empty string.");
+    }
+    if (!Array.isArray(tasks)) throw new TypeError("Project tasks must be an array.");
+
+    const taskInstances = tasks.map((task) => task instanceof Task ? task : Task.fromJSON(task));
+    const taskIds = taskInstances.map((task) => task.id);
+    if (new Set(taskIds).size !== taskIds.length) {
+      throw new TypeError("A project backup cannot contain duplicate task IDs.");
+    }
+
+    this.id = id.trim();
     this.#name = cleanName;
-    this.#tasks = tasks.map((task) => task instanceof Task ? task : Task.fromJSON(task));
-    this.createdAt = createdAt;
+    this.#tasks = taskInstances;
+    this.createdAt = validateTimestamp(createdAt);
   }
 
   get name() { return this.#name; }
@@ -20,12 +38,15 @@ export class Project {
 
   rename(name) {
     const cleanName = String(name ?? "").trim();
-    if (!cleanName || cleanName.length > 48) throw new TypeError("Enter a project name of 1–48 characters.");
+    if (!cleanName || cleanName.length > 48) {
+      throw new TypeError("Enter a project name of 1–48 characters.");
+    }
     this.#name = cleanName;
   }
 
   addTask(task) {
     if (!(task instanceof Task)) throw new TypeError("Project.addTask expects a Task instance.");
+    if (this.findTask(task.id)) throw new Error("A task with this ID already exists in the project.");
     this.#tasks.unshift(task);
     return task;
   }
@@ -66,6 +87,9 @@ export class Project {
   }
 
   static fromJSON(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new TypeError("Project backup entry must be an object.");
+    }
     return new Project(data);
   }
 }

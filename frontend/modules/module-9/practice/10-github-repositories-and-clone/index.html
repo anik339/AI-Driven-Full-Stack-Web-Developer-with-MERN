@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>GitHub Repositories, Clone and Remotes | Module 9</title>
-<link rel="stylesheet" href="../_shared/style.css">
+<link href="../_shared/style.css" rel="stylesheet"/>
 <style>
 .lesson-body{margin-top:22px;padding:24px;border:1px solid #dce5f0;border-radius:14px;background:#fff}
 .lesson-body h1{font-size:1.8rem;margin:0 0 12px}.lesson-body h2{margin:25px 0 9px;font-size:1.2rem}
@@ -19,23 +20,23 @@
 <p class="eyebrow">Module 9 · Git &amp; GitHub</p>
 <article class="lesson-body"><h1>GitHub Repositories, Clone and Remotes</h1>
 <p>Create or inspect a GitHub repository and connect a local copy to its remote origin.</p>
-<p>     ## Learn</p>
-<p> - A GitHub repository hosts Git history and collaboration tools.</p>
-<p> - <code>origin</code> is a conventional name for the main remote.</p>
-<p> - Cloning downloads the repository and configures its remote.</p>
-<p> ## Commands</p>
+<h2>Learn</h2>
+<ul><li>A GitHub repository hosts Git history and collaboration tools.</li><li><code>origin</code> is a conventional name for the main remote.</li><li>Cloning downloads the repository and configures its remote.</li></ul>
+
+
+<h2>Commands</h2>
 <pre><code> git clone https://github.com/OWNER/REPOSITORY.git
  cd REPOSITORY
  git remote -v
  git branch -a</code></pre>
-<p> ## Practise</p>
-<p> 1. Create a new empty practice repository on GitHub (do not create a second remote for your main course repository).</p>
-<p> 2. Clone it into a separate folder.</p>
-<p> 3. Inspect <code>git remote -v</code>.</p>
-<p> 4. Open the repository page and identify Code, Issues, Pull requests, Actions, and Settings.</p>
-<p> ## Challenge</p>
+<h2>Practise</h2>
+<ol><li>Create a new empty practice repository on GitHub (do not create a second remote for your main course repository).</li><li>Clone it into a separate folder.</li><li>Inspect <code>git remote -v</code>.</li><li>Open the repository page and identify Code, Issues, Pull requests, Actions, and Settings.</li></ol>
+
+
+
+<h2>Challenge</h2>
 <p> Explain the difference between cloning a repository and downloading its ZIP.</p>
-<p> ## Security</p>
+<h2>Security</h2>
 <p> Authenticate using Git Credential Manager or an approved SSH key. Never paste a token into a README, source file, screenshot, or chat.</p>
 <h2>Study method</h2>
 <ol>
