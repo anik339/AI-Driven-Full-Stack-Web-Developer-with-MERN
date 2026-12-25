@@ -485,3 +485,14 @@ I follow these principles while learning and building projects:
 <p align="center">
   <strong>Keep Learning. Keep Building. Keep Improving. 🚀</strong>
 </p>
+---
+
+## Documentation Hub
+
+For detailed learning materials and development instructions:
+
+- [Central Documentation Hub](docs/README.md)
+- [Unified Setup Guide](docs/SETUP-GUIDE.md)
+- [Project Structure](docs/PROJECT-STRUCTURE.md)
+
+Explore the individual learning module READMEs under `frontend/modules/`.
