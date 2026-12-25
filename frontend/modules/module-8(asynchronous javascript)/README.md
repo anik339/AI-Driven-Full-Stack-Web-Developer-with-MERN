@@ -1,11 +1,11 @@
-# Module 8 — Asynchronous & Advanced JavaScript
+﻿# Module 8 — Asynchronous & Advanced JavaScript
 
 This is the final JavaScript module in your sequence:
 - Module 6 — JavaScript fundamentals
 - Module 7 — DOM and browser events
 - Module 8 — Advanced JavaScript and asynchronous programming
 
-The screenshots contain 18 topics. All 18 are included in the same order. One additional essential lesson (19) explains the Event Loop, Microtasks and Macrotasks.
+The original 18 topics are included in the same order. Lesson 19 explains the Event Loop, Microtasks and Macrotasks. Lessons 20–24 add five supplementary topics: Strict Mode, Execution Context and Call Stack, timers, callbacks, and the four pillars of OOP. The module contains 24 practice lessons and 5 projects.
 
 ## Top-level structure
 
@@ -62,6 +62,14 @@ module-8(asynchronous javascript)/
 ## Extra essential topic
 19. Event Loop: synchronous code, microtasks and macrotasks.
 
+
+## Supplementary lessons (20–24)
+
+20. **JavaScript Strict Mode** — stricter rules, accidental globals and safer execution.
+21. **Execution Context and Call Stack** — global/function execution contexts and nested calls.
+22. **setInterval and clearInterval** — repeated timers, interval IDs and cleanup.
+23. **Callback Functions** — passing functions as arguments and callback execution.
+24. **OOP Four Pillars** — encapsulation, abstraction, inheritance and polymorphism.
 ## Five complete projects
 1. Async User Directory
 2. GitHub Profile Explorer
@@ -89,3 +97,6 @@ No npm installation or build command is required. API projects need an internet 
 ## Open the module dashboard
 
 Open `index.html` in this folder to browse every practice lesson and project. Each lesson/project folder is standalone; use VS Code Live Server to run its `index.html`.
+
+
+
