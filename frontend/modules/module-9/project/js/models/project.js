@@ -1,3 +1,4 @@
+// Project model — task collection ও project data rules এই class-এ।
 import { createId } from "../ids.js";
 import { Task } from "./task.js";
 
@@ -33,8 +34,12 @@ export class Project {
     this.createdAt = validateTimestamp(createdAt);
   }
 
-  get name() { return this.#name; }
-  get tasks() { return [...this.#tasks]; }
+  get name() {
+    return this.#name;
+  }
+  get tasks() {
+    return [...this.#tasks];
+  }
 
   rename(name) {
     const cleanName = String(name ?? "").trim();
@@ -44,6 +49,7 @@ export class Project {
     this.#name = cleanName;
   }
 
+  // Add tasks through the model; keep collection rules in a single place.
   addTask(task) {
     if (!(task instanceof Task)) throw new TypeError("Project.addTask expects a Task instance.");
     if (this.findTask(task.id)) throw new Error("A task with this ID already exists in the project.");
@@ -77,6 +83,7 @@ export class Project {
     }, { total: 0, todo: 0, "in-progress": 0, done: 0, overdue: 0 });
   }
 
+  // Plain data is needed for storage and backup; class methods are not serialized.
   toJSON() {
     return {
       id: this.id,

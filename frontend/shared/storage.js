@@ -35,18 +35,32 @@
   }
 
   function writeJSON(getStorage, key, value) {
-    try { getStorage().setItem(key, JSON.stringify(value)); return true; }
-    catch { return false; }
+    try {
+      getStorage().setItem(key, JSON.stringify(value));
+      return true;
+    }
+    catch {
+      return false;
+    }
   }
 
   function readText(getStorage, key, fallback = '') {
-    try { return getStorage().getItem(key) ?? fallback; }
-    catch { return fallback; }
+    try {
+      return getStorage().getItem(key) ?? fallback;
+    }
+    catch {
+      return fallback;
+    }
   }
 
   function writeText(getStorage, key, value) {
-    try { getStorage().setItem(key, String(value)); return true; }
-    catch { return false; }
+    try {
+      getStorage().setItem(key, String(value));
+      return true;
+    }
+    catch {
+      return false;
+    }
   }
 
   // Cart data persisted by an older version may reference removed products.
@@ -56,9 +70,9 @@
     const totals = new Map();
     for (const item of Array.isArray(cart) ? cart : []) {
       if (!item || !ids.has(item.id) || !Number.isSafeInteger(item.quantity) || item.quantity < 1) continue;
-      totals.set(item.id, Math.min(maximum, (totals.get(item.id) || 0) + item.quantity));
+      totals.set(item.id, Math.min(maximum, (totals.get(item.id) || 0 ) + item.quantity));
     }
-    return [...totals].map(([id, quantity]) => ({ id, quantity }));
+    return [...totals].map(([id, quantity]) => ( { id, quantity }));
   }
 
   function normalizeWishlist(wishlist, products) {

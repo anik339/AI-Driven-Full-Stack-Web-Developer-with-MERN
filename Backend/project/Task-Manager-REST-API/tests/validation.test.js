@@ -4,7 +4,7 @@ const { validateTask, parseListQuery } = require('../src/utils/validation');
 
 test('create task: trims title and accepts valid fields', () => {
   assert.deepEqual(validateTask({ title: '  Learn Express  ', status: 'todo', dueDate: '2027-02-28' }),
-    { title: 'Learn Express', status: 'todo', dueDate: '2027-02-28' });
+  { title: 'Learn Express', status: 'todo', dueDate: '2027-02-28' });
 });
 test('create task: title required', () => assert.throws(() => validateTask({}), /title is required/));
 test('create task: too short title rejected', () => assert.throws(() => validateTask({ title: 'A' }), /3–120/));
@@ -14,7 +14,7 @@ test('create task: reject unknown properties', () => assert.throws(() => validat
 test('patch task: partial update allowed', () => assert.deepEqual(validateTask({ status: 'done' }, { partial: true }), { status: 'done' }));
 test('patch task: empty patch rejected', () => assert.throws(() => validateTask({}, { partial: true }), /At least one/));
 test('list query: defaults are safe', () => assert.deepEqual(parseListQuery({}),
-  { status: undefined, priority: undefined, search: '', sortBy: 'createdAt', order: 'desc', page: 1, limit: 10 }));
+{ status: undefined, priority: undefined, search: '', sortBy: 'createdAt', order: 'desc', page: 1, limit: 10 }));
 test('list query: reject invalid pagination', () => assert.throws(() => parseListQuery({ limit: '999' }), /between 1 and 100/));
 test('list query: reject unsafe search and sort', () => {
   assert.throws(() => parseListQuery({ sortBy: 'password' }), /Invalid sortBy/);

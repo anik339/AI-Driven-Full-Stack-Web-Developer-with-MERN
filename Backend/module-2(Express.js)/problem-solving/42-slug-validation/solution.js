@@ -6,7 +6,10 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.get("/articles/:slug",(req,res)=>{if(!/^[a-z0-9-]+$/.test(req.params.slug))return res.status(400).json({error:"Invalid slug"});res.json({slug:req.params.slug});});
+app.get("/articles/:slug", (req, res) => {
+  if (!/^[a-z0-9-]+$/.test(req.params.slug)) return res.status(400).json({error: "Invalid slug"});
+  res.json({slug: req.params.slug});
+});
 
 // Start locally if you run this specific file.
 if (require.main === module) {

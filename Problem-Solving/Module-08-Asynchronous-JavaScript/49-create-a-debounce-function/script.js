@@ -15,7 +15,8 @@ function runExample() {
     };
   }
   const input = document.createElement("input");
-  input.className = "demo-input"; input.placeholder = "Type quickly...";
+  input.className = "demo-input";
+  input.placeholder = "Type quickly...";
   area.replaceChildren(input);
   const searchLater = debounce(value => {
     output.textContent = `Search now for: ${value}`;

@@ -1,7 +1,7 @@
-function add(x, a) { 
-	let y = x + a;
+function add(x, a) {
+  let y = x + a;
 
-	return y;
+  return y;
 }
 
 

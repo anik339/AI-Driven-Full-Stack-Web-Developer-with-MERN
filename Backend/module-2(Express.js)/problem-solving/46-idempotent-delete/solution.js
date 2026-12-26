@@ -6,7 +6,11 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-const ids=new Set([7]);app.delete("/records/:id",(req,res)=>{ids.delete(Number(req.params.id));res.status(204).end();});
+const ids = new Set([7]);
+app.delete("/records/:id", (req, res) => {
+  ids.delete(Number(req.params.id));
+  res.status(204).end();
+});
 
 // Start locally if you run this specific file.
 if (require.main === module) {

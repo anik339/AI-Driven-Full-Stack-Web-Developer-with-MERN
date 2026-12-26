@@ -50,7 +50,9 @@ showResult("Missing phone", user.profile?.phone);
 // Spread expands values; rest collects arguments into an array.
 const skills = ["HTML", "CSS", "JavaScript"];
 const moreSkills = [...skills, "React"];
-function addAll(...numbers) { return numbers.reduce((sum, number) => sum + number, 0); }
+function addAll(...numbers) {
+  return numbers.reduce((sum, number) => sum + number, 0);
+}
 showResult("Skills with spread", moreSkills);
 showResult("Sum with rest", addAll(10, 20, 30));
 
@@ -58,5 +60,5 @@ showResult("Sum with rest", addAll(10, 20, 30));
 showResult("5 & 1", 5 & 1);
 showResult("5 | 1", 5 | 1);
 showResult("10 + 5 * 2", 10 + 5 * 2);
-showResult("(10 + 5) * 2", (10 + 5) * 2);
+showResult("(10 + 5) * 2", (10 + 5 ) * 2);
 showNote("Prefer === over == in most application code. Use parentheses when an expression is difficult to read.");

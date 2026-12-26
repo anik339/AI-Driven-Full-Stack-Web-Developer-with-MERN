@@ -17,7 +17,9 @@ function runExample() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const posts = await response.json();
       output.textContent = `Posts returned: ${posts.length}\n${posts.map(post => post.title).join("\n")}`;
-    } catch (error) { output.textContent = `Request failed: ${error.message}`; }
+    } catch (error) {
+      output.textContent = `Request failed: ${error.message}`;
+    }
   }
   searchPosts();
 }

@@ -16,10 +16,16 @@ class BankAccount {
     this.#balance += amount;
     return true;
   }
-  getBalance() { return this.#balance; }
-  static createDefault(owner) { return new BankAccount(owner, 0); }
+  getBalance() {
+    return this.#balance;
+  }
+  static createDefault(owner) {
+    return new BankAccount(owner, 0);
+  }
   // Abstraction: callers use deposit/getBalance without managing internal validation.
-  describe() { return `${this.owner}: account ready`; }
+  describe() {
+    return `${this.owner}: account ready`;
+  }
 }
 
 // Inheritance: SavingsAccount reuses BankAccount behaviour.
@@ -29,7 +35,9 @@ class SavingsAccount extends BankAccount {
     this.interestRate = interestRate;
   }
   // Polymorphism: this method overrides the parent method.
-  describe() { return `${this.owner}: savings account at ${this.interestRate}%`; }
+  describe() {
+    return `${this.owner}: savings account at ${this.interestRate}%`;
+  }
 }
 
 const accounts = [new BankAccount("Ava", 100), new SavingsAccount("Noah", 200, 4)];

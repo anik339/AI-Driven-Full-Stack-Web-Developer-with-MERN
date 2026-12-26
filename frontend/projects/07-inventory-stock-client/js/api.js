@@ -1,6 +1,7 @@
 // Network layer: the local server forwards these calls to the existing Express API.
 const ROOT = '/api/products';
 
+// Central HTTP boundary: change request/response handling here, not in every click handler.
 async function request(path = '', options = {}) {
   let response;
   try {
@@ -13,7 +14,7 @@ async function request(path = '', options = {}) {
     throw new Error('Cannot connect to the inventory server. Start the backend and refresh.');
   }
   if (response.status === 204) return null;
-  const result = await response.json().catch(() => ({}));
+  const result = await response.json().catch (() => ( {}));
   if (!response.ok) throw new Error(result.message || 'Request failed (' + response.status + ')');
   return result.data;
 }

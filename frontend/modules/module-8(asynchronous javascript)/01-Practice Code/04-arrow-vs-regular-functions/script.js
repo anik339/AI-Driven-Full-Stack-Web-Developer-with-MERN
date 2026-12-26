@@ -1,9 +1,13 @@
-const regularAdd = function(a, b) { return a + b; };
+const regularAdd = function(a, b) {
+  return a + b;
+};
 const arrowAdd = (a, b) => a + b;
 
 const profile = {
   name: "Riley",
-  regularMethod: function() { return this.name; },
+  regularMethod: function() {
+    return this.name;
+  },
   // Arrow functions do not get this from the object that calls them.
   arrowMethod: () => "Arrow functions use lexical this."
 };

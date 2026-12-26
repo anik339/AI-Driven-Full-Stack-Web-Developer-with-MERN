@@ -7,4 +7,7 @@ async function start() { // Start only after DB is connected.
   const port = Number(process.env.PORT) || 4603; // Port config.
   app.listen(port, () => console.log(`Blog API listening on ${port}`)); // Listen.
 }
-start().catch((error) => { console.error(error); process.exitCode = 1; }); // Startup error.
+start().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // Startup error.

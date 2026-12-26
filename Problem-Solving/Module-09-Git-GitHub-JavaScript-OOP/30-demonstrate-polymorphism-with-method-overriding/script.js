@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -22,14 +26,18 @@ function runExample() {
 
 function runSolution() {
   class EmailNotification {
-    constructor(address) { this.address = address; }
+    constructor(address) {
+      this.address = address;
+    }
     send(message) {
       return `Email to ${this.address}: ${message}`;
     }
   }
 
   class SMSNotification {
-    constructor(phone) { this.phone = phone; }
+    constructor(phone) {
+      this.phone = phone;
+    }
     send(message) {
       return `SMS to ${this.phone}: ${message}`;
     }

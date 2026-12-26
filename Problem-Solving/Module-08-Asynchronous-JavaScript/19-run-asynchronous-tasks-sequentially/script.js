@@ -12,7 +12,7 @@ function runExample() {
     const start = performance.now();
     const first = await wait("Task A done", 350);
     const second = await wait("Task B done", 350);
-    const seconds = ((performance.now() - start) / 1000).toFixed(1);
+    const seconds = ((performance.now() - start ) / 1000).toFixed(1);
     output.textContent = `${first}\n${second}\nTotal: about ${seconds}s`;
   }
   runTasks();

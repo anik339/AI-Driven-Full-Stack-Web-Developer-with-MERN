@@ -8,15 +8,21 @@ const area = document.querySelector("#demo-area");
 
 function runExample() {
   class Employee {
-    constructor(name) { this.name = name; }
-    work() { return `${this.name} is working.`; }
+    constructor(name) {
+      this.name = name;
+    }
+    work() {
+      return `${this.name} is working.`;
+    }
   }
   class Developer extends Employee {
     constructor(name, language) {
       super(name); // Run the parent constructor before using this.
       this.language = language;
     }
-    code() { return `${this.name} writes ${this.language}.`; }
+    code() {
+      return `${this.name} writes ${this.language}.`;
+    }
   }
   const dev = new Developer("Mia", "JavaScript");
   output.textContent = `${dev.work()}\n${dev.code()}\nIs Employee: ${dev instanceof Employee}`;

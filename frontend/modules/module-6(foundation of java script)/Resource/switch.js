@@ -6,27 +6,27 @@
 
 let grade = "g";
 
-switch (grade) { 
-	case "A":
-		console.log("Your marks are between 90-100");
-		break;
-	case "B":
-		console.log("Your marks are between 80-89");
-		break;
-	case "C":
-		console.log("Your marks are between 70-79");
-		break;
-	case "D":
-		console.log("Your marks are between 60-69");
-		break;
-	case "E":
-		console.log("Your marks are between 50-59");
-		break;
-	case "F":
-		console.log("Your marks are below 50");
-		break;
-	default:
-		console.log("Invalid grade letter");
+switch (grade) {
+  case "A":
+  console.log("Your marks are between 90-100");
+  break;
+  case "B":
+  console.log("Your marks are between 80-89");
+  break;
+  case "C":
+  console.log("Your marks are between 70-79");
+  break;
+  case "D":
+  console.log("Your marks are between 60-69");
+  break;
+  case "E":
+  console.log("Your marks are between 50-59");
+  break;
+  case "F":
+  console.log("Your marks are below 50");
+  break;
+  default:
+  console.log("Invalid grade letter");
 }
 
 

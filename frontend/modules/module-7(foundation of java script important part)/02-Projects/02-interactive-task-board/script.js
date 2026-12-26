@@ -17,7 +17,9 @@ function loadTasks() {
     return [];
   }
 }
-function saveTasks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();

@@ -8,5 +8,5 @@ db.orders.aggregate([ // order data aggregate
       highestOrder: { $max: '$total' }, // সর্বোচ্চ order
       lowestOrder: { $min: '$total' }, // সর্বনিম্ন order
       orderCount: { $sum: 1 } // order count
-  } }
+    } }
 ]);

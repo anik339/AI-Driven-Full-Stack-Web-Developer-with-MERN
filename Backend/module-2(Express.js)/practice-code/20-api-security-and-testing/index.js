@@ -5,7 +5,10 @@ const express = require('express');
 const app = express();
 app.disable('x-powered-by'); // Do not advertise implementation by default.
 app.use(express.json({ limit: '10kb' })); // Limit request payload size.
-app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); next(); });
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff');
+  next();
+});
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.post('/api/echo', (req, res) => {
   if (typeof req.body?.message !== 'string' || req.body.message.length > 100) return res.status(400).json({ error: 'message must be short text' });

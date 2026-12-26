@@ -9,9 +9,12 @@ const area = document.querySelector("#demo-area");
 function runExample() {
   class Student {
     constructor(name, course) {
-      this.name = name; this.course = course;
+      this.name = name;
+      this.course = course;
     }
-    introduce() { return `${this.name} is studying ${this.course}.`; }
+    introduce() {
+      return `${this.name} is studying ${this.course}.`;
+    }
   }
   const one = new Student("Ava", "JavaScript");
   const two = new Student("Noah", "React");

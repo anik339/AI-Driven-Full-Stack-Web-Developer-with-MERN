@@ -6,7 +6,8 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.use("/private",(req,res,next)=>req.get("x-api-key")==="practice-key"?next():res.status(401).json({error:"Unauthorized"}));app.get("/private",(req,res)=>res.json({allowed:true}));
+app.use("/private", (req, res, next) => req.get("x-api-key") === "practice-key"?next(): res.status(401).json({error: "Unauthorized"}));
+app.get("/private", (req, res) => res.json({allowed: true}));
 
 // Start locally if you run this specific file.
 if (require.main === module) {

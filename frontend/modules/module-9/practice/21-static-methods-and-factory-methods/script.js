@@ -1,3 +1,4 @@
+// Static factory — instance তৈরি করার আগে raw data validate করার উদাহরণ।
 const output = document.querySelector("#output");
 const lines = [];
 const show = (label, value) => lines.push(`${label}: ${value}`);
@@ -17,6 +18,7 @@ class Course {
     return `${this.name} (${this.level})`;
   }
 
+  // Factory method belongs to the class, not an individual instance.
   static fromJSON(data) {
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new TypeError("Course data must be an object.");

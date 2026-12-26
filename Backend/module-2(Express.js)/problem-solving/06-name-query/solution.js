@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.get("/greet", (req,res) => res.json({ hello: String(req.query.name || "Guest") }));
+app.get("/greet", (req, res) => res.json({ hello: String(req.query.name || "Guest") }));
 
 // Start locally if you run this specific file.
 if (require.main === module) {

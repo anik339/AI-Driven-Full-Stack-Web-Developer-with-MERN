@@ -19,4 +19,7 @@ async function main() { // async runner
     await mongoose.disconnect(); // connection close
   }
 }
-main().catch((error) => { console.error(error); process.exitCode = 1; }); // error handler
+main().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // error handler

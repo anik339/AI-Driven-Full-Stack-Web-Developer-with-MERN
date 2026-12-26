@@ -40,7 +40,7 @@ console.log("5. Descending order:", sortArrayDescending([5, 1, 9, 3, 12]));
 
 // 6. Return true for leap years and false for other years.
 function isLeapYear(year) {
-  return year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
+  return year % 400 === 0 || ( year % 4 === 0 && year % 100 !== 0);
 }
 console.log("6. Is leap year:", isLeapYear(2024));
 

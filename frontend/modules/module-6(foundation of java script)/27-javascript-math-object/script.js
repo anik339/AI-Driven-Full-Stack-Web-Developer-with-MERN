@@ -26,7 +26,7 @@ const randomInteger = Math.floor(Math.random() * 10) + 1;
 
 // This function returns an integer including both range endpoints.
 function randomBetween(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+  return Math.floor(Math.random() * ( max - min + 1)) + min;
 }
 
 showSection("Math object practice");

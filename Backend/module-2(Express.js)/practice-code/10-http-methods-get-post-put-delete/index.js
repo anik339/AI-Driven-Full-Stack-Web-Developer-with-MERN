@@ -10,13 +10,16 @@ app.post('/notes', (req, res) => {
   if (typeof req.body?.text !== 'string' || !req.body.text.trim()) return res.status(400).json({ error: 'text required' });
   const id = Math.max(0, ...notes.keys()) + 1;
   const note = { id, text: req.body.text.trim() };
-  notes.set(id, note); res.status(201).json(note);
+  notes.set(id, note);
+  res.status(201).json(note);
 });
 app.put('/notes/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!notes.has(id)) return res.status(404).json({ error: 'Not found' });
   if (typeof req.body?.text !== 'string' || !req.body.text.trim()) return res.status(400).json({ error: 'text required' });
-  const note = { id, text: req.body.text.trim() }; notes.set(id, note); res.json(note);
+  const note = { id, text: req.body.text.trim() };
+  notes.set(id, note);
+  res.json(note);
 });
 app.delete('/notes/:id', (req, res) => notes.delete(Number(req.params.id)) ? res.status(204).end() : res.status(404).json({ error: 'Not found' }));
 app.get('/', (req, res) => res.send('Try /notes'));

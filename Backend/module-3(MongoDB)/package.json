@@ -11,7 +11,7 @@
     "verify": "node scripts/verify.js",
     "problems": "node scripts/run-problems.js",
     "seed": "mongosh \"mongodb://127.0.0.1:27017/mern_learning\" --file practice-code/00-setup-sample-data/index.js",
-    "lesson:40": "node practice-code/40-connect-nodejs-to-mongodb-using-the-official-driver/index.js",
+    "lesson:40": "node practice-code/40-connect-node-js-to-mongodb-using-the-official-driver/index.js",
     "lesson:41": "node practice-code/41-mongoose-schema-model-and-crud/index.js",
     "api": "node practice-code/42-integrate-mongodb-with-express-rest-api/index.js",
     "dev": "node --watch practice-code/42-integrate-mongodb-with-express-rest-api/index.js",

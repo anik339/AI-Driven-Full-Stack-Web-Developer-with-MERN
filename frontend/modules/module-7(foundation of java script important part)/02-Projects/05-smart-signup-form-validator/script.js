@@ -52,7 +52,7 @@ function validatePassword() {
 
 function validateConfirmPassword() {
   const valid = fields.confirm.value.length > 0 &&
-    fields.confirm.value === fields.password.value;
+  fields.confirm.value === fields.password.value;
   showError("confirm", valid ? "" : "The passwords do not match.");
   return valid;
 }

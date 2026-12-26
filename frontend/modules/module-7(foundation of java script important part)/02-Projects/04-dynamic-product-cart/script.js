@@ -140,7 +140,7 @@ function renderCart() {
   const count = cart.reduce((total, item) => total + item.quantity, 0);
   const total = cart.reduce((sum, item) => {
     const product = products.find((productItem) => productItem.id === item.productId);
-    return sum + (product ? product.price * item.quantity : 0);
+    return sum + ( product ? product.price * item.quantity : 0);
   }, 0);
 
   document.querySelector("#cart-count").textContent = count;

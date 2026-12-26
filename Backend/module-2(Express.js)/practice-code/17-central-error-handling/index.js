@@ -3,7 +3,9 @@
 // বাংলা: Express 5 async reject propagation, 404, error middleware চারটি argument।
 const express = require('express');
 const app = express();
-app.get('/failure', async (req, res) => { throw new Error('Demo error'); }); // Express 5 catches rejected promises.
+app.get('/failure', async (req, res) => {
+  throw new Error('Demo error');
+}); // Express 5 catches rejected promises.
 app.get('/', (req, res) => res.send('Try /failure'));
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 app.use((err, req, res, next) => { // 4 args = ERROR middleware.

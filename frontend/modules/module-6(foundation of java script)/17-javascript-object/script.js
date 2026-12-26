@@ -18,8 +18,10 @@ console.log("City:", user.address.city);
 
 // A method is a function stored in an object.
 const profile = {
-    name: "Anik",
-    introduce() { return `My name is ${this.name}.`; }
+  name: "Anik",
+  introduce() {
+    return `My name is ${this.name}.`;
+  }
 };
 
 // Object helper methods return keys, values, or key-value pairs.

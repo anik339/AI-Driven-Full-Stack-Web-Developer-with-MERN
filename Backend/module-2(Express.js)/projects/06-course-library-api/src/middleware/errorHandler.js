@@ -8,8 +8,8 @@ function errorHandler(error, _req, res, _next) {
   if (error instanceof multer.MulterError) {
     statusCode = 400;
     message = error.code === 'LIMIT_FILE_SIZE'
-      ? 'The selected file is larger than the upload limit.'
-      : 'The upload request could not be processed.';
+    ? 'The selected file is larger than the upload limit.'
+    : 'The upload request could not be processed.';
   }
 
   // Invalid JSON from express.json() is a client error, not a server failure.

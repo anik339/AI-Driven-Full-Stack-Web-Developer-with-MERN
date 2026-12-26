@@ -8,8 +8,8 @@ console.log(7);
 
 
 console.log("this is a loop");
-for (let i = 1; i <= 7; i++) { 
-	console.log(i);
+for (let i = 1; i <= 7; i++) {
+  console.log(i);
 }
 
 
@@ -24,8 +24,8 @@ const add2 = function (x, a) {
 // assignment statement — semicolon
 
 const add3 = (x, a) => {
-	y = x + a;
-	return y;
+  y = x + a;
+  return y;
 };                         // same, arrow function
 
 console.log(add3(5, 10));

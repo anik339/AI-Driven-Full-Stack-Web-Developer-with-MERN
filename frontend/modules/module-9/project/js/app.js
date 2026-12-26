@@ -1,3 +1,4 @@
+// UI controller — DOM events, form state ও rendering; business rules service/model-এ।
 import { ProjectService } from "./services/project-service.js";
 import { StorageRepository } from "./services/storage-repository.js";
 import { STATUS_LABELS } from "./constants.js";
@@ -13,6 +14,7 @@ class AppController {
     this.render();
   }
 
+ // Cache references once; the IDs must match index.html.
   cacheElements() {
     const byId = (id) => document.getElementById(id);
     this.projectForm = byId("project-form");
@@ -46,6 +48,7 @@ class AppController {
     };
   }
 
+  // Connect browser events to named handlers, so UI logic has a clear entry point.
   bindEvents() {
     this.projectForm.addEventListener("submit", (event) => this.handleCreateProject(event));
     this.projectList.addEventListener("click", (event) => this.handleProjectSelect(event));
@@ -53,7 +56,7 @@ class AppController {
     this.cancelEditButton.addEventListener("click", () => this.resetTaskForm());
     this.taskList.addEventListener("click", (event) => this.handleTaskAction(event));
     [this.searchInput, this.statusFilter, this.priorityFilter, this.sortSelect]
-      .forEach((control) => control.addEventListener("input", () => this.renderTasks()));
+    .forEach((control) => control.addEventListener("input", () => this.renderTasks()));
     this.themeToggle.addEventListener("click", () => this.toggleTheme());
     this.exportButton.addEventListener("click", () => this.exportBackup());
     this.importButton.addEventListener("click", () => this.importFile.click());
@@ -81,6 +84,7 @@ class AppController {
     this.render();
   }
 
+  // Form submission chooses between creating and editing a task.
   handleTaskSubmit(event) {
     event.preventDefault();
     const formData = new FormData(this.taskForm);
@@ -151,6 +155,7 @@ class AppController {
     document.getElementById("editor-title").textContent = "Create a task";
   }
 
+  // Refresh visible UI from service state rather than keeping a second data source.
   render() {
     this.renderProjects();
     this.renderTasks();
@@ -198,13 +203,13 @@ class AppController {
     tasks.sort((a, b) => {
       switch (this.sortSelect.value) {
         case "due-date":
-          return (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31");
+        return (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31");
         case "priority":
-          return priorityRank[a.priority] - priorityRank[b.priority];
+        return priorityRank[a.priority] - priorityRank[b.priority];
         case "title":
-          return a.title.localeCompare(b.title);
+        return a.title.localeCompare(b.title);
         default:
-          return b.createdAt.localeCompare(a.createdAt);
+        return b.createdAt.localeCompare(a.createdAt);
       }
     });
 
@@ -250,14 +255,14 @@ class AppController {
     const due = document.createElement("span");
     due.className = "due-date";
     due.textContent = task.dueDate
-      ? `Due ${new Date(`${task.dueDate}T00:00:00`).toLocaleDateString()}`
+    ? `Due ${new Date(`${task.dueDate}T00:00:00`).toLocaleDateString()}`
       : "No due date";
     const actions = document.createElement("div");
     actions.className = "task-actions";
     actions.append(
-      this.makeActionButton("Next status", "advance", task.id),
-      this.makeActionButton("Edit", "edit", task.id),
-      this.makeActionButton("Delete", "delete", task.id)
+    this.makeActionButton("Next status", "advance", task.id),
+    this.makeActionButton("Edit", "edit", task.id),
+    this.makeActionButton("Delete", "delete", task.id)
     );
     footer.append(due, actions);
     card.append(top, description, meta, footer);
@@ -277,7 +282,9 @@ class AppController {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
-    try { localStorage.setItem("codetrack.theme", next); } catch (error) {
+    try {
+      localStorage.setItem("codetrack.theme", next);
+    } catch (error) {
       console.warn("Theme preference could not be saved.", error);
     }
   }
@@ -330,7 +337,9 @@ class AppController {
     this.toast.style.color = isError ? "#9e2637" : "";
     this.toast.hidden = false;
     window.clearTimeout(this.toastTimer);
-    this.toastTimer = window.setTimeout(() => { this.toast.hidden = true; }, 2800);
+    this.toastTimer = window.setTimeout(() => {
+      this.toast.hidden = true;
+    }, 2800);
   }
 }
 

@@ -6,6 +6,6 @@ db.orders.aggregate([ // orders collection থেকে join
       localField: 'productSku', // orders-এর matching field
       foreignField: 'sku', // products-এর matching field
       as: 'productDetails' // joined array-এর নাম
-  } },
+    } },
   { $unwind: { path: '$productDetails', preserveNullAndEmptyArrays: true } } // array item আলাদা document
 ]);

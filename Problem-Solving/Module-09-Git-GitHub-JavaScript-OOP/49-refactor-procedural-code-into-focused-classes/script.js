@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -30,7 +34,10 @@ function runSolution() {
   }
   class UserRepository {
     users = [];
-    save(user) { this.users.push(user); return user; }
+    save(user) {
+      this.users.push(user);
+      return user;
+    }
   }
   class UserService {
     constructor(validator, repository) {

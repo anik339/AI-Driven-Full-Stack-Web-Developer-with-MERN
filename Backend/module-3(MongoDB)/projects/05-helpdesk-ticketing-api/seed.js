@@ -13,4 +13,7 @@ async function seed() { // Seed routine.
   ]); // Insert customers; create tickets through the API to exercise transactions.
   console.log('Helpdesk customers ready:', await Customer.countDocuments({})); // Confirm.
 }
-seed().catch((error) => { console.error(error); process.exitCode = 1; }).finally(() => mongoose.disconnect()); // Disconnect.
+seed().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => mongoose.disconnect()); // Disconnect.

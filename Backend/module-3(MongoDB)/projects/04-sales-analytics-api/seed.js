@@ -17,11 +17,42 @@ async function seed() { // Seed routine.
     { sku: 'BK-201', name: 'MongoDB Guide', category: 'Books', price: 650 }
   ]); // Insert product documents.
   await Order.insertMany([
-    { orderNo: 'ORD-1001', customerId: customers[0]._id, productId: products[0]._id, quantity: 2, unitPrice: 1800, status: 'paid' },
-    { orderNo: 'ORD-1002', customerId: customers[1]._id, productId: products[1]._id, quantity: 1, unitPrice: 950, status: 'paid' },
-    { orderNo: 'ORD-1003', customerId: customers[2]._id, productId: products[2]._id, quantity: 3, unitPrice: 650, status: 'pending' },
-    { orderNo: 'ORD-1004', customerId: customers[0]._id, productId: products[0]._id, quantity: 1, unitPrice: 1750, status: 'paid' }
+    {
+      orderNo: 'ORD-1001',
+      customerId: customers[0]._id,
+      productId: products[0]._id,
+      quantity: 2,
+      unitPrice: 1800,
+      status: 'paid'
+    },
+    {
+      orderNo: 'ORD-1002',
+      customerId: customers[1]._id,
+      productId: products[1]._id,
+      quantity: 1,
+      unitPrice: 950,
+      status: 'paid'
+    },
+    {
+      orderNo: 'ORD-1003',
+      customerId: customers[2]._id,
+      productId: products[2]._id,
+      quantity: 3,
+      unitPrice: 650,
+      status: 'pending'
+    },
+    {
+      orderNo: 'ORD-1004',
+      customerId: customers[0]._id,
+      productId: products[0]._id,
+      quantity: 1,
+      unitPrice: 1750,
+      status: 'paid'
+    }
   ]); // Insert orders referencing customer and product IDs.
   console.log('Sales analytics sample data ready.'); // Confirm seed.
 }
-seed().catch((error) => { console.error(error); process.exitCode = 1; }).finally(() => mongoose.disconnect()); // Close connection.
+seed().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => mongoose.disconnect()); // Close connection.

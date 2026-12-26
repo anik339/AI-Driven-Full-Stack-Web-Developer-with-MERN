@@ -9,8 +9,12 @@ const { parseListQuery } = require('../src/utils/validation');
 async function withRepo(fn) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'taskflow-unit-'));
   const file = path.join(dir, 'storage.json');
-  try { await fn(new TaskRepository(file), file); }
-  finally { await fs.rm(dir, { recursive: true, force: true }); }
+  try {
+    await fn(new TaskRepository(file), file);
+  }
+  finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 }
 
 test('repository: empty file means empty tasks', async () => withRepo(async (repo) => {
@@ -51,7 +55,9 @@ test('repository: statistics include overdue', async () => withRepo(async (repo)
   await repo.create({ title: 'Overdue task', dueDate: '2020-01-01', priority: 'high' });
   await repo.create({ title: 'Completed task', dueDate: '2020-01-01', status: 'done' });
   const stats = await repo.stats();
-  assert.equal(stats.total, 2); assert.equal(stats.overdue, 1); assert.equal(stats.done, 1);
+  assert.equal(stats.total, 2);
+  assert.equal(stats.overdue, 1);
+  assert.equal(stats.done, 1);
 }));
 test('repository: malformed stored JSON is detected', async () => withRepo(async (repo, file) => {
   await fs.writeFile(file, '{broken');

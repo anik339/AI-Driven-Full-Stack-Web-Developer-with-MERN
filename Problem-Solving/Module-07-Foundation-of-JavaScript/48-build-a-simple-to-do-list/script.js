@@ -7,18 +7,31 @@ const output = document.querySelector("#output");
 const area = document.querySelector("#demo-area");
 
 function runExample() {
-  const input = document.createElement("input"); input.className = "demo-input"; input.placeholder = "Write a task";
-  const add = document.createElement("button"); add.className = "demo-button"; add.textContent = "Add task";
-  const list = document.createElement("ul"); list.className = "demo-list";
+  const input = document.createElement("input");
+  input.className = "demo-input";
+  input.placeholder = "Write a task";
+  const add = document.createElement("button");
+  add.className = "demo-button";
+  add.textContent = "Add task";
+  const list = document.createElement("ul");
+  list.className = "demo-list";
   area.replaceChildren(input, add, list);
   add.addEventListener("click", () => {
     const text = input.value.trim();
-    if (!text) { output.textContent = "Please type a task first."; return; }
+    if (!text) {
+      output.textContent = "Please type a task first.";
+      return;
+    }
     const item = document.createElement("li");
-    const label = document.createElement("span"); label.textContent = text;
-    const remove = document.createElement("button"); remove.className = "demo-button";
-    remove.textContent = "Delete"; remove.dataset.action = "delete";
-    item.append(label, remove); list.append(item); input.value = "";
+    const label = document.createElement("span");
+    label.textContent = text;
+    const remove = document.createElement("button");
+    remove.className = "demo-button";
+    remove.textContent = "Delete";
+    remove.dataset.action = "delete";
+    item.append(label, remove);
+    list.append(item);
+    input.value = "";
     output.textContent = `Tasks: ${list.children.length}`;
   });
   list.addEventListener("click", event => {

@@ -18,4 +18,7 @@ async function main() { // async entry point
     await client.close(); // client connection cleanly close
   }
 }
-main().catch((error) => { console.error(error); process.exitCode = 1; }); // unhandled error report
+main().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // unhandled error report

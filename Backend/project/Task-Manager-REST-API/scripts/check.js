@@ -14,7 +14,10 @@ const files = jsFiles(root);
 let failed = 0;
 for (const file of files) {
   const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
-  if (result.status !== 0) { failed++; console.error(result.stderr); }
+  if (result.status !== 0) {
+    failed++;
+    console.error(result.stderr);
+  }
 }
 console.log(`JavaScript syntax check: ${files.length - failed}/${files.length} passed`);
 if (failed) process.exitCode = 1;

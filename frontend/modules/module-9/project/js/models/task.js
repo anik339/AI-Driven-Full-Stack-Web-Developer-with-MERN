@@ -78,20 +78,45 @@ export class Task {
     return dueDate;
   }
 
-  get title() { return this.#title; }
-  set title(value) { this.#title = Task.validateTitle(value); this.touch(); }
+  get title() {
+    return this.#title;
+  }
+  set title(value) {
+    this.#title = Task.validateTitle(value);
+    this.touch();
+  }
 
-  get description() { return this.#description; }
-  set description(value) { this.#description = Task.validateDescription(value); this.touch(); }
+  get description() {
+    return this.#description;
+  }
+  set description(value) {
+    this.#description = Task.validateDescription(value);
+    this.touch();
+  }
 
-  get priority() { return this.#priority; }
-  set priority(value) { this.#priority = Task.validatePriority(value); this.touch(); }
+  get priority() {
+    return this.#priority;
+  }
+  set priority(value) {
+    this.#priority = Task.validatePriority(value);
+    this.touch();
+  }
 
-  get status() { return this.#status; }
-  set status(value) { this.#status = Task.validateStatus(value); this.touch(); }
+  get status() {
+    return this.#status;
+  }
+  set status(value) {
+    this.#status = Task.validateStatus(value);
+    this.touch();
+  }
 
-  get dueDate() { return this.#dueDate; }
-  set dueDate(value) { this.#dueDate = Task.validateDueDate(value); this.touch(); }
+  get dueDate() {
+    return this.#dueDate;
+  }
+  set dueDate(value) {
+    this.#dueDate = Task.validateDueDate(value);
+    this.touch();
+  }
 
   get isOverdue() {
     if (!this.#dueDate || this.#status === "done") return false;
@@ -111,12 +136,12 @@ export class Task {
     const next = {
       title: Object.hasOwn(changes, "title") ? Task.validateTitle(changes.title) : this.#title,
       description: Object.hasOwn(changes, "description")
-        ? Task.validateDescription(changes.description) : this.#description,
+      ? Task.validateDescription(changes.description) : this.#description,
       priority: Object.hasOwn(changes, "priority")
-        ? Task.validatePriority(changes.priority) : this.#priority,
+      ? Task.validatePriority(changes.priority) : this.#priority,
       status: Object.hasOwn(changes, "status") ? Task.validateStatus(changes.status) : this.#status,
       dueDate: Object.hasOwn(changes, "dueDate")
-        ? Task.validateDueDate(changes.dueDate) : this.#dueDate
+      ? Task.validateDueDate(changes.dueDate) : this.#dueDate
     };
 
     this.#title = next.title;

@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.delete("/comments/:id", (req,res) => res.json({ deleted: Number(req.params.id) }));
+app.delete("/comments/:id", (req, res) => res.json({ deleted: Number(req.params.id) }));
 
 // Start locally if you run this specific file.
 if (require.main === module) {

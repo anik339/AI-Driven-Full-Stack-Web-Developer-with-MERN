@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -24,8 +28,12 @@ function runSolution() {
   class Store {
     #state;
     #listeners = new Set();
-    constructor(initialState) { this.#state = initialState; }
-    getState() { return { ...this.#state }; }
+    constructor(initialState) {
+      this.#state = initialState;
+    }
+    getState() {
+      return { ...this.#state };
+    }
     subscribe(listener) {
       this.#listeners.add(listener);
       return () => this.#listeners.delete(listener);

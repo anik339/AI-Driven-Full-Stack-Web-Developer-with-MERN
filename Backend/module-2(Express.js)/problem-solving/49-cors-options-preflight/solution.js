@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.options("/api/data",(req,res)=>res.set({"Access-Control-Allow-Origin":"http://localhost:5173","Access-Control-Allow-Methods":"GET,POST,OPTIONS"}).status(204).end());
+app.options("/api/data", (req, res) => res.set({"Access-Control-Allow-Origin": "http://localhost:5173", "Access-Control-Allow-Methods": "GET,POST,OPTIONS"}).status(204).end());
 
 // Start locally if you run this specific file.
 if (require.main === module) {

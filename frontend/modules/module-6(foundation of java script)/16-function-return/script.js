@@ -2,31 +2,31 @@
 
 // return sends a value back to the place where the function was called.
 function add(firstNumber, secondNumber) {
-    return firstNumber + secondNumber;
+  return firstNumber + secondNumber;
 }
 const sum = add(10, 20);
 
 // A function can return a string.
 function getFullName(firstName, lastName) {
-    return `${firstName} ${lastName}`;
+  return `${firstName} ${lastName}`;
 }
 
 // A function without return gives undefined.
 function showMessage() {
-    console.log("This function only prints a message.");
+  console.log("This function only prints a message.");
 }
 const messageResult = showMessage();
 
 // Early return stops a function when a condition is met.
 function checkAge(age) {
-    if (age < 0) return "Age cannot be negative.";
-    if (age < 18) return "Not eligible.";
-    return "Eligible.";
+  if (age < 0) return "Age cannot be negative.";
+  if (age < 18) return "Not eligible.";
+  return "Eligible.";
 }
 
 // A function can return an object.
 function createUser(name, role) {
-    return { name: name, role: role, isActive: true };
+  return { name: name, role: role, isActive: true };
 }
 const user = createUser("Anik", "Junior Developer");
 

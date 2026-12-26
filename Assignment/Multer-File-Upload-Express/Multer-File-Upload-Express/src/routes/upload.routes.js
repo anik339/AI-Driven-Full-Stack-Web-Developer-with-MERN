@@ -1,3 +1,4 @@
+// Upload route — request এর file handling flow এখানে।
 const express = require("express");
 const { upload, MAX_FILES } = require("../config/multer");
 

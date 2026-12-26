@@ -21,9 +21,9 @@ const allPassed = marks.every(mark => mark >= 40);
 
 // These methods also work with arrays of objects.
 const products = [
-    { name: "Keyboard", price: 1200 },
-    { name: "Mouse", price: 500 },
-    { name: "Monitor", price: 12000 }
+  { name: "Keyboard", price: 1200 },
+  { name: "Mouse", price: 500 },
+  { name: "Monitor", price: 12000 }
 ];
 const affordableProducts = products.filter(product => product.price < 2000);
 

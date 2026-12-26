@@ -6,7 +6,11 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.post("/tags",(req,res)=>{const label=req.body?.label;if(typeof label!=="string")return res.status(400).json({error:"label required"});res.status(201).json({label:label.trim().toLowerCase()});});
+app.post("/tags", (req, res) => {
+  const label = req.body?.label;
+  if (typeof label !== "string") return res.status(400).json({error: "label required"});
+  res.status(201).json({label: label.trim().toLowerCase()});
+});
 
 // Start locally if you run this specific file.
 if (require.main === module) {

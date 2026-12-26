@@ -1,8 +1,10 @@
+// Encapsulation — private field বাইরে থেকে সরাসরি পরিবর্তন করা যায় না।
 const output = document.querySelector("#output");
-    const lines = [];
-    const show = (label, value) => lines.push(`${label}: ${value}`);
+const lines = [];
+const show = (label, value) => lines.push(`${label}: ${value}`);
 
-    class LearningWallet {
+class LearningWallet {
+  // Keep points private so addPoints controls every valid update.
   #points = 0;
 
   addPoints(amount) {
@@ -20,6 +22,6 @@ const output = document.querySelector("#output");
 const wallet = new LearningWallet();
 wallet.addPoints(25);
 
-    show("Wallet points", wallet.points);
+show("Wallet points", wallet.points);
 output.textContent = lines.join("\n");
 console.log(lines.join("\n"));

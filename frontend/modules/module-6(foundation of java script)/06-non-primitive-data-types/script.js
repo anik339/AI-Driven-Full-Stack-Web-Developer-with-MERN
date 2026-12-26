@@ -2,9 +2,9 @@
 
 // An object stores related information as key-value pairs.
 const student = {
-    name: "Anik Dey",
-    age: 22,
-    address: { city: "Chattogram", country: "Bangladesh" }
+  name: "Anik Dey",
+  age: 22,
+  address: { city: "Chattogram", country: "Bangladesh" }
 };
 console.log(student.name, student.address.city);
 
@@ -18,7 +18,9 @@ const skills = ["HTML", "CSS", "JavaScript"];
 console.log(skills[0], skills.length);
 
 // Functions are callable values and can be stored in variables.
-const greet = function(name) { return `Hello, ${name}!`; };
+const greet = function(name) {
+  return `Hello, ${name}!`;
+};
 console.log(greet("Anik"));
 
 // Date, RegExp, Map, and Set are built-in object types.

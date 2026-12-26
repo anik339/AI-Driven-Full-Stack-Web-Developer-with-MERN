@@ -1,3 +1,4 @@
+// Application setup — middleware এবং routes-এর order এখানে।
 const path = require("node:path");
 const express = require("express");
 const uploadRoutes = require("./routes/upload.routes");

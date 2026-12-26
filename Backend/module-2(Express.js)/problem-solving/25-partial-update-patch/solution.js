@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.patch("/tasks/:id", (req,res) => res.json({ id:Number(req.params.id), status: req.body.status }));
+app.patch("/tasks/:id", (req, res) => res.json({ id: Number(req.params.id), status: req.body.status }));
 
 // Start locally if you run this specific file.
 if (require.main === module) {

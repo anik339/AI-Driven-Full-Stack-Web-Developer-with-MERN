@@ -32,8 +32,8 @@ form.addEventListener("submit", (event) => {
   if (editingId) {
     // UPDATE: find the note being edited and replace its content.
     notes = notes.map((note) => note.id === editingId
-      ? { ...note, title, body, updatedAt: new Date().toISOString() }
-      : note);
+    ? { ...note, title, body, updatedAt: new Date().toISOString() }
+    : note);
   } else {
     // CREATE: add a new note to the beginning of the array.
     notes.unshift({
@@ -102,9 +102,9 @@ function createNoteCard(note) {
   const actions = document.createElement("div");
   actions.className = "note-actions";
   actions.append(
-    makeActionButton("Edit", "edit", note.id, "btn btn-secondary"),
-    makeActionButton(note.pinned ? "Unpin" : "Pin", "pin", note.id, "btn btn-secondary"),
-    makeActionButton("Delete", "delete", note.id, "btn btn-danger")
+  makeActionButton("Edit", "edit", note.id, "btn btn-secondary"),
+  makeActionButton(note.pinned ? "Unpin" : "Pin", "pin", note.id, "btn btn-secondary"),
+  makeActionButton("Delete", "delete", note.id, "btn btn-danger")
   );
 
   card.append(title, body, meta, actions);
@@ -126,9 +126,9 @@ function render() {
   const filter = document.querySelector("#note-filter").value;
 
   const visible = notes
-    .filter((note) => filter !== "pinned" || note.pinned)
-    .filter((note) => `${note.title} ${note.body}`.toLowerCase().includes(query))
-    .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+  .filter((note) => filter !== "pinned" || note.pinned)
+  .filter((note) => `${note.title} ${note.body}`.toLowerCase().includes(query))
+  .sort((a, b) => Number(b.pinned) - Number(a.pinned));
 
   notesGrid.replaceChildren(...visible.map(createNoteCard));
   document.querySelector("#empty-state").hidden = visible.length > 0;

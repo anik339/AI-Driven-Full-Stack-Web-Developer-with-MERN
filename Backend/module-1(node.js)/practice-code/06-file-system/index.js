@@ -17,4 +17,4 @@ const run = async () => {
   await fs.unlink(file);
   console.log('Practice file removed safely.');
 };
-run().catch(console.error);
+run().catch (console.error);

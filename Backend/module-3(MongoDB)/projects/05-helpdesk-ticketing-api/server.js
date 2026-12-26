@@ -8,4 +8,7 @@ async function start() { // Startup sequence.
   const port = Number(process.env.PORT) || 4605; // Port.
   app.listen(port, () => console.log(`Helpdesk API listening on ${port}`)); // Listen.
 }
-start().catch((error) => { console.error(error); process.exitCode = 1; }); // Fail startup clearly.
+start().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // Fail startup clearly.

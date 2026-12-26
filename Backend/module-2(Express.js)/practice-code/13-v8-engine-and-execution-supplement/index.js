@@ -5,7 +5,11 @@ const express = require('express');
 const app = express();
 app.get('/runtime', (req, res) => {
   // process.versions.v8 is the V8 version embedded in this Node runtime.
-  res.json({ node: process.version, v8: process.versions.v8, heapUsedMB: +(process.memoryUsage().heapUsed / 1048576).toFixed(2) });
+  res.json({
+    node: process.version,
+    v8: process.versions.v8,
+    heapUsedMB: +(process.memoryUsage().heapUsed / 1048576).toFixed(2)
+  });
 });
 app.get('/', (req, res) => res.send('Try /runtime'));
 

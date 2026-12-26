@@ -511,3 +511,5 @@ Explore the individual learning module READMEs under `frontend/modules/`.
 [Backend Inventory API](Backend/module-3%28MongoDB%29/projects/02-inventory-stock-api/README.md)
 
 Run locally using the project README. A public backend deployment is not included.
+
+- [Code Readability & Interview Revision (বাংলা)](docs/CODE-READABILITY-AND-REVISION-BN.md) — how to read, modify, debug and revise the existing projects.

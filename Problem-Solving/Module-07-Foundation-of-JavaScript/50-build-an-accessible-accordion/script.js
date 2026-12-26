@@ -8,9 +8,11 @@ const area = document.querySelector("#demo-area");
 
 function runExample() {
   const button = document.createElement("button");
-  button.className = "demo-button"; button.textContent = "What is JavaScript?";
+  button.className = "demo-button";
+  button.textContent = "What is JavaScript?";
   button.setAttribute("aria-expanded", "false");
-  const panel = document.createElement("div"); panel.className = "demo-card";
+  const panel = document.createElement("div");
+  panel.className = "demo-card";
   panel.textContent = "JavaScript is a programming language used to make web pages interactive.";
   panel.hidden = true;
   button.addEventListener("click", () => {

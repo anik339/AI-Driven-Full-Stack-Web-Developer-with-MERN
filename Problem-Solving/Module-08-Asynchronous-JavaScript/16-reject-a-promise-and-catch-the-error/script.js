@@ -14,8 +14,8 @@ function runExample() {
   }
   output.textContent = "Trying to load data...";
   loadData()
-    .then(result => output.textContent = result)
-    .catch(error => output.textContent = `Handled rejection: ${error.message}`);
+  .then(result => output.textContent = result)
+  .catch (error => output.textContent = `Handled rejection: ${error.message}`);
 }
 
 // The example starts only when you click the Run Solution button.

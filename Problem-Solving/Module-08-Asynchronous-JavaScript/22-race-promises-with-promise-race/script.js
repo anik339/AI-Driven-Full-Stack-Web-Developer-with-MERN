@@ -10,7 +10,7 @@ function runExample() {
   const wait = (name, ms) => new Promise(resolve => setTimeout(() => resolve(name), ms));
   output.textContent = "Two tasks are racing...";
   Promise.race([wait("Fast task", 250), wait("Slow task", 800)])
-    .then(winner => output.textContent = `First result: ${winner}`);
+  .then(winner => output.textContent = `First result: ${winner}`);
 }
 
 // The example starts only when you click the Run Solution button.

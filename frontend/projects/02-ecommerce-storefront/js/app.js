@@ -3,14 +3,94 @@
 */
 // 1) Sample catalogue data. Add or edit product objects here.
 const products = [
-  { id: 1, name: "Everyday Runner Sneakers", category: "Fashion", price: 2890, oldPrice: 3450, badge: "BESTSELLER", rating: "4.9", note: "2 colour options", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=750&q=85" },
-  { id: 2, name: "Studio Wireless Headphones", category: "Tech", price: 3490, oldPrice: 3990, badge: "POPULAR", rating: "4.8", note: "Wireless audio", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=750&q=85" },
-  { id: 3, name: "Daily Carry Backpack", category: "Accessories", price: 1950, oldPrice: null, badge: "EVERYDAY PICK", rating: "4.7", note: "Minimal design", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=750&q=85" },
-  { id: 4, name: "Classic Minimal Watch", category: "Accessories", price: 4250, oldPrice: 4800, badge: "NEW", rating: "4.9", note: "Timeless finish", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=750&q=85" },
-  { id: 5, name: "Essential Cotton T-Shirt", category: "Fashion", price: 850, oldPrice: null, badge: "EASY EVERYDAY", rating: "4.6", note: "Soft cotton feel", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=750&q=85" },
-  { id: 6, name: "Weekend Sunglasses", category: "Fashion", price: 1250, oldPrice: 1500, badge: "SALE", rating: "4.7", note: "Lightweight frame", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=750&q=85" },
-  { id: 7, name: "Ceramic Coffee Set", category: "Home", price: 980, oldPrice: null, badge: "HOME FAVOURITE", rating: "4.8", note: "Set of two", image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=750&q=85" },
-  { id: 8, name: "Soft Glow Desk Lamp", category: "Home", price: 1750, oldPrice: 2100, badge: "NEW", rating: "4.8", note: "Warm ambient light", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=750&q=85" }
+  {
+    id: 1,
+    name: "Everyday Runner Sneakers",
+    category: "Fashion",
+    price: 2890,
+    oldPrice: 3450,
+    badge: "BESTSELLER",
+    rating: "4.9",
+    note: "2 colour options",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 2,
+    name: "Studio Wireless Headphones",
+    category: "Tech",
+    price: 3490,
+    oldPrice: 3990,
+    badge: "POPULAR",
+    rating: "4.8",
+    note: "Wireless audio",
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 3,
+    name: "Daily Carry Backpack",
+    category: "Accessories",
+    price: 1950,
+    oldPrice: null,
+    badge: "EVERYDAY PICK",
+    rating: "4.7",
+    note: "Minimal design",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 4,
+    name: "Classic Minimal Watch",
+    category: "Accessories",
+    price: 4250,
+    oldPrice: 4800,
+    badge: "NEW",
+    rating: "4.9",
+    note: "Timeless finish",
+    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 5,
+    name: "Essential Cotton T-Shirt",
+    category: "Fashion",
+    price: 850,
+    oldPrice: null,
+    badge: "EASY EVERYDAY",
+    rating: "4.6",
+    note: "Soft cotton feel",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 6,
+    name: "Weekend Sunglasses",
+    category: "Fashion",
+    price: 1250,
+    oldPrice: 1500,
+    badge: "SALE",
+    rating: "4.7",
+    note: "Lightweight frame",
+    image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 7,
+    name: "Ceramic Coffee Set",
+    category: "Home",
+    price: 980,
+    oldPrice: null,
+    badge: "HOME FAVOURITE",
+    rating: "4.8",
+    note: "Set of two",
+    image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=750&q=85"
+  },
+  {
+    id: 8,
+    name: "Soft Glow Desk Lamp",
+    category: "Home",
+    price: 1750,
+    oldPrice: 2100,
+    badge: "NEW",
+    rating: "4.8",
+    note: "Warm ambient light",
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=750&q=85"
+  }
 ];
 
 const STORAGE_KEYS = {
@@ -80,7 +160,7 @@ function getCartQuantity() {
 function getCartTotal() {
   return state.cart.reduce((total, item) => {
     const product = getProduct(item.id);
-    return total + (product ? product.price * item.quantity : 0);
+    return total + ( product ? product.price * item.quantity : 0);
   }, 0);
 }
 
@@ -114,7 +194,7 @@ function renderProducts() {
   const visible = getVisibleProducts();
   elements.allCount.textContent = products.length;
   elements.results.textContent = state.wishlistOnly
-    ? `Showing ${visible.length} saved favourite(s)`
+  ? `Showing ${visible.length} saved favourite(s)`
     : `Showing ${visible.length} of ${products.length} products`;
   elements.grid.innerHTML = visible.map((product) => {
     const saved = state.wishlist.includes(product.id);
@@ -398,7 +478,10 @@ document.querySelector("#product-modal").addEventListener("click", (event) => {
 document.querySelector("#product-modal-content").addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-modal-add]");
   const saveButton = event.target.closest("[data-modal-wishlist]");
-  if (addButton) { addToCart(addButton.dataset.modalAdd); closeProductDetails(); }
+  if (addButton) {
+    addToCart(addButton.dataset.modalAdd);
+    closeProductDetails();
+  }
   if (saveButton) {
     toggleWishlist(saveButton.dataset.modalWishlist);
     const product = getProduct(saveButton.dataset.modalWishlist);

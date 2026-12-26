@@ -11,8 +11,10 @@ function runExample() {
   card.className = "demo-card product-card";
   card.innerHTML = "<h3>Keyboard</h3>";
   const button = document.createElement("button");
-  button.className = "demo-button"; button.textContent = "Select product";
-  card.append(button); area.replaceChildren(card);
+  button.className = "demo-button";
+  button.textContent = "Select product";
+  card.append(button);
+  area.replaceChildren(card);
   button.addEventListener("click", event => {
     const parentCard = event.target.closest(".product-card");
     output.textContent = `Found card: ${parentCard.querySelector("h3").textContent}`;

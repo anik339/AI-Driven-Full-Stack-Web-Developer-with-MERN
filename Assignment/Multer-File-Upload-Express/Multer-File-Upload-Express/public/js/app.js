@@ -7,7 +7,7 @@ const MAX_FILES = 5;
 function formatFileSize(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / ( 1024 * 1024)).toFixed(1)} MB`;
 }
 
 function showStatus(element, message, type = "info") {
@@ -49,8 +49,8 @@ function updateSelectedFiles(input, output, allowMultiple) {
   }
 
   output.textContent = selectedFiles
-    .map((file) => `${file.name} — ${formatFileSize(file.size)}`)
-    .join(" | ");
+  .map((file) => `${file.name} — ${formatFileSize(file.size)}`)
+  .join(" | ");
 }
 
 async function submitUpload(form, endpoint, statusElement, submitButton) {
@@ -96,28 +96,28 @@ async function submitUpload(form, endpoint, statusElement, submitButton) {
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = endpoint === "/api/upload/single"
-      ? "Upload single file"
-      : "Upload multiple files";
+    ? "Upload single file"
+    : "Upload multiple files";
   }
 }
 
 singleForm.addEventListener("submit", (event) => {
   event.preventDefault();
   submitUpload(
-    singleForm,
-    "/api/upload/single",
-    document.querySelector("#single-status"),
-    singleForm.querySelector('button[type="submit"]')
+  singleForm,
+  "/api/upload/single",
+  document.querySelector("#single-status"),
+  singleForm.querySelector('button[type="submit"]')
   );
 });
 
 multipleForm.addEventListener("submit", (event) => {
   event.preventDefault();
   submitUpload(
-    multipleForm,
-    "/api/upload/multiple",
-    document.querySelector("#multiple-status"),
-    multipleForm.querySelector('button[type="submit"]')
+  multipleForm,
+  "/api/upload/multiple",
+  document.querySelector("#multiple-status"),
+  multipleForm.querySelector('button[type="submit"]')
   );
 });
 

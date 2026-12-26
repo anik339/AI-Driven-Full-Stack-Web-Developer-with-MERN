@@ -5,5 +5,5 @@ db.products.aggregate([ // একই input থেকে একাধিক analy
       productsPage: [{ $sort: { price: 1 } }, { $limit: 5 }], // page data
       priceStats: [{ $group: { _id: null, average: { $avg: '$price' }, max: { $max: '$price' } } }], // summary
       categoryCounts: [{ $group: { _id: '$category', count: { $sum: 1 } } }] // category count
-  } }
+    } }
 ]);

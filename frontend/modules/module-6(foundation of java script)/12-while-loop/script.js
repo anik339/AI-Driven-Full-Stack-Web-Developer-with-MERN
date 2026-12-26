@@ -3,16 +3,16 @@
 // A while loop repeats while its condition remains true.
 let count = 1;
 while (count <= 5) {
-    console.log("Count:", count);
-    count++; // I update the counter so the loop can finish.
+  console.log("Count:", count);
+  count++; // I update the counter so the loop can finish.
 }
 
 // I am calculating the sum of numbers from 1 to 5.
 let number = 1;
 let total = 0;
 while (number <= 5) {
-    total += number;
-    number++;
+  total += number;
+  number++;
 }
 console.log("Total:", total);
 
@@ -20,8 +20,8 @@ console.log("Total:", total);
 const fruits = ["Apple", "Banana", "Mango"];
 let index = 0;
 while (index < fruits.length) {
-    console.log("Fruit:", fruits[index]);
-    index++;
+  console.log("Fruit:", fruits[index]);
+  index++;
 }
 
 // Do not run while (true) without a planned way to stop it.

@@ -15,8 +15,12 @@ test("Task rejects an empty title", () => {
 
 test("Task validates priority and status updates", () => {
   const task = new Task({ title: "Write tests" });
-  assert.throws(() => { task.priority = "urgent"; }, /valid priority/i);
-  assert.throws(() => { task.status = "blocked"; }, /valid task status/i);
+  assert.throws(() => {
+    task.priority = "urgent";
+  }, /valid priority/i);
+  assert.throws(() => {
+    task.status = "blocked";
+  }, /valid task status/i);
   task.status = "done";
   assert.equal(task.status, "done");
 });

@@ -40,7 +40,11 @@ const showOutput = process.argv.includes('--outputs');
       });
       const txt = await response.text();
       let actual;
-      try { actual = JSON.parse(txt); } catch { actual = txt; }
+      try {
+        actual = JSON.parse(txt);
+      } catch {
+        actual = txt;
+      }
       assert.equal(response.status, test.status, `expected status ${test.status}`);
       assert.deepEqual(actual, test.expected, `unexpected body for ${folder}`);
       for (const [key, val] of Object.entries(test.response_headers || {})) {
@@ -52,12 +56,17 @@ const showOutput = process.argv.includes('--outputs');
       passed++;
       console.log(`PASS ${folder} - HTTP ${response.status}`);
       if (showOutput) console.log('  RESPONSE:', JSON.stringify(actual, null, 2).split('\n').join('\n  '));
-    } catch(err) {
+    } catch (err) {
       failed++;
       console.error(`FAIL ${folder}: ${err.message}`);
       if (showOutput) console.error('  (Check solution.js and case.json)');
-    } finally { await new Promise(r => server.close(r)); }
+    } finally {
+      await new Promise(r => server.close(r));
+    }
   }
   console.log(`Completed: ${passed} passed, ${failed} failed (total ${folders.length})`);
   if (failed) process.exitCode = 1;
-})().catch(err => { console.error(err); process.exitCode = 1; });
+})().catch (err => {
+  console.error(err);
+  process.exitCode = 1;
+});

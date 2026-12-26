@@ -15,7 +15,7 @@ function runExample() {
       wait("Messages loaded", 300),
       wait("Settings loaded", 500)
     ]);
-    const seconds = ((performance.now() - start) / 1000).toFixed(1);
+    const seconds = ((performance.now() - start ) / 1000).toFixed(1);
     output.textContent = `${results.join("\n")}\nTotal: about ${seconds}s`;
   }
   loadDashboard();

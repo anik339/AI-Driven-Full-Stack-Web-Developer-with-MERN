@@ -7,8 +7,8 @@ document.querySelector("#run").addEventListener("click", async () => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const posts = await response.json();
     output.textContent = posts.length
-      ? posts.map(post => `${post.id}. ${post.title}`).join(" | ")
-      : "No posts returned.";
+    ? posts.map(post => `${post.id}. ${post.title}`).join(" | ")
+    : "No posts returned.";
   } catch (error) {
     output.textContent = `Could not load data: ${error.message}`;
   }

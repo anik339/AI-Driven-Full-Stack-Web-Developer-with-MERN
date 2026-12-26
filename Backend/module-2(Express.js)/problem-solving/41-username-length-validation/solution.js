@@ -6,7 +6,11 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.post("/register",(req,res)=>{const n=req.body?.username;if(typeof n!=="string"||n.length<3)return res.status(400).json({error:"Username too short"});res.status(201).json({username:n});});
+app.post("/register", (req, res) => {
+  const n = req.body?.username;
+  if (typeof n !== "string" || n.length < 3) return res.status(400).json({error: "Username too short"});
+  res.status(201).json({username: n});
+});
 
 // Start locally if you run this specific file.
 if (require.main === module) {

@@ -14,7 +14,7 @@ function runExample() {
     { category: "Books", amount: 25 }
   ];
   const totals = expenses.reduce((result, item) => {
-    result[item.category] = (result[item.category] ?? 0) + item.amount;
+    result[item.category] = (result[item.category] ?? 0 ) + item.amount;
     return result; // Always return the accumulator.
   }, {});
   output.textContent = JSON.stringify(totals, null, 2);

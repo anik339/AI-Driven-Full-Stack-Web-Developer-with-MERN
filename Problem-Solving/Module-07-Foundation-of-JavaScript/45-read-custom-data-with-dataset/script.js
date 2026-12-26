@@ -8,8 +8,10 @@ const area = document.querySelector("#demo-area");
 
 function runExample() {
   const button = document.createElement("button");
-  button.className = "demo-button"; button.textContent = "Product details";
-  button.dataset.productId = "P-104"; button.dataset.productName = "Wireless Mouse";
+  button.className = "demo-button";
+  button.textContent = "Product details";
+  button.dataset.productId = "P-104";
+  button.dataset.productName = "Wireless Mouse";
   area.replaceChildren(button);
   button.addEventListener("click", () => {
     output.textContent = `ID: ${button.dataset.productId}\nName: ${button.dataset.productName}`;

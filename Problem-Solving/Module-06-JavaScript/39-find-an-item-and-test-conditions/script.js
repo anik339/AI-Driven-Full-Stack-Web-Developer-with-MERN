@@ -4,7 +4,7 @@
 const output = document.querySelector("#output");
 
 function runExample() {
-  const products = [{name:"Mouse",price:20},{name:"Keyboard",price:45},{name:"Monitor",price:180}];
+  const products = [{name: "Mouse", price: 20}, {name: "Keyboard", price: 45}, {name: "Monitor", price: 180}];
   const keyboard = products.find(product => product.name === "Keyboard");
   const hasExpensive = products.some(product => product.price > 100);
   const allAvailable = products.every(product => product.price > 0);

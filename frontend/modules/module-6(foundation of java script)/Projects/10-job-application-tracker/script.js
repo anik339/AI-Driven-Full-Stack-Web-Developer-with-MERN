@@ -146,8 +146,8 @@ function render() {
   const query = document.querySelector("#job-search").value.trim().toLowerCase();
 
   const visible = applications
-    .filter((item) => filter === "all" || item.status === filter)
-    .filter((item) => `${item.company} ${item.role}`.toLowerCase().includes(query));
+  .filter((item) => filter === "all" || item.status === filter)
+  .filter((item) => `${item.company} ${item.role}`.toLowerCase().includes(query));
 
   applicationList.replaceChildren(...visible.map(createApplicationCard));
   document.querySelector("#empty-state").hidden = visible.length > 0;

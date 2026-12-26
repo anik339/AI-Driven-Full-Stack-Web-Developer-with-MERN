@@ -52,8 +52,8 @@ function validatePassword() {
 
 function validateConfirmPassword() {
   const message = fields.confirm.value !== fields.password.value || !fields.confirm.value
-    ? "Passwords must match."
-    : "";
+  ? "Passwords must match."
+  : "";
   showError("confirm", message);
   return !message;
 }

@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -33,8 +37,12 @@ function runSolution() {
       if (price < 0 || quantity <= 0) throw new Error("Invalid cart item");
       this.#items.push({ price, quantity });
     }
-    total() { return this.#items.reduce((sum, item) => sum + item.price * item.quantity, 0); }
-    get count() { return this.#items.reduce((sum, item) => sum + item.quantity, 0); }
+    total() {
+      return this.#items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    }
+    get count() {
+      return this.#items.reduce((sum, item) => sum + item.quantity, 0);
+    }
   }
 
   // Arrange: create a clean cart for this test.

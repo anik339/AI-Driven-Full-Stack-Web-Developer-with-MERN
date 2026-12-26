@@ -7,8 +7,8 @@ const totalPrice = prices.reduce((total, price) => total + price, 0);
 // reduce() can also count repeated values.
 const fruits = ["Apple", "Banana", "Apple", "Mango", "Banana", "Apple"];
 const fruitCounts = fruits.reduce((counts, fruit) => {
-    counts[fruit] = (counts[fruit] || 0) + 1;
-    return counts;
+  counts[fruit] = (counts[fruit] || 0 ) + 1;
+  return counts;
 }, {});
 
 // flat() creates a new array with nested arrays flattened.
@@ -30,14 +30,14 @@ const nameArray = Array.from("Anik");
 
 // Method chaining combines multiple array methods.
 const cart = [
-    { name: "Keyboard", price: 1200, available: true },
-    { name: "Mouse", price: 500, available: false },
-    { name: "Headphone", price: 1800, available: true }
+  { name: "Keyboard", price: 1200, available: true },
+  { name: "Mouse", price: 500, available: false },
+  { name: "Headphone", price: 1800, available: true }
 ];
 const availableCartTotal = cart
-    .filter(item => item.available)
-    .map(item => item.price)
-    .reduce((total, price) => total + price, 0);
+.filter(item => item.available)
+.map(item => item.price)
+.reduce((total, price) => total + price, 0);
 
 showSection("Array methods part 3");
 showResult("Total price", totalPrice);

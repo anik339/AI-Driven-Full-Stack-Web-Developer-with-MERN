@@ -3,30 +3,30 @@
 // if runs its block when the condition is true.
 const age = 22;
 if (age >= 18) {
-    console.log("You are an adult.");
+  console.log("You are an adult.");
 }
 
 // if...else chooses between two possible paths.
 const marks = 75;
 if (marks >= 40) {
-    console.log("Result: Passed");
+  console.log("Result: Passed");
 } else {
-    console.log("Result: Failed");
+  console.log("Result: Failed");
 }
 
 // else if checks another condition when earlier conditions are false.
 const score = 82;
 let grade;
 if (score >= 80) {
-    grade = "A";
+  grade = "A";
 } else if (score >= 70) {
-    grade = "B";
+  grade = "B";
 } else if (score >= 60) {
-    grade = "C";
+  grade = "C";
 } else if (score >= 40) {
-    grade = "D";
+  grade = "D";
 } else {
-    grade = "F";
+  grade = "F";
 }
 console.log("Grade:", grade);
 
@@ -34,21 +34,21 @@ console.log("Grade:", grade);
 const isLoggedIn = true;
 const userRole = "admin";
 if (isLoggedIn) {
-    if (userRole === "admin") {
-        console.log("Welcome, Admin!");
-    } else {
-        console.log("Welcome, User!");
-    }
+  if (userRole === "admin") {
+    console.log("Welcome, Admin!");
+  } else {
+    console.log("Welcome, User!");
+  }
 } else {
-    console.log("Please log in first.");
+  console.log("Please log in first.");
 }
 
 // An empty string is falsy, so the else block runs.
 const userName = "";
 if (userName) {
-    console.log("Welcome", userName);
+  console.log("Welcome", userName);
 } else {
-    console.log("A username was not provided.");
+  console.log("A username was not provided.");
 }
 
 // Practical example: check whether an order can be placed.
@@ -57,13 +57,13 @@ const requestedQuantity = 2;
 const paymentComplete = true;
 let orderMessage;
 if (productStock <= 0) {
-    orderMessage = "Product is out of stock.";
+  orderMessage = "Product is out of stock.";
 } else if (requestedQuantity > productStock) {
-    orderMessage = "Not enough stock for this order.";
+  orderMessage = "Not enough stock for this order.";
 } else if (!paymentComplete) {
-    orderMessage = "Please complete the payment.";
+  orderMessage = "Please complete the payment.";
 } else {
-    orderMessage = "Order placed successfully!";
+  orderMessage = "Order placed successfully!";
 }
 
 showSection("If...else practice");

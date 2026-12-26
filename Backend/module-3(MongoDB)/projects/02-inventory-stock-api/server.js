@@ -8,4 +8,7 @@ async function start() { // Startup routine.
   const port = Number(process.env.PORT) || 4602; // Configurable port.
   app.listen(port, () => console.log(`Inventory API listening on ${port}`)); // Start server.
 }
-start().catch((error) => { console.error(error); process.exitCode = 1; }); // Fail safely.
+start().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // Fail safely.

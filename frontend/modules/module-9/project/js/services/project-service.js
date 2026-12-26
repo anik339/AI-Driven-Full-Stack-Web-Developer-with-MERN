@@ -32,7 +32,7 @@ export class ProjectService {
   createProject(name) {
     const cleanName = String(name ?? "").trim();
     const duplicate = this.projects.some(
-      (project) => project.name.toLowerCase() === cleanName.toLowerCase()
+    (project) => project.name.toLowerCase() === cleanName.toLowerCase()
     );
     if (duplicate) throw new Error("A project with that name already exists.");
     const project = new Project({ name: cleanName });
@@ -92,12 +92,12 @@ export class ProjectService {
     }
 
     if (
-      !data ||
-      typeof data !== "object" ||
-      data.application !== BACKUP_APPLICATION ||
-      data.schemaVersion !== BACKUP_SCHEMA_VERSION ||
-      !Array.isArray(data.projects) ||
-      data.projects.length === 0
+    !data ||
+    typeof data !== "object" ||
+    data.application !== BACKUP_APPLICATION ||
+    data.schemaVersion !== BACKUP_SCHEMA_VERSION ||
+    !Array.isArray(data.projects) ||
+    data.projects.length === 0
     ) {
       throw new TypeError("This file is not a valid CodeTrack backup: unsupported application, schema version, or project data.");
     }

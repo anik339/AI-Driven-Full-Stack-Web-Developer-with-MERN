@@ -40,7 +40,7 @@ document.querySelector("#clear").addEventListener("click", () => log.replaceChil
 document.querySelector("#stop").addEventListener("click", () => {
   stopPropagationEnabled = !stopPropagationEnabled;
   document.querySelector("#stop").textContent = stopPropagationEnabled
-    ? "stopPropagation: ON"
-    : "Toggle stopPropagation demo";
+  ? "stopPropagation: ON"
+  : "Toggle stopPropagation demo";
   write(`stopPropagation demo is ${stopPropagationEnabled ? "ON" : "OFF"}. Click the nested button.`);
 });

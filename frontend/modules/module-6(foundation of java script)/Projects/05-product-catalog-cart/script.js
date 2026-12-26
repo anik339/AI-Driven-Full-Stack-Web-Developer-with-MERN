@@ -2,14 +2,70 @@
 // Concepts: array methods, search, sorting, event delegation, object state, localStorage.
 
 const products = [
-  { id: 1, name: "Wireless Headphones", category: "tech", price: 59, icon: "🎧", description: "Comfortable everyday audio for work and study." },
-  { id: 2, name: "Desk Lamp", category: "home", price: 32, icon: "💡", description: "A clean desk lamp for focused evening work." },
-  { id: 3, name: "Mechanical Keyboard", category: "tech", price: 89, icon: "⌨️", description: "Tactile typing for a productive workspace." },
-  { id: 4, name: "Notebook Set", category: "stationery", price: 14, icon: "📓", description: "Three notebooks for notes and planning." },
-  { id: 5, name: "Water Bottle", category: "home", price: 22, icon: "🧴", description: "Reusable bottle for your daily routine." },
-  { id: 6, name: "Wireless Mouse", category: "tech", price: 27, icon: "🖱️", description: "A compact mouse for laptop or desktop." },
-  { id: 7, name: "Pen Collection", category: "stationery", price: 11, icon: "🖊️", description: "Smooth-writing pens for everyday notes." },
-  { id: 8, name: "Storage Organizer", category: "home", price: 18, icon: "🗃️", description: "Keep small desk items in one place." }
+  {
+    id: 1,
+    name: "Wireless Headphones",
+    category: "tech",
+    price: 59,
+    icon: "🎧",
+    description: "Comfortable everyday audio for work and study."
+  },
+  {
+    id: 2,
+    name: "Desk Lamp",
+    category: "home",
+    price: 32,
+    icon: "💡",
+    description: "A clean desk lamp for focused evening work."
+  },
+  {
+    id: 3,
+    name: "Mechanical Keyboard",
+    category: "tech",
+    price: 89,
+    icon: "⌨️",
+    description: "Tactile typing for a productive workspace."
+  },
+  {
+    id: 4,
+    name: "Notebook Set",
+    category: "stationery",
+    price: 14,
+    icon: "📓",
+    description: "Three notebooks for notes and planning."
+  },
+  {
+    id: 5,
+    name: "Water Bottle",
+    category: "home",
+    price: 22,
+    icon: "🧴",
+    description: "Reusable bottle for your daily routine."
+  },
+  {
+    id: 6,
+    name: "Wireless Mouse",
+    category: "tech",
+    price: 27,
+    icon: "🖱️",
+    description: "A compact mouse for laptop or desktop."
+  },
+  {
+    id: 7,
+    name: "Pen Collection",
+    category: "stationery",
+    price: 11,
+    icon: "🖊️",
+    description: "Smooth-writing pens for everyday notes."
+  },
+  {
+    id: 8,
+    name: "Storage Organizer",
+    category: "home",
+    price: 18,
+    icon: "🗃️",
+    description: "Keep small desk items in one place."
+  }
 ];
 
 const CART_KEY = "js-project-05-cart";
@@ -85,7 +141,7 @@ document.querySelector("#product-grid").addEventListener("click", (event) => {
   const button = event.target.closest("[data-add-id]");
   if (!button) return;
   const id = button.dataset.addId;
-  cart[id] = (cart[id] || 0) + 1;
+  cart[id] = (cart[id] || 0 ) + 1;
   saveCart();
   renderCart();
 });
@@ -96,9 +152,9 @@ document.querySelector("#cart-list").addEventListener("click", (event) => {
   const id = button.dataset.id;
   const action = button.dataset.cartAction;
 
-  if (action === "increase") cart[id] = (cart[id] || 0) + 1;
+  if (action === "increase") cart[id] = (cart[id] || 0 ) + 1;
   if (action === "decrease") {
-    cart[id] = (cart[id] || 0) - 1;
+    cart[id] = (cart[id] || 0 ) - 1;
     if (cart[id] <= 0) delete cart[id];
   }
 
@@ -118,8 +174,8 @@ document.querySelector("#clear-cart").addEventListener("click", () => {
 
 function renderCart() {
   const cartItems = Object.entries(cart)
-    .map(([id, quantity]) => ({ product: products.find((item) => item.id === Number(id)), quantity }))
-    .filter((item) => item.product && item.quantity > 0);
+  .map(([id, quantity]) => ( { product: products.find((item) => item.id === Number(id)), quantity }))
+  .filter((item) => item.product && item.quantity > 0);
 
   const list = document.querySelector("#cart-list");
   list.replaceChildren(...cartItems.map(createCartRow));
@@ -145,12 +201,18 @@ function createCartRow(item) {
   const controls = document.createElement("div");
   controls.className = "quantity-controls";
   const minus = document.createElement("button");
-  minus.type = "button"; minus.textContent = "−"; minus.dataset.cartAction = "decrease"; minus.dataset.id = item.product.id;
+  minus.type = "button";
+  minus.textContent = "−";
+  minus.dataset.cartAction = "decrease";
+  minus.dataset.id = item.product.id;
   minus.setAttribute("aria-label", `Remove one ${item.product.name}`);
   const quantity = document.createElement("span");
   quantity.textContent = item.quantity;
   const plus = document.createElement("button");
-  plus.type = "button"; plus.textContent = "+"; plus.dataset.cartAction = "increase"; plus.dataset.id = item.product.id;
+  plus.type = "button";
+  plus.textContent = "+";
+  plus.dataset.cartAction = "increase";
+  plus.dataset.id = item.product.id;
   plus.setAttribute("aria-label", `Add one ${item.product.name}`);
   controls.append(minus, quantity, plus);
   row.append(info, controls);

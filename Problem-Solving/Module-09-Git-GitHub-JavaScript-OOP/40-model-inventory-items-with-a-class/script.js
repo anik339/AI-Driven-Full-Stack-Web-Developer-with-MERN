@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -28,7 +32,9 @@ function runSolution() {
       this.name = name;
       this.#stock = openingStock;
     }
-    get stock() { return this.#stock; }
+    get stock() {
+      return this.#stock;
+    }
     restock(quantity) {
       if (!Number.isInteger(quantity) || quantity <= 0) throw new Error("Restock quantity must be positive");
       this.#stock += quantity;

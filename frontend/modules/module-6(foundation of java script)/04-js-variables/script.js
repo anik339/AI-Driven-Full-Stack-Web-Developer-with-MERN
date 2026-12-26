@@ -21,8 +21,8 @@ const totalProductPrice = 1500;
 
 // let and const are block-scoped.
 if (true) {
-    let blockMessage = "I am inside this block.";
-    console.log(blockMessage);
+  let blockMessage = "I am inside this block.";
+  console.log(blockMessage);
 }
 
 // A const object can have its properties changed.

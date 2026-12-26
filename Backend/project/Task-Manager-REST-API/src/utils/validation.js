@@ -52,7 +52,9 @@ function validateTask(body, { partial = false } = {}) {
   return result;
 }
 
-function one(value) { return Array.isArray(value) ? undefined : value; }
+function one(value) {
+  return Array.isArray(value) ? undefined : value;
+}
 function parseListQuery(query) {
   const status = one(query.status);
   const priority = one(query.priority);

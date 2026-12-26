@@ -46,8 +46,12 @@ for (const folder of projectFolders) { // Inspect each standalone project.
   for (const requiredFile of ['README.md', 'package.json', '.env.example', 'server.js', 'seed.js', 'API-EXAMPLES.http']) { // Common project files.
     if (!fs.existsSync(path.join(projectPath, requiredFile))) errors.push(`${folder} is missing ${requiredFile}`); // Report missing file.
   }
-  try { JSON.parse(fs.readFileSync(path.join(projectPath, 'package.json'), 'utf8')); } // Ensure project manifest is valid JSON.
-  catch (error) { errors.push(`${folder}/package.json is invalid: ${error.message}`); } // Report malformed manifest.
+  try {
+    JSON.parse(fs.readFileSync(path.join(projectPath, 'package.json'), 'utf8'));
+  } // Ensure project manifest is valid JSON.
+  catch (error) {
+    errors.push(`${folder}/package.json is invalid: ${error.message}`);
+  } // Report malformed manifest.
   const walk = (directory) => { // Recursively collect JavaScript source files.
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       const fullPath = path.join(directory, entry.name); // Resolve child path.

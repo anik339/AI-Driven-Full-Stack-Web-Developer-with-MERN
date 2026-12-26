@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -33,9 +37,11 @@ function runSolution() {
     add(product, quantity = 1) {
       if (!Number.isInteger(quantity) || quantity <= 0) throw new Error("Quantity must be positive");
       const current = this.#items.get(product.id);
-      this.#items.set(product.id, { product, quantity: (current?.quantity ?? 0) + quantity });
+      this.#items.set(product.id, { product, quantity: (current?.quantity ?? 0 ) + quantity });
     }
-    remove(productId) { return this.#items.delete(productId); }
+    remove(productId) {
+      return this.#items.delete(productId);
+    }
     getTotal() {
       return [...this.#items.values()].reduce((sum, item) => sum + item.product.price * item.quantity, 0);
     }

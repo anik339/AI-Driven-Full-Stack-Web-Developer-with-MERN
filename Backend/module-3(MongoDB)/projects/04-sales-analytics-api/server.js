@@ -7,4 +7,7 @@ async function start() { // Startup.
   const port = Number(process.env.PORT) || 4604; // Port.
   app.listen(port, () => console.log(`Sales Analytics API listening on ${port}`)); // Listen.
 }
-start().catch((error) => { console.error(error); process.exitCode = 1; }); // Startup failure.
+start().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // Startup failure.

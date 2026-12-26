@@ -9,9 +9,15 @@ const area = document.querySelector("#demo-area");
 function runExample() {
   class BankAccount {
     #balance;
-    constructor(startingBalance) { this.#balance = startingBalance; }
-    deposit(amount) { if (amount > 0) this.#balance += amount; }
-    getBalance() { return this.#balance; }
+    constructor(startingBalance) {
+      this.#balance = startingBalance;
+    }
+    deposit(amount) {
+      if (amount > 0) this.#balance += amount;
+    }
+    getBalance() {
+      return this.#balance;
+    }
   }
   const account = new BankAccount(500);
   account.deposit(250);

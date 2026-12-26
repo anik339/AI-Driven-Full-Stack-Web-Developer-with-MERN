@@ -1,7 +1,11 @@
 // A class is a reusable blueprint for objects.
 class Person {
-  constructor(name) { this.name = name; }
-  introduce() { return `Hello, I am ${this.name}.`; }
+  constructor(name) {
+    this.name = name;
+  }
+  introduce() {
+    return `Hello, I am ${this.name}.`;
+  }
 }
 class Developer extends Person {
   constructor(name, language) {

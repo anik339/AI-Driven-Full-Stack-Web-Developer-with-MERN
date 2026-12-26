@@ -8,9 +8,9 @@ const { spawnSync } = require('node:child_process');
 
 const practiceRoot = path.resolve(__dirname, '..');
 const labFolders = fs.readdirSync(practiceRoot, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && /^\d{2}_/.test(entry.name))
-  .map((entry) => entry.name)
-  .sort();
+.filter((entry) => entry.isDirectory() && /^\d{2}_/.test(entry.name))
+.map((entry) => entry.name)
+.sort();
 
 let failed = 0;
 
@@ -19,7 +19,7 @@ for (const labName of labFolders) {
   if (!fs.existsSync(srcDirectory)) continue;
 
   const sourceFiles = fs.readdirSync(srcDirectory)
-    .filter((file) => file.endsWith('.css') && !file.toLowerCase().includes('output'));
+  .filter((file) => file.endsWith('.css') && !file.toLowerCase().includes('output'));
 
   for (const sourceFile of sourceFiles) {
     const sourcePath = path.join(srcDirectory, sourceFile);
@@ -30,13 +30,13 @@ for (const labName of labFolders) {
     console.log(`\nBuilding ${labName}/${sourceFile} → ${outputName}`);
     const command = process.platform === 'win32' ? 'npx.cmd' : 'npx';
     const result = spawnSync(
-      command,
-      ['@tailwindcss/cli', '-i', sourcePath, '-o', outputPath, '--minify'],
-      {
-        cwd: practiceRoot,
-        stdio: 'inherit',
-        shell: process.platform === 'win32'
-      }
+    command,
+    ['@tailwindcss/cli', '-i', sourcePath, '-o', outputPath, '--minify'],
+    {
+      cwd: practiceRoot,
+      stdio: 'inherit',
+      shell: process.platform === 'win32'
+    }
     );
 
     if (result.error || result.status !== 0) {

@@ -6,7 +6,11 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.get("/square/:n", (req,res) => { const n = Number(req.params.n); if (!Number.isFinite(n)) return res.status(400).json({error:"Invalid number"}); res.json({result:n*n}); });
+app.get("/square/:n", (req, res) => {
+  const n = Number(req.params.n);
+  if (!Number.isFinite(n)) return res.status(400).json({error: "Invalid number"});
+  res.json({result: n * n});
+});
 
 // Start locally if you run this specific file.
 if (require.main === module) {

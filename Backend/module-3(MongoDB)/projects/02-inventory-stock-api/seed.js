@@ -13,4 +13,7 @@ async function seed() { // Seed routine.
   ]); // Insert sample inventory.
   console.log('Inventory seed complete:', await Product.countDocuments({})); // Confirm.
 }
-seed().catch((error) => { console.error(error); process.exitCode = 1; }).finally(() => mongoose.disconnect()); // Always disconnect.
+seed().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => mongoose.disconnect()); // Always disconnect.

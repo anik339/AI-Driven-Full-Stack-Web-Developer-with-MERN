@@ -32,7 +32,10 @@ async function requestJson(url, options = {}) {
   if (upstream?.aborted) cancel();
   else upstream?.addEventListener('abort', cancel, { once: true });
   let timedOut = false;
-  const timer = setTimeout(() => { timedOut = true; cancel(); }, 12000);
+  const timer = setTimeout(() => {
+    timedOut = true;
+    cancel();
+  }, 12000);
   try {
     const response = await fetch(url, {
       ...options,
@@ -45,7 +48,9 @@ async function requestJson(url, options = {}) {
     });
     if (response.status === 204) return {};
     let responseBody;
-    try { responseBody = await response.json(); }
+    try {
+      responseBody = await response.json();
+    }
     catch {
       if (!response.ok) throw new Error(`Request failed (${response.status}).`);
       throw new Error('Invalid JSON response from the API.');
@@ -76,7 +81,9 @@ function courseImageUrl(value) {
   try {
     const url = new URL(value, apiOrigin);
     return url.origin === apiOrigin && url.pathname.startsWith('/uploads/') ? url.href : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 async function checkApiConnection() {
@@ -186,7 +193,8 @@ async function createCourse(event) {
   if (createPending || uploadPending) return;
   const formData = new FormData(elements.courseForm);
   const payload = Object.fromEntries(formData.entries());
-  createPending = true; updateFormButtons();
+  createPending = true;
+  updateFormButtons();
   try {
     await requestJson(`${apiBaseUrl}/courses`, { method: 'POST', body: JSON.stringify(payload) });
     elements.courseForm.reset();
@@ -196,7 +204,10 @@ async function createCourse(event) {
     await loadCourses(elements.searchInput.value.trim());
   } catch (error) {
     showMessage(elements.courseMessage, error.message, 'error');
-  } finally { createPending = false; updateFormButtons(); }
+  } finally {
+    createPending = false;
+    updateFormButtons();
+  }
 }
 
 async function uploadCourseImage(event) {
@@ -209,7 +220,8 @@ async function uploadCourseImage(event) {
 
   const multipartData = new FormData();
   multipartData.append('file', file);
-  uploadPending = true; updateFormButtons();
+  uploadPending = true;
+  updateFormButtons();
   try {
     // Do not add Content-Type here. The browser must add the multipart boundary.
     const result = await requestJson(`${apiBaseUrl}/uploads`, { method: 'POST', body: multipartData });
@@ -220,7 +232,10 @@ async function uploadCourseImage(event) {
     elements.uploadForm.reset();
   } catch (error) {
     showMessage(elements.uploadMessage, error.message, 'error');
-  } finally { uploadPending = false; updateFormButtons(); }
+  } finally {
+    uploadPending = false;
+    updateFormButtons();
+  }
 }
 
 async function updateCourseLevel(courseId) {
@@ -233,7 +248,9 @@ async function updateCourseLevel(courseId) {
     await loadCourses(elements.searchInput.value.trim());
   } catch (error) {
     showMessage(elements.courseMessage, error.message, 'error');
-  } finally { pendingCourseIds.delete(courseId); }
+  } finally {
+    pendingCourseIds.delete(courseId);
+  }
 }
 
 async function deleteCourse(courseId) {
@@ -244,7 +261,9 @@ async function deleteCourse(courseId) {
     await loadCourses(elements.searchInput.value.trim());
   } catch (error) {
     showMessage(elements.courseMessage, error.message, 'error');
-  } finally { pendingCourseIds.delete(courseId); }
+  } finally {
+    pendingCourseIds.delete(courseId);
+  }
 }
 
 async function setDemoCookie() {

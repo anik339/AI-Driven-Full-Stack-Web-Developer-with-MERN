@@ -30,7 +30,7 @@ class TaskRepository {
   // No two modifications can overwrite each other within this server process.
   async withWriteLock(operation) {
     const work = this.pendingWrite.then(operation);
-    this.pendingWrite = work.catch(() => {});
+    this.pendingWrite = work.catch (() => {});
     return work;
   }
 
@@ -41,7 +41,7 @@ class TaskRepository {
       await fs.writeFile(temporary, `${JSON.stringify({ version: 1, tasks }, null, 2)}\n`, { flag: 'wx' });
       await fs.rename(temporary, this.filePath);
     } finally {
-      await fs.rm(temporary, { force: true }).catch(() => {});
+      await fs.rm(temporary, { force: true }).catch (() => {});
     }
   }
 
@@ -66,8 +66,15 @@ class TaskRepository {
     });
     const total = tasks.length;
     const pageCount = Math.ceil(total / options.limit);
-    return { data: tasks.slice((options.page - 1) * options.limit, options.page * options.limit),
-      meta: { total, page: options.page, limit: options.limit, pageCount, hasNext: options.page < pageCount, hasPrevious: options.page > 1 } };
+    return { data: tasks.slice((options.page - 1 ) * options.limit, options.page * options.limit),
+      meta: {
+        total,
+        page: options.page,
+        limit: options.limit,
+        pageCount,
+        hasNext: options.page < pageCount,
+        hasPrevious: options.page > 1
+      } };
   }
 
   async stats() {

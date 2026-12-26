@@ -85,7 +85,7 @@ function showRecipeDetails(meal) {
   image.src = meal.strMealThumb;
   image.alt = `${meal.strMeal} prepared dish`;
   document.querySelector("#dialog-category").textContent =
-    [meal.strCategory, meal.strArea].filter(Boolean).join(" · ");
+  [meal.strCategory, meal.strArea].filter(Boolean).join(" · ");
 
   const ingredients = [];
   // The API provides ingredient and measure fields numbered from 1 to 20.

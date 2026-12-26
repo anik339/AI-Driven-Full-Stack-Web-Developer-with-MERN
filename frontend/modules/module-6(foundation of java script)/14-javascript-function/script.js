@@ -2,7 +2,7 @@
 
 // A function is a reusable block of code.
 function sayHello() {
-    console.log("Hello! I am learning JavaScript.");
+  console.log("Hello! I am learning JavaScript.");
 }
 
 // Calling the function runs its code.
@@ -11,20 +11,20 @@ sayHello();
 
 // A function expression stores a function in a variable.
 const showWelcome = function() {
-    console.log("Welcome to my practice project.");
+  console.log("Welcome to my practice project.");
 };
 showWelcome();
 
 // An arrow function is a shorter function syntax.
 const showMessage = () => {
-    console.log("I am practising arrow functions.");
+  console.log("I am practising arrow functions.");
 };
 showMessage();
 
 // A function can use a variable from its outer scope.
 const courseName = "Full Stack Web Development with MERN";
 function showCourse() {
-    console.log("My course:", courseName);
+  console.log("My course:", courseName);
 }
 showCourse();
 

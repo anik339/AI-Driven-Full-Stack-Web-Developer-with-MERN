@@ -33,9 +33,33 @@ const seedProducts = [
 ];
 
 const periodData = {
-  7: { revenue: "৳62,140", orders: "352", customers: "168", conversion: "3.42%", labels: ["12 Nov", "13 Nov", "14 Nov", "15 Nov", "16 Nov", "17 Nov", "18 Nov"], current: [8, 11, 9, 15, 13, 19, 22], previous: [6, 8, 10, 9, 12, 13, 15] },
-  30: { revenue: "৳248,560", orders: "1,429", customers: "684", conversion: "3.68%", labels: ["20 Oct", "25 Oct", "30 Oct", "04 Nov", "09 Nov", "14 Nov", "18 Nov"], current: [8, 12, 10, 17, 14, 21, 26], previous: [6, 9, 8, 12, 11, 15, 17] },
-  90: { revenue: "৳724,890", orders: "4,186", customers: "1,972", conversion: "3.81%", labels: ["21 Aug", "05 Sep", "20 Sep", "05 Oct", "20 Oct", "04 Nov", "18 Nov"], current: [7, 10, 14, 12, 18, 22, 28], previous: [5, 8, 10, 11, 13, 16, 19] }
+  7: {
+    revenue: "৳62,140",
+    orders: "352",
+    customers: "168",
+    conversion: "3.42%",
+    labels: ["12 Nov", "13 Nov", "14 Nov", "15 Nov", "16 Nov", "17 Nov", "18 Nov"],
+    current: [8, 11, 9, 15, 13, 19, 22],
+    previous: [6, 8, 10, 9, 12, 13, 15]
+  },
+  30: {
+    revenue: "৳248,560",
+    orders: "1,429",
+    customers: "684",
+    conversion: "3.68%",
+    labels: ["20 Oct", "25 Oct", "30 Oct", "04 Nov", "09 Nov", "14 Nov", "18 Nov"],
+    current: [8, 12, 10, 17, 14, 21, 26],
+    previous: [6, 9, 8, 12, 11, 15, 17]
+  },
+  90: {
+    revenue: "৳724,890",
+    orders: "4,186",
+    customers: "1,972",
+    conversion: "3.81%",
+    labels: ["21 Aug", "05 Sep", "20 Sep", "05 Oct", "20 Oct", "04 Nov", "18 Nov"],
+    current: [7, 10, 14, 12, 18, 22, 28],
+    previous: [5, 8, 10, 11, 13, 16, 19]
+  }
 };
 
 // 2. Small helpers keep DOM, storage, and formatting code consistent.
@@ -107,9 +131,9 @@ function chartPoints(values) {
   const width = 700;
   const height = 220;
   const max = 32;
-  return values.map((value, index) => ({
-    x: (index / (values.length - 1)) * width,
-    y: height - (value / max) * (height - 12) - 6
+  return values.map((value, index) => ( {
+    x: (index / ( values.length - 1) ) * width,
+    y: height - (value / max ) * ( height - 12) - 6
   }));
 }
 
@@ -152,7 +176,7 @@ function renderOverviewChart(data) {
 function getFilteredTransactions(query = state.search, status = state.status) {
   return transactions.filter((item) => {
     const matchesSearch = `${item.id} ${item.name}`.toLowerCase().includes(query.toLowerCase());
-    return matchesSearch && (status === "all" || item.status === status);
+    return matchesSearch && ( status === "all" || item.status === status);
   });
 }
 
@@ -169,12 +193,12 @@ function renderTransactions() {
   const pageSize = 5;
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   state.pageNumber = Math.min(state.pageNumber, pageCount);
-  const start = (state.pageNumber - 1) * pageSize;
+  const start = (state.pageNumber - 1 ) * pageSize;
   const pageItems = filtered.slice(start, start + pageSize);
   $("#transaction-body").innerHTML = pageItems.length ? transactionRows(pageItems) :
     `<tr><td colspan="5" class="empty-cell">No matching transactions found.</td></tr>`;
   $("#transaction-count").textContent = filtered.length
-    ? `Showing ${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} transactions`
+  ? `Showing ${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} transactions`
     : "Showing 0 transactions";
   $("#page-number").textContent = `${state.pageNumber} / ${pageCount}`;
   $("#prev-page").disabled = state.pageNumber <= 1;
@@ -273,7 +297,7 @@ function updateAnalyticsStats(data) {
 function renderTransactionsPage() {
   const query = $("#transactions-page-search")?.value.trim().toLowerCase() || "";
   const status = $("#transactions-page-status")?.value || "all";
-  const rows = transactions.filter((item) => `${item.id} ${item.name}`.toLowerCase().includes(query) && (status === "all" || item.status === status));
+  const rows = transactions.filter((item) => `${item.id} ${item.name}`.toLowerCase().includes(query) && ( status === "all" || item.status === status));
   const container = $("#transactions-page-table");
   if (container) container.innerHTML = rows.length ? transactionRows(rows) : `<tr><td colspan="5" class="empty-cell">No matching transactions found.</td></tr>`;
   const count = $("#transactions-page-count");
@@ -307,7 +331,10 @@ function renderSettingsPage() {
 
 function renderPage(page) {
   const overviewSections = [".welcome-row", ".stats-grid", ".middle-grid", ".bottom-grid", "#overview-footer"];
-  overviewSections.forEach((selector) => { const node = $(selector); if (node) node.hidden = page !== "Overview"; });
+  overviewSections.forEach((selector) => {
+    const node = $(selector);
+    if (node) node.hidden = page !== "Overview";
+  });
   const pageView = $("#page-view");
   pageView.hidden = page === "Overview";
   if (page === "Overview") return;
@@ -341,8 +368,14 @@ function setPage(page) {
 }
 
 // 8. Workspace, navigation, and page-level events.
-function openMobileNav() { $("#sidebar").classList.add("mobile-open"); $("#mobile-backdrop").hidden = false; }
-function closeMobileNav() { $("#sidebar").classList.remove("mobile-open"); $("#mobile-backdrop").hidden = true; }
+function openMobileNav() {
+  $("#sidebar").classList.add("mobile-open");
+  $("#mobile-backdrop").hidden = false;
+}
+function closeMobileNav() {
+  $("#sidebar").classList.remove("mobile-open");
+  $("#mobile-backdrop").hidden = true;
+}
 function updateWorkspaceLabel() {
   $("#workspace-name").textContent = activeWorkspace;
   $("#workspace-icon").textContent = activeWorkspace.charAt(0).toUpperCase();
@@ -359,7 +392,9 @@ $("#profile-button").addEventListener("click", renderProfileModal);
 $("#notification-button").addEventListener("click", renderNotificationsModal);
 $("#help-button").addEventListener("click", renderHelpModal);
 $("#utility-close").addEventListener("click", closeUtilityModal);
-$("#utility-backdrop").addEventListener("click", (event) => { if (event.target.id === "utility-backdrop") closeUtilityModal(); });
+$("#utility-backdrop").addEventListener("click", (event) => {
+  if (event.target.id === "utility-backdrop") closeUtilityModal();
+});
 
 // Shared modal actions are delegated because the modal body changes by task.
 $("#utility-content").addEventListener("click", (event) => {
@@ -379,7 +414,7 @@ $("#utility-content").addEventListener("click", (event) => {
     renderNotificationsModal();
   }
   if (event.target.id === "mark-all-read") {
-    notifications = notifications.map((item) => ({ ...item, read: true }));
+    notifications = notifications.map((item) => ( { ...item, read: true }));
     writeStorage(STORAGE.notifications, notifications);
     renderNotificationsModal();
     toast("All notifications marked as read.");
@@ -403,7 +438,10 @@ $("#utility-content").addEventListener("submit", (event) => {
   const form = event.target;
   if (form.id === "workspace-create-form") {
     const name = form.elements["new-workspace-name"].value.trim();
-    if (name.length < 2 || workspaces.some((item) => item.toLowerCase() === name.toLowerCase())) { toast("Enter a unique workspace name."); return; }
+    if (name.length < 2 || workspaces.some((item) => item.toLowerCase() === name.toLowerCase())) {
+      toast("Enter a unique workspace name.");
+      return;
+    }
     workspaces.push(name);
     activeWorkspace = name;
     writeStorage(STORAGE.workspaces, workspaces);
@@ -414,8 +452,14 @@ $("#utility-content").addEventListener("submit", (event) => {
   }
   if (form.id === "workspace-rename-form") {
     const name = form.elements["rename-workspace-name"].value.trim();
-    if (name.length < 2) { toast("Workspace name must contain at least 2 characters."); return; }
-    if (workspaces.some((item) => item !== activeWorkspace && item.toLowerCase() === name.toLowerCase())) { toast("A workspace with that name already exists."); return; }
+    if (name.length < 2) {
+      toast("Workspace name must contain at least 2 characters.");
+      return;
+    }
+    if (workspaces.some((item) => item !== activeWorkspace && item.toLowerCase() === name.toLowerCase())) {
+      toast("A workspace with that name already exists.");
+      return;
+    }
     workspaces = workspaces.map((item) => item === activeWorkspace ? name : item);
     activeWorkspace = name;
     writeStorage(STORAGE.workspaces, workspaces);
@@ -439,12 +483,34 @@ $("#period-select").addEventListener("change", (event) => {
   renderOverviewChart(periodData[event.target.value]);
   toast(`Showing the last ${event.target.value} days.`);
 });
-$("#transaction-search").addEventListener("input", (event) => { state.search = event.target.value.trim(); state.pageNumber = 1; renderTransactions(); });
-$("#status-filter").addEventListener("change", (event) => { state.status = event.target.value; state.pageNumber = 1; renderTransactions(); });
-$("#prev-page").addEventListener("click", () => { if (state.pageNumber > 1) { state.pageNumber -= 1; renderTransactions(); } });
-$("#next-page").addEventListener("click", () => { const pages = Math.max(1, Math.ceil(getFilteredTransactions().length / 5)); if (state.pageNumber < pages) { state.pageNumber += 1; renderTransactions(); } });
+$("#transaction-search").addEventListener("input", (event) => {
+  state.search = event.target.value.trim();
+  state.pageNumber = 1;
+  renderTransactions();
+});
+$("#status-filter").addEventListener("change", (event) => {
+  state.status = event.target.value;
+  state.pageNumber = 1;
+  renderTransactions();
+});
+$("#prev-page").addEventListener("click", () => {
+  if (state.pageNumber > 1) {
+    state.pageNumber -= 1;
+    renderTransactions();
+  }
+});
+$("#next-page").addEventListener("click", () => {
+  const pages = Math.max(1, Math.ceil(getFilteredTransactions().length / 5));
+  if (state.pageNumber < pages) {
+    state.pageNumber += 1;
+    renderTransactions();
+  }
+});
 $("#report-button").addEventListener("click", () => exportCSV(getFilteredTransactions(), "northstar-overview-transactions.csv"));
-$("#view-all").addEventListener("click", (event) => { event.preventDefault(); setPage("Transactions"); });
+$("#view-all").addEventListener("click", (event) => {
+  event.preventDefault();
+  setPage("Transactions");
+});
 
 // 10. Dynamic-page events are delegated from the page container.
 $("#page-view").addEventListener("input", (event) => {
@@ -463,7 +529,14 @@ $("#page-view").addEventListener("change", (event) => {
 $("#page-view").addEventListener("click", (event) => {
   if (event.target.id === "transactions-export" || event.target.id === "analytics-export") exportCSV(transactions);
   if (event.target.id === "reset-settings") {
-    settings = { name: "Anik Chandra Dey", email: "anik65605@gmail.com", numberLocale: "en-BD", notifications: true, weeklySummary: false, compactMode: false };
+    settings = {
+      name: "Anik Chandra Dey",
+      email: "anik65605@gmail.com",
+      numberLocale: "en-BD",
+      notifications: true,
+      weeklySummary: false,
+      compactMode: false
+    };
     writeStorage(STORAGE.settings, settings);
     document.body.classList.remove("dark-theme", "compact-dashboard");
     writeStorage(STORAGE.theme, "light");
@@ -474,12 +547,16 @@ $("#page-view").addEventListener("click", (event) => {
   const deleteCustomer = event.target.closest("[data-customer-delete]");
   if (deleteCustomer && confirm("Remove this sample customer?")) {
     customers = customers.filter((item) => item.id !== Number(deleteCustomer.dataset.customerDelete));
-    writeStorage(STORAGE.customers, customers); renderCustomersPage(); toast("Customer removed.");
+    writeStorage(STORAGE.customers, customers);
+    renderCustomersPage();
+    toast("Customer removed.");
   }
   const deleteProduct = event.target.closest("[data-product-delete]");
   if (deleteProduct && confirm("Delete this sample product?")) {
     products = products.filter((item) => item.id !== Number(deleteProduct.dataset.productDelete));
-    writeStorage(STORAGE.products, products); renderProductsPage(); toast("Product deleted.");
+    writeStorage(STORAGE.products, products);
+    renderProductsPage();
+    toast("Product deleted.");
   }
   const editProduct = event.target.closest("[data-product-edit]");
   if (editProduct) {
@@ -490,9 +567,15 @@ $("#page-view").addEventListener("click", (event) => {
     const priceInput = prompt("Edit price in BDT:", product.price);
     if (priceInput === null || !priceInput.trim()) return; // Cancel should never overwrite price with zero.
     const price = Number(priceInput);
-    if (!name.trim() || !Number.isFinite(price) || price <= 0) { toast("Enter a valid product name and price."); return; }
-    product.name = name.trim(); product.price = price;
-    writeStorage(STORAGE.products, products); renderProductsPage(); toast("Product updated.");
+    if (!name.trim() || !Number.isFinite(price) || price <= 0) {
+      toast("Enter a valid product name and price.");
+      return;
+    }
+    product.name = name.trim();
+    product.price = price;
+    writeStorage(STORAGE.products, products);
+    renderProductsPage();
+    toast("Product updated.");
   }
 });
 $("#page-view").addEventListener("submit", (event) => {
@@ -503,7 +586,10 @@ $("#page-view").addEventListener("submit", (event) => {
     const email = form.elements.email.value.trim();
     const location = form.elements.location.value.trim();
     customers.unshift({ id: Date.now(), name, email, location, orders: 0, spent: 0 });
-    writeStorage(STORAGE.customers, customers); form.reset(); renderCustomersPage(); toast("Customer added to local demo data.");
+    writeStorage(STORAGE.customers, customers);
+    form.reset();
+    renderCustomersPage();
+    toast("Customer added to local demo data.");
   }
   if (form.id === "product-form") {
     const name = form.elements.name.value.trim();
@@ -511,7 +597,10 @@ $("#page-view").addEventListener("submit", (event) => {
     const price = Number(form.elements.price.value);
     const stock = Number(form.elements.stock.value);
     products.unshift({ id: Date.now(), name, category, price, stock, sold: 0 });
-    writeStorage(STORAGE.products, products); form.reset(); renderProductsPage(); toast("Product added to local demo catalogue.");
+    writeStorage(STORAGE.products, products);
+    form.reset();
+    renderProductsPage();
+    toast("Product added to local demo catalogue.");
   }
   if (form.id === "settings-form") {
     settings = {
@@ -541,8 +630,15 @@ $("#theme-toggle").addEventListener("click", () => {
 });
 $("#mobile-menu").addEventListener("click", openMobileNav);
 $("#mobile-backdrop").addEventListener("click", closeMobileNav);
-$("#utility-backdrop").addEventListener("click", (event) => { if (event.target.id === "utility-backdrop") closeUtilityModal(); });
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeMobileNav(); closeUtilityModal(); } });
+$("#utility-backdrop").addEventListener("click", (event) => {
+  if (event.target.id === "utility-backdrop") closeUtilityModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMobileNav();
+    closeUtilityModal();
+  }
+});
 
 // 12. Initial page setup: restore saved preferences and paint the overview.
 if (readStorage(STORAGE.theme, "light") === "dark") document.body.classList.add("dark-theme");

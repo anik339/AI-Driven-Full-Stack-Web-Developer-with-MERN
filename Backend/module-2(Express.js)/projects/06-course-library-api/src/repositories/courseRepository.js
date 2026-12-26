@@ -5,9 +5,30 @@ class CourseRepository {
   constructor(initialCourses) {
     // Each app instance gets its own array, which keeps tests independent.
     this.courses = initialCourses || [
-      { id: 'course-html', title: 'HTML Foundations', instructor: 'Course Team', level: 'Beginner', description: 'Semantic structure and accessible forms.', imageUrl: null },
-      { id: 'course-css', title: 'CSS and Responsive Design', instructor: 'Course Team', level: 'Beginner', description: 'Layouts, Flexbox, Grid and responsive styling.', imageUrl: null },
-      { id: 'course-express', title: 'Express REST API', instructor: 'Course Team', level: 'Intermediate', description: 'Routes, middleware and request handling.', imageUrl: null }
+      {
+        id: 'course-html',
+        title: 'HTML Foundations',
+        instructor: 'Course Team',
+        level: 'Beginner',
+        description: 'Semantic structure and accessible forms.',
+        imageUrl: null
+      },
+      {
+        id: 'course-css',
+        title: 'CSS and Responsive Design',
+        instructor: 'Course Team',
+        level: 'Beginner',
+        description: 'Layouts, Flexbox, Grid and responsive styling.',
+        imageUrl: null
+      },
+      {
+        id: 'course-express',
+        title: 'Express REST API',
+        instructor: 'Course Team',
+        level: 'Intermediate',
+        description: 'Routes, middleware and request handling.',
+        imageUrl: null
+      }
     ];
   }
 

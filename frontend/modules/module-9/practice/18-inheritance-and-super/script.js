@@ -1,8 +1,9 @@
+// Inheritance — child class parent-এর feature reuse করে।
 const output = document.querySelector("#output");
-    const lines = [];
-    const show = (label, value) => lines.push(`${label}: ${value}`);
+const lines = [];
+const show = (label, value) => lines.push(`${label}: ${value}`);
 
-    class User {
+class User {
   constructor(name) {
     this.name = name;
   }
@@ -14,6 +15,7 @@ const output = document.querySelector("#output");
 
 class Admin extends User {
   constructor(name, permissions) {
+    // Initialize the parent before using this in a derived constructor.
     super(name);
     this.permissions = permissions;
   }
@@ -25,7 +27,7 @@ class Admin extends User {
 
 const admin = new Admin("Anik", ["manage-users", "review-content"]);
 
-    show("Admin", admin.describe());
+show("Admin", admin.describe());
 show("Inheritance check", admin instanceof User);
 output.textContent = lines.join("\n");
 console.log(lines.join("\n"));

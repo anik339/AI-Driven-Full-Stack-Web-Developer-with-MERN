@@ -6,7 +6,12 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.disable("x-powered-by");app.use((req,res,next)=>{res.set("X-Content-Type-Options","nosniff");next();});app.get("/secure",(req,res)=>res.json({secureHeaders:true}));
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  next();
+});
+app.get("/secure", (req, res) => res.json({secureHeaders: true}));
 
 // Start locally if you run this specific file.
 if (require.main === module) {

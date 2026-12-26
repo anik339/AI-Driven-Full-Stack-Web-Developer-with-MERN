@@ -15,8 +15,8 @@ function runExample() {
       task("Profile", false), task("Messages", true), task("Settings", false)
     ]);
     output.textContent = results.map((result, index) =>
-      result.status === "fulfilled"
-        ? `${index + 1}. SUCCESS: ${result.value}`
+    result.status === "fulfilled"
+    ? `${index + 1}. SUCCESS: ${result.value}`
         : `${index + 1}. ERROR: ${result.reason.message}`
     ).join("\n");
   }

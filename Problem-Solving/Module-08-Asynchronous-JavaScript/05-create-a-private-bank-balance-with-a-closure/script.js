@@ -12,13 +12,17 @@ function runExample() {
     return {
       deposit(amount) {
         if (amount <= 0) return "Deposit must be positive.";
-        balance += amount; return `Deposited ${amount}.`;
+        balance += amount;
+        return `Deposited ${amount}.`;
       },
       withdraw(amount) {
         if (amount <= 0 || amount > balance) return "Invalid withdrawal.";
-        balance -= amount; return `Withdrew ${amount}.`;
+        balance -= amount;
+        return `Withdrew ${amount}.`;
       },
-      getBalance() { return balance; }
+      getBalance() {
+        return balance;
+      }
     };
   }
   const account = createBankAccount(1000);

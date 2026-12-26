@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json({ limit: '16kb' })); // Parse JSON, keep body size bounded.
 
 // Solution: read each line, hide it, then reproduce yourself.
-app.get("/invalid", (req,res) => res.status(400).json({ error: "Invalid input" }));
+app.get("/invalid", (req, res) => res.status(400).json({ error: "Invalid input" }));
 
 // Start locally if you run this specific file.
 if (require.main === module) {

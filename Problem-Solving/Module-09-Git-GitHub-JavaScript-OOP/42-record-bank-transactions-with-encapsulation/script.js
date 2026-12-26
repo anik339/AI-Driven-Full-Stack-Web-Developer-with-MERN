@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -43,8 +47,12 @@ function runSolution() {
       this.#balance -= amount;
       this.#record("withdrawal", amount);
     }
-    get balance() { return this.#balance; }
-    getTransactions() { return this.#transactions.map(item => ({ ...item })); }
+    get balance() {
+      return this.#balance;
+    }
+    getTransactions() {
+      return this.#transactions.map(item => ( { ...item }));
+    }
   }
 
   const account = new BankAccount("Anik", 100);

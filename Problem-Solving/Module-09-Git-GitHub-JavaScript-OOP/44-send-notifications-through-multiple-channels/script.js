@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -22,16 +26,24 @@ function runExample() {
 
 function runSolution() {
   class EmailChannel {
-    send(message) { return `Email sent: ${message}`; }
+    send(message) {
+      return `Email sent: ${message}`;
+    }
   }
   class SMSChannel {
-    send(message) { return `SMS sent: ${message}`; }
+    send(message) {
+      return `SMS sent: ${message}`;
+    }
   }
   class ConsoleChannel {
-    send(message) { return `Console notice: ${message}`; }
+    send(message) {
+      return `Console notice: ${message}`;
+    }
   }
   class NotificationService {
-    constructor(channel) { this.channel = channel; }
+    constructor(channel) {
+      this.channel = channel;
+    }
     notify(message) {
       // The service relies on the send() contract, not a concrete channel.
       return this.channel.send(message);

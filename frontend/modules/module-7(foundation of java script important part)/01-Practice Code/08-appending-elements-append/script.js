@@ -15,7 +15,7 @@ document.querySelector("#append-node").addEventListener("click", () => {
   area.append(newParagraph);
 
   document.querySelector("#append-output").textContent =
-    "One new paragraph element was appended.";
+  "One new paragraph element was appended.";
 });
 
 document.querySelector("#append-many").addEventListener("click", () => {
@@ -33,7 +33,7 @@ document.querySelector("#append-many").addEventListener("click", () => {
   area.append(heading, message, badge);
 
   document.querySelector("#append-output").textContent =
-    "Three items were appended in one call.";
+  "Three items were appended in one call.";
 });
 
 document.querySelector("#clear-area").addEventListener("click", () => {

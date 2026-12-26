@@ -8,7 +8,8 @@ const area = document.querySelector("#demo-area");
 
 function runExample() {
   const input = document.createElement("input");
-  input.className = "demo-input"; input.placeholder = "Click inside, then outside";
+  input.className = "demo-input";
+  input.placeholder = "Click inside, then outside";
   area.replaceChildren(input);
   input.addEventListener("focus", () => output.textContent = "Input is focused.");
   input.addEventListener("blur", () => output.textContent = "Input lost focus.");

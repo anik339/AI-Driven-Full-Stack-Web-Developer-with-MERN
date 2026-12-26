@@ -8,5 +8,5 @@ db.orders.aggregate([ // expression operator demo
       isLarge: { $gte: ['$total', 5000] }, // comparison operator
       isPaid: { $eq: ['$status', 'paid'] }, // boolean condition
       label: { $cond: [{ $gte: ['$total', 5000] }, 'Large', 'Regular'] } // conditional operator
-  } }
+    } }
 ]);

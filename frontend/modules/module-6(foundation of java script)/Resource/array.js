@@ -40,11 +40,11 @@ const fruits = ['apple', 'banana', 'orange', 'grape', 'mango'];
 // }
 
 function middle(length) {
-	if (length % 2 === 0) {
-		return length / 2 - 1;
-	} else {
-		return Math.floor(length / 2);
-	}
+  if (length % 2 === 0) {
+    return length / 2 - 1;
+  } else {
+    return Math.floor(length / 2);
+  }
 }
 
 console.log("this is the middle element: " + fruits[middle(fruits.length)]);

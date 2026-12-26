@@ -6,8 +6,12 @@ function runExample() {
   // Capture console output so it is visible on the learning page.
   console.log = (...values) => lines.push(values.map(value => {
     if (typeof value === "string") return value;
-    try { return JSON.stringify(value, null, 2); }
-    catch { return String(value); }
+    try {
+      return JSON.stringify(value, null, 2);
+    }
+    catch {
+      return String(value);
+    }
   }).join(" "));
   try {
     runSolution();
@@ -22,16 +26,28 @@ function runExample() {
 
 function runSolution() {
   class Book {
-    constructor(id, title) { this.id = id; this.title = title; this.isBorrowed = false; }
+    constructor(id, title) {
+      this.id = id;
+      this.title = title;
+      this.isBorrowed = false;
+    }
   }
   class LibraryMember {
-    constructor(id, name) { this.id = id; this.name = name; this.borrowedBookIds = new Set(); }
+    constructor(id, name) {
+      this.id = id;
+      this.name = name;
+      this.borrowedBookIds = new Set();
+    }
   }
   class Library {
     #books = new Map();
     #members = new Map();
-    addBook(book) { this.#books.set(book.id, book); }
-    register(member) { this.#members.set(member.id, member); }
+    addBook(book) {
+      this.#books.set(book.id, book);
+    }
+    register(member) {
+      this.#members.set(member.id, member);
+    }
     borrow(bookId, memberId) {
       const book = this.#books.get(bookId);
       const member = this.#members.get(memberId);

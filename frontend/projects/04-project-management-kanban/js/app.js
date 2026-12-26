@@ -8,18 +8,126 @@
 
 // 1. Seed content gives the first-time visitor a realistic board to explore.
 const seedTasks = [
-  { id: 1, title: "Create homepage wireframe", description: "Map the main sections and define the first-screen experience.", category: "Design", status: "todo", priority: "High", assignee: "AD", due: "2026-11-20" },
-  { id: 2, title: "Collect competitor references", description: "Review comparable websites and note useful patterns.", category: "Research", status: "todo", priority: "Medium", assignee: "MR", due: "2026-11-22" },
-  { id: 3, title: "Prepare brand colour palette", description: "Explore accessible colour combinations for the new identity.", category: "Design", status: "todo", priority: "Low", assignee: "FN", due: "2026-11-24" },
-  { id: 4, title: "Build navigation component", description: "Create responsive navigation and mobile menu states.", category: "Development", status: "progress", priority: "High", assignee: "AD", due: "2026-11-19" },
-  { id: 5, title: "Design product card system", description: "Define reusable product cards and interaction states.", category: "Design", status: "progress", priority: "Medium", assignee: "MR", due: "2026-11-21" },
-  { id: 6, title: "Write homepage copy", description: "Draft concise headings, descriptions and calls to action.", category: "Content", status: "progress", priority: "Low", assignee: "SK", due: "2026-11-25" },
-  { id: 7, title: "Review mobile breakpoints", description: "Check spacing and layout across common viewport widths.", category: "Development", status: "review", priority: "High", assignee: "FN", due: "2026-11-18" },
-  { id: 8, title: "Create footer layout", description: "Build footer columns, links and responsive behaviour.", category: "Design", status: "review", priority: "Medium", assignee: "AD", due: "2026-11-18" },
-  { id: 9, title: "Set up project structure", description: "Organise HTML, CSS and JavaScript files.", category: "Development", status: "done", priority: "Medium", assignee: "AD", due: "2026-11-15" },
-  { id: 10, title: "Define user personas", description: "Summarise target audience needs and key use cases.", category: "Research", status: "done", priority: "Low", assignee: "MR", due: "2026-11-14" },
-  { id: 11, title: "Create initial moodboard", description: "Collect visual references for the website direction.", category: "Design", status: "done", priority: "Low", assignee: "SK", due: "2026-11-13" },
-  { id: 12, title: "Confirm project scope", description: "Agree on the pages and core functionality for release.", category: "Content", status: "done", priority: "High", assignee: "FN", due: "2026-11-12" }
+  {
+    id: 1,
+    title: "Create homepage wireframe",
+    description: "Map the main sections and define the first-screen experience.",
+    category: "Design",
+    status: "todo",
+    priority: "High",
+    assignee: "AD",
+    due: "2026-11-20"
+  },
+  {
+    id: 2,
+    title: "Collect competitor references",
+    description: "Review comparable websites and note useful patterns.",
+    category: "Research",
+    status: "todo",
+    priority: "Medium",
+    assignee: "MR",
+    due: "2026-11-22"
+  },
+  {
+    id: 3,
+    title: "Prepare brand colour palette",
+    description: "Explore accessible colour combinations for the new identity.",
+    category: "Design",
+    status: "todo",
+    priority: "Low",
+    assignee: "FN",
+    due: "2026-11-24"
+  },
+  {
+    id: 4,
+    title: "Build navigation component",
+    description: "Create responsive navigation and mobile menu states.",
+    category: "Development",
+    status: "progress",
+    priority: "High",
+    assignee: "AD",
+    due: "2026-11-19"
+  },
+  {
+    id: 5,
+    title: "Design product card system",
+    description: "Define reusable product cards and interaction states.",
+    category: "Design",
+    status: "progress",
+    priority: "Medium",
+    assignee: "MR",
+    due: "2026-11-21"
+  },
+  {
+    id: 6,
+    title: "Write homepage copy",
+    description: "Draft concise headings, descriptions and calls to action.",
+    category: "Content",
+    status: "progress",
+    priority: "Low",
+    assignee: "SK",
+    due: "2026-11-25"
+  },
+  {
+    id: 7,
+    title: "Review mobile breakpoints",
+    description: "Check spacing and layout across common viewport widths.",
+    category: "Development",
+    status: "review",
+    priority: "High",
+    assignee: "FN",
+    due: "2026-11-18"
+  },
+  {
+    id: 8,
+    title: "Create footer layout",
+    description: "Build footer columns, links and responsive behaviour.",
+    category: "Design",
+    status: "review",
+    priority: "Medium",
+    assignee: "AD",
+    due: "2026-11-18"
+  },
+  {
+    id: 9,
+    title: "Set up project structure",
+    description: "Organise HTML, CSS and JavaScript files.",
+    category: "Development",
+    status: "done",
+    priority: "Medium",
+    assignee: "AD",
+    due: "2026-11-15"
+  },
+  {
+    id: 10,
+    title: "Define user personas",
+    description: "Summarise target audience needs and key use cases.",
+    category: "Research",
+    status: "done",
+    priority: "Low",
+    assignee: "MR",
+    due: "2026-11-14"
+  },
+  {
+    id: 11,
+    title: "Create initial moodboard",
+    description: "Collect visual references for the website direction.",
+    category: "Design",
+    status: "done",
+    priority: "Low",
+    assignee: "SK",
+    due: "2026-11-13"
+  },
+  {
+    id: 12,
+    title: "Confirm project scope",
+    description: "Agree on the pages and core functionality for release.",
+    category: "Content",
+    status: "done",
+    priority: "High",
+    assignee: "FN",
+    due: "2026-11-12"
+  }
 ];
 
 const defaultProjects = [
@@ -65,7 +173,9 @@ function formatDue(date) {
 function statusName(status) {
   return ({ todo: "To do", progress: "In progress", review: "In review", done: "Done" })[status] || status;
 }
-function initials(name) { return name === "Unassigned" ? "—" : name; }
+function initials(name) {
+  return name === "Unassigned" ? "—" : name;
+}
 
 // 3. Workspace, project, profile, and notification state.
 let workspaces = readStorage(STORAGE.workspace, ["Northstar Studio"], item => typeof item === "string" && item.trim());
@@ -73,7 +183,7 @@ if (!Array.isArray(workspaces) || !workspaces.length) workspaces = ["Northstar S
 let activeWorkspace = readStorage("taskflow-active-workspace-v2", workspaces[0]);
 if (!workspaces.includes(activeWorkspace)) activeWorkspace = workspaces[0];
 let projects = readStorage(STORAGE.projects, defaultProjects, project => project && typeof project.id === "string" && typeof project.name === "string" && ["purple", "blue", "orange", "green", "pink"].includes(project.colour));
-if (!Array.isArray(projects) || !projects.length) projects = defaultProjects.map((item) => ({ ...item }));
+if (!Array.isArray(projects) || !projects.length) projects = defaultProjects.map((item) => ( { ...item }));
 let activeProjectId = readStorage(STORAGE.activeProject, projects[0].id);
 if (!projects.some((project) => project.id === activeProjectId)) activeProjectId = projects[0].id;
 let profile = readStorage(STORAGE.profile, { name: "Anik Chandra Dey", email: "anik65605@gmail.com" });
@@ -88,13 +198,15 @@ let activeDragId = null;
 let calendarDate = new Date();
 
 // 4. Each project has its own task list, so switching projects changes the board data.
-function taskStorageKey(projectId) { return `${TASK_KEY_PREFIX}${projectId}`; }
+function taskStorageKey(projectId) {
+  return `${TASK_KEY_PREFIX}${projectId}`;
+}
 function validTask(task) {
   return task && Number.isSafeInteger(task.id) && typeof task.title === "string" &&
-    typeof task.description === "string" && ["Design", "Research", "Content", "Development"].includes(task.category) &&
-    ["todo", "progress", "review", "done"].includes(task.status) && ["Low", "Medium", "High"].includes(task.priority) &&
-    ["AD", "MR", "SK", "FN", "Unassigned"].includes(task.assignee) && typeof task.due === "string" &&
-    (!task.due || /^\d{4}-\d{2}-\d{2}$/.test(task.due) && !Number.isNaN(Date.parse(task.due)));
+  typeof task.description === "string" && ["Design", "Research", "Content", "Development"].includes(task.category) &&
+  ["todo", "progress", "review", "done"].includes(task.status) && ["Low", "Medium", "High"].includes(task.priority) &&
+  ["AD", "MR", "SK", "FN", "Unassigned"].includes(task.assignee) && typeof task.due === "string" &&
+  ( !task.due || /^\d{4}-\d{2}-\d{2}$/.test(task.due) && !Number.isNaN(Date.parse(task.due)));
 }
 function loadTasks(projectId) {
   const stored = readStorage(taskStorageKey(projectId), null);
@@ -103,7 +215,7 @@ function loadTasks(projectId) {
   if (projectId === "website") {
     const legacy = readStorage(LEGACY_TASK_KEY, null);
     if (Array.isArray(legacy)) return legacy.filter(validTask);
-    return seedTasks.map((task) => ({ ...task }));
+    return seedTasks.map((task) => ( { ...task }));
   }
   return [];
 }
@@ -112,7 +224,9 @@ function persistTasks() {
   writeStorage(taskStorageKey(activeProjectId), tasks);
   $("#last-updated").textContent = "Updated just now";
 }
-function currentProject() { return projects.find((project) => project.id === activeProjectId) || projects[0]; }
+function currentProject() {
+  return projects.find((project) => project.id === activeProjectId) || projects[0];
+}
 
 // 5. Filters are shared by Board, List, and Calendar views.
 function filteredTasks() {
@@ -125,8 +239,8 @@ function filteredTasks() {
     const matchesQuery = !query || text.includes(query);
     const matchesPriority = priority === "all" || task.priority === priority;
     const matchesAssignee = assignee === "all" || task.assignee === assignee;
-    const matchesDate = dueFilter === "all" || (dueFilter === "today" && task.due === today) ||
-      (dueFilter === "upcoming" && task.due && task.due >= today && task.status !== "done");
+    const matchesDate = dueFilter === "all" || ( dueFilter === "today" && task.due === today) ||
+    ( dueFilter === "upcoming" && task.due && task.due >= today && task.status !== "done");
     return matchesQuery && matchesPriority && matchesAssignee && matchesDate;
   });
 }
@@ -153,10 +267,13 @@ function attachDragEvents() {
       document.querySelectorAll(".task-list").forEach((list) => list.classList.remove("drag-over"));
     });
     card.addEventListener("dblclick", () => openTaskModal(Number(card.dataset.taskId)));
-    card.addEventListener("keydown", (event) => { if (event.key === "Enter") openTaskModal(Number(card.dataset.taskId)); });
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") openTaskModal(Number(card.dataset.taskId));
+    });
   });
   document.querySelectorAll("[data-edit]").forEach((button) => button.addEventListener("click", (event) => {
-    event.stopPropagation(); openTaskModal(Number(button.dataset.edit));
+    event.stopPropagation();
+    openTaskModal(Number(button.dataset.edit));
   }));
 }
 function renderBoardView(items) {
@@ -183,7 +300,10 @@ function renderCalendarView(items) {
   const cells = [];
   for (let index = 0; index < 42; index += 1) {
     const day = index - firstDay + 1;
-    if (day < 1 || day > daysInMonth) { cells.push(`<div class="calendar-day outside-month"></div>`); continue; }
+    if (day < 1 || day > daysInMonth) {
+      cells.push(`<div class="calendar-day outside-month"></div>`);
+      continue;
+    }
     const dateKey = formatDateKey(new Date(year, month, day));
     const dayTasks = items.filter((task) => task.due === dateKey);
     cells.push(`<div class="calendar-day"><span class="calendar-date">${day}</span>${dayTasks.slice(0, 3).map((task) => `<button class="calendar-task" type="button" data-calendar-edit="${task.id}" title="${escapeHTML(task.title)}">${escapeHTML(task.title)}</button>`).join("")}${dayTasks.length > 3 ? `<small>+${dayTasks.length - 3} more</small>` : ""}</div>`);
@@ -225,7 +345,9 @@ function openTaskModal(id = null, status = "todo") {
   $("#modal-backdrop").hidden = false;
   $("#task-title").focus();
 }
-function closeTaskModal() { $("#modal-backdrop").hidden = true; }
+function closeTaskModal() {
+  $("#modal-backdrop").hidden = true;
+}
 function guessCategory(title) {
   const value = title.toLowerCase();
   if (/design|wireframe|colour|color|visual|layout/.test(value)) return "Design";
@@ -237,41 +359,76 @@ function guessCategory(title) {
 $("#open-add-task").addEventListener("click", () => openTaskModal());
 $("#close-modal").addEventListener("click", closeTaskModal);
 $("#cancel-modal").addEventListener("click", closeTaskModal);
-$("#modal-backdrop").addEventListener("click", (event) => { if (event.target.id === "modal-backdrop") closeTaskModal(); });
+$("#modal-backdrop").addEventListener("click", (event) => {
+  if (event.target.id === "modal-backdrop") closeTaskModal();
+});
 document.querySelectorAll("[data-add-status]").forEach((button) => button.addEventListener("click", () => openTaskModal(null, button.dataset.addStatus)));
 $("#task-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const title = $("#task-title").value.trim();
-  if (title.length < 3) { $("#form-error").textContent = "Please enter a task title with at least 3 characters."; $("#task-title").focus(); return; }
+  if (title.length < 3) {
+    $("#form-error").textContent = "Please enter a task title with at least 3 characters.";
+    $("#task-title").focus();
+    return;
+  }
   const id = $("#task-id").value;
-  const values = { title, description: $("#task-description").value.trim(), status: $("#task-status").value, priority: $("#task-priority").value, assignee: $("#task-assignee").value, due: $("#task-due").value, category: guessCategory(title) };
+  const values = {
+    title,
+    description: $("#task-description").value.trim(),
+    status: $("#task-status").value,
+    priority: $("#task-priority").value,
+    assignee: $("#task-assignee").value,
+    due: $("#task-due").value,
+    category: guessCategory(title)
+  };
   if (id) {
     const existing = tasks.find((task) => task.id === Number(id));
-    if (!existing) { closeTaskModal(); render(); return notify("Task no longer exists. Reopen the task list."); }
-    Object.assign(existing, values); notify("Task updated.");
+    if (!existing) {
+      closeTaskModal();
+      render();
+      return notify("Task no longer exists. Reopen the task list.");
+    }
+    Object.assign(existing, values);
+    notify("Task updated.");
   }
-  else { tasks.unshift({ id: Date.now(), ...values }); notify("Task created."); }
-  persistTasks(); render(); closeTaskModal();
+  else {
+    tasks.unshift({ id: Date.now(), ...values });
+    notify("Task created.");
+  }
+  persistTasks();
+  render();
+  closeTaskModal();
 });
 $("#delete-task").addEventListener("click", () => {
   const id = Number($("#task-id").value);
-  if (id && (!taskSettings.confirmDelete || confirm("Delete this task? This cannot be undone."))) {
+  if (id && ( !taskSettings.confirmDelete || confirm("Delete this task? This cannot be undone."))) {
     tasks = tasks.filter((task) => task.id !== id);
-    persistTasks(); render(); closeTaskModal(); notify("Task deleted.");
+    persistTasks();
+    render();
+    closeTaskModal();
+    notify("Task deleted.");
   }
 });
 
 // 10. Drag-and-drop updates the task status and saves the new board.
 document.querySelectorAll(".task-list").forEach((list) => {
-  list.addEventListener("dragover", (event) => { event.preventDefault(); list.classList.add("drag-over"); });
-  list.addEventListener("dragleave", (event) => { if (!list.contains(event.relatedTarget)) list.classList.remove("drag-over"); });
+  list.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    list.classList.add("drag-over");
+  });
+  list.addEventListener("dragleave", (event) => {
+    if (!list.contains(event.relatedTarget)) list.classList.remove("drag-over");
+  });
   list.addEventListener("drop", (event) => {
-    event.preventDefault(); list.classList.remove("drag-over");
+    event.preventDefault();
+    list.classList.remove("drag-over");
     const id = Number(event.dataTransfer.getData("text/plain")) || activeDragId;
     const task = tasks.find((item) => item.id === id);
     if (!task) return;
     task.status = list.dataset.dropStatus;
-    persistTasks(); render(); notify(`Task moved to ${statusName(task.status)}.`);
+    persistTasks();
+    render();
+    notify(`Task moved to ${statusName(task.status)}.`);
   });
 });
 
@@ -292,7 +449,8 @@ function switchProject(projectId) {
   $("#priority-filter").value = "all";
   $("#assignee-filter").value = "all";
   dueFilter = "all";
-  renderProjects(); render();
+  renderProjects();
+  render();
   notify(`Switched to ${currentProject().name}.`);
 }
 function renderProjectManager() {
@@ -309,7 +467,8 @@ $("#project-menu").addEventListener("click", renderProjectManager);
 $("#project-nav").addEventListener("click", (event) => {
   const link = event.target.closest("[data-project-id]");
   if (!link) return;
-  event.preventDefault(); switchProject(link.dataset.projectId);
+  event.preventDefault();
+  switchProject(link.dataset.projectId);
 });
 
 // 12. Workspace management. Projects are shared between workspace labels in this demo.
@@ -332,7 +491,9 @@ function openUtilityModal(title, html) {
   $("#utility-content").innerHTML = html;
   $("#utility-backdrop").hidden = false;
 }
-function closeUtilityModal() { $("#utility-backdrop").hidden = true; }
+function closeUtilityModal() {
+  $("#utility-backdrop").hidden = true;
+}
 function renderProfile() {
   openUtilityModal("Profile", `<form id="profile-form" class="utility-form"><label>Full name<input name="name" required minlength="2" value="${escapeHTML(profile.name)}"></label><label>Email address<input name="email" type="email" required value="${escapeHTML(profile.email)}"></label><button class="primary-button" type="submit">Save profile</button><button class="small-action" id="open-settings" type="button">Open settings</button></form>`);
 }
@@ -350,7 +511,9 @@ $("#theme-toggle").addEventListener("click", () => {
   writeStorage(STORAGE.theme, dark ? "dark" : "light");
 });
 $("#utility-close").addEventListener("click", closeUtilityModal);
-$("#utility-backdrop").addEventListener("click", (event) => { if (event.target.id === "utility-backdrop") closeUtilityModal(); });
+$("#utility-backdrop").addEventListener("click", (event) => {
+  if (event.target.id === "utility-backdrop") closeUtilityModal();
+});
 
 // Modal buttons are delegated because the contents change depending on the active panel.
 $("#utility-content").addEventListener("click", (event) => {
@@ -358,27 +521,61 @@ $("#utility-content").addEventListener("click", (event) => {
   const readButton = event.target.closest("[data-read-notification]");
   const listEdit = event.target.closest("[data-list-edit]");
   const calendarEdit = event.target.closest("[data-calendar-edit]");
-  if (workspaceButton) { activeWorkspace = workspaceButton.dataset.workspaceSwitch; writeStorage("taskflow-active-workspace-v2", activeWorkspace); updateWorkspaceLabel(); closeUtilityModal(); notify(`Switched to ${activeWorkspace}.`); }
-  if (readButton) { const id = Number(readButton.dataset.readNotification); notifications = notifications.map((item) => item.id === id ? { ...item, read: true } : item); writeStorage(STORAGE.notifications, notifications); renderNotifications(); }
-  if (event.target.id === "mark-all-read") { notifications = notifications.map((item) => ({ ...item, read: true })); writeStorage(STORAGE.notifications, notifications); renderNotifications(); notify("Notifications marked as read."); }
-  if (event.target.id === "open-settings") renderSettings();
-  if (event.target.id === "delete-workspace" && workspaces.length > 1 && (!taskSettings.confirmDelete || confirm(`Delete workspace “${activeWorkspace}”?`))) {
-    workspaces = workspaces.filter((name) => name !== activeWorkspace); activeWorkspace = workspaces[0];
-    writeStorage(STORAGE.workspace, workspaces); writeStorage("taskflow-active-workspace-v2", activeWorkspace); updateWorkspaceLabel(); renderWorkspaceManager();
+  if (workspaceButton) {
+    activeWorkspace = workspaceButton.dataset.workspaceSwitch;
+    writeStorage("taskflow-active-workspace-v2", activeWorkspace);
+    updateWorkspaceLabel();
+    closeUtilityModal();
+    notify(`Switched to ${activeWorkspace}.`);
   }
-  if (event.target.id === "delete-project" && projects.length > 1 && (!taskSettings.confirmDelete || confirm(`Delete “${currentProject().name}” and its tasks?`))) {
+  if (readButton) {
+    const id = Number(readButton.dataset.readNotification);
+    notifications = notifications.map((item) => item.id === id ? { ...item, read: true } : item);
+    writeStorage(STORAGE.notifications, notifications);
+    renderNotifications();
+  }
+  if (event.target.id === "mark-all-read") {
+    notifications = notifications.map((item) => ( { ...item, read: true }));
+    writeStorage(STORAGE.notifications, notifications);
+    renderNotifications();
+    notify("Notifications marked as read.");
+  }
+  if (event.target.id === "open-settings") renderSettings();
+  if (event.target.id === "delete-workspace" && workspaces.length > 1 && ( !taskSettings.confirmDelete || confirm(`Delete workspace “${activeWorkspace}”?`))) {
+    workspaces = workspaces.filter((name) => name !== activeWorkspace);
+    activeWorkspace = workspaces[0];
+    writeStorage(STORAGE.workspace, workspaces);
+    writeStorage("taskflow-active-workspace-v2", activeWorkspace);
+    updateWorkspaceLabel();
+    renderWorkspaceManager();
+  }
+  if (event.target.id === "delete-project" && projects.length > 1 && ( !taskSettings.confirmDelete || confirm(`Delete “${currentProject().name}” and its tasks?`))) {
     const removedId = activeProjectId;
     projects = projects.filter((project) => project.id !== removedId);
     localStorage.removeItem(taskStorageKey(removedId));
-    activeProjectId = projects[0].id; tasks = loadTasks(activeProjectId);
-    writeStorage(STORAGE.projects, projects); writeStorage(STORAGE.activeProject, activeProjectId);
-    renderProjects(); render(); renderProjectManager(); notify("Project deleted.");
+    activeProjectId = projects[0].id;
+    tasks = loadTasks(activeProjectId);
+    writeStorage(STORAGE.projects, projects);
+    writeStorage(STORAGE.activeProject, activeProjectId);
+    renderProjects();
+    render();
+    renderProjectManager();
+    notify("Project deleted.");
   }
   if (listEdit) openTaskModal(Number(listEdit.dataset.listEdit));
   if (calendarEdit) openTaskModal(Number(calendarEdit.dataset.calendarEdit));
-  if (event.target.id === "calendar-prev") { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1); render(); }
-  if (event.target.id === "calendar-next") { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1); render(); }
-  if (event.target.id === "calendar-today") { calendarDate = new Date(); render(); }
+  if (event.target.id === "calendar-prev") {
+    calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
+    render();
+  }
+  if (event.target.id === "calendar-next") {
+    calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
+    render();
+  }
+  if (event.target.id === "calendar-today") {
+    calendarDate = new Date();
+    render();
+  }
 });
 
 $("#utility-content").addEventListener("submit", (event) => {
@@ -386,26 +583,62 @@ $("#utility-content").addEventListener("submit", (event) => {
   const form = event.target;
   if (form.id === "workspace-create-form") {
     const name = form.elements.name.value.trim();
-    if (workspaces.some((item) => item.toLowerCase() === name.toLowerCase())) { notify("That workspace already exists."); return; }
-    workspaces.push(name); activeWorkspace = name; writeStorage(STORAGE.workspace, workspaces); writeStorage("taskflow-active-workspace-v2", activeWorkspace); updateWorkspaceLabel(); renderWorkspaceManager(); notify("Workspace created.");
+    if (workspaces.some((item) => item.toLowerCase() === name.toLowerCase())) {
+      notify("That workspace already exists.");
+      return;
+    }
+    workspaces.push(name);
+    activeWorkspace = name;
+    writeStorage(STORAGE.workspace, workspaces);
+    writeStorage("taskflow-active-workspace-v2", activeWorkspace);
+    updateWorkspaceLabel();
+    renderWorkspaceManager();
+    notify("Workspace created.");
   }
   if (form.id === "workspace-rename-form") {
     const name = form.elements.name.value.trim();
-    if (workspaces.some((item) => item !== activeWorkspace && item.toLowerCase() === name.toLowerCase())) { notify("That workspace name is already used."); return; }
-    workspaces = workspaces.map((item) => item === activeWorkspace ? name : item); activeWorkspace = name; writeStorage(STORAGE.workspace, workspaces); writeStorage("taskflow-active-workspace-v2", activeWorkspace); updateWorkspaceLabel(); renderWorkspaceManager(); notify("Workspace renamed.");
+    if (workspaces.some((item) => item !== activeWorkspace && item.toLowerCase() === name.toLowerCase())) {
+      notify("That workspace name is already used.");
+      return;
+    }
+    workspaces = workspaces.map((item) => item === activeWorkspace ? name : item);
+    activeWorkspace = name;
+    writeStorage(STORAGE.workspace, workspaces);
+    writeStorage("taskflow-active-workspace-v2", activeWorkspace);
+    updateWorkspaceLabel();
+    renderWorkspaceManager();
+    notify("Workspace renamed.");
   }
   if (form.id === "project-create-form") {
     const name = form.elements.name.value.trim();
     const project = { id: `project-${Date.now()}`, name, colour: form.elements.colour.value };
-    projects.push(project); writeStorage(STORAGE.projects, projects); activeProjectId = project.id; tasks = []; persistTasks(); writeStorage(STORAGE.activeProject, activeProjectId); renderProjects(); render(); closeUtilityModal(); notify("Project created.");
+    projects.push(project);
+    writeStorage(STORAGE.projects, projects);
+    activeProjectId = project.id;
+    tasks = [];
+    persistTasks();
+    writeStorage(STORAGE.activeProject, activeProjectId);
+    renderProjects();
+    render();
+    closeUtilityModal();
+    notify("Project created.");
   }
   if (form.id === "project-rename-form") {
     const name = form.elements.name.value.trim();
-    currentProject().name = name; writeStorage(STORAGE.projects, projects); renderProjects(); renderProjectManager(); notify("Project renamed.");
+    currentProject().name = name;
+    writeStorage(STORAGE.projects, projects);
+    renderProjects();
+    renderProjectManager();
+    notify("Project renamed.");
   }
   if (form.id === "profile-form") {
     profile = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim() };
-    writeStorage(STORAGE.profile, profile); $("#profile-name").textContent = profile.name; $("#profile-avatar").textContent = profile.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase(); $("#profile-shortcut").textContent = $("#profile-avatar").textContent; closeUtilityModal(); notify("Profile saved.");
+    writeStorage(STORAGE.profile, profile);
+    $("#profile-name").textContent = profile.name;
+    $("#profile-avatar").textContent = profile.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+    $("#profile-shortcut").textContent = $("#profile-avatar").textContent;
+    closeUtilityModal();
+    notify("Profile saved.");
   }
   if (form.id === "settings-form") {
     const theme = form.elements.theme.value;
@@ -413,7 +646,8 @@ $("#utility-content").addEventListener("submit", (event) => {
     writeStorage(STORAGE.theme, theme);
     taskSettings = { taskReminders: form.elements.taskReminders.checked, confirmDelete: form.elements.confirmDelete.checked };
     writeStorage("taskflow-settings-v2", taskSettings);
-    closeUtilityModal(); notify("Settings saved.");
+    closeUtilityModal();
+    notify("Settings saved.");
   }
 });
 
@@ -422,34 +656,87 @@ $("#task-search").addEventListener("input", render);
 $("#priority-filter").addEventListener("change", render);
 $("#assignee-filter").addEventListener("change", render);
 $("#clear-filters").addEventListener("click", () => {
-  $("#task-search").value = ""; $("#priority-filter").value = "all"; $("#assignee-filter").value = "all"; dueFilter = "all"; render(); notify("Filters cleared.");
+  $("#task-search").value = "";
+  $("#priority-filter").value = "all";
+  $("#assignee-filter").value = "all";
+  dueFilter = "all";
+  render();
+  notify("Filters cleared.");
 });
-$("#board-view-button").addEventListener("click", () => { viewMode = "board"; render(); });
-$("#list-view-button").addEventListener("click", () => { viewMode = "list"; render(); });
-$("#calendar-view-button").addEventListener("click", () => { viewMode = "calendar"; render(); });
-$("#view-toggle").addEventListener("click", () => { viewMode = viewMode === "board" ? "list" : "board"; render(); });
+$("#board-view-button").addEventListener("click", () => {
+  viewMode = "board";
+  render();
+});
+$("#list-view-button").addEventListener("click", () => {
+  viewMode = "list";
+  render();
+});
+$("#calendar-view-button").addEventListener("click", () => {
+  viewMode = "calendar";
+  render();
+});
+$("#view-toggle").addEventListener("click", () => {
+  viewMode = viewMode === "board" ? "list" : "board";
+  render();
+});
 $("#list-view-container").addEventListener("click", (event) => {
   if (event.target.id === "list-add-task") openTaskModal();
-  const edit = event.target.closest("[data-list-edit]"); if (edit) openTaskModal(Number(edit.dataset.listEdit));
+  const edit = event.target.closest("[data-list-edit]");
+  if (edit) openTaskModal(Number(edit.dataset.listEdit));
 });
 $("#calendar-view-container").addEventListener("click", (event) => {
-  if (event.target.id === "calendar-prev") { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1); render(); }
-  if (event.target.id === "calendar-next") { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1); render(); }
-  if (event.target.id === "calendar-today") { calendarDate = new Date(); render(); }
-  const edit = event.target.closest("[data-calendar-edit]"); if (edit) openTaskModal(Number(edit.dataset.calendarEdit));
+  if (event.target.id === "calendar-prev") {
+    calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
+    render();
+  }
+  if (event.target.id === "calendar-next") {
+    calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
+    render();
+  }
+  if (event.target.id === "calendar-today") {
+    calendarDate = new Date();
+    render();
+  }
+  const edit = event.target.closest("[data-calendar-edit]");
+  if (edit) openTaskModal(Number(edit.dataset.calendarEdit));
 });
 
 // 15. Today and Upcoming links now apply real date filters to all three views.
-$("#today-link").addEventListener("click", (event) => { event.preventDefault(); dueFilter = "today"; render(); notify("Showing tasks due today."); closeMobile(); });
-$("#upcoming-link").addEventListener("click", (event) => { event.preventDefault(); dueFilter = "upcoming"; render(); notify("Showing upcoming open tasks."); closeMobile(); });
+$("#today-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  dueFilter = "today";
+  render();
+  notify("Showing tasks due today.");
+  closeMobile();
+});
+$("#upcoming-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  dueFilter = "upcoming";
+  render();
+  notify("Showing upcoming open tasks.");
+  closeMobile();
+});
 
 // 16. Responsive navigation and first render.
-$("#mobile-menu").addEventListener("click", () => { $("#sidebar").classList.add("open"); $("#mobile-backdrop").hidden = false; });
-function closeMobile() { $("#sidebar").classList.remove("open"); $("#mobile-backdrop").hidden = true; }
+$("#mobile-menu").addEventListener("click", () => {
+  $("#sidebar").classList.add("open");
+  $("#mobile-backdrop").hidden = false;
+});
+function closeMobile() {
+  $("#sidebar").classList.remove("open");
+  $("#mobile-backdrop").hidden = true;
+}
 $("#mobile-backdrop").addEventListener("click", closeMobile);
 document.addEventListener("keydown", (event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); $("#task-search").focus(); }
-  if (event.key === "Escape") { closeTaskModal(); closeUtilityModal(); closeMobile(); }
+  if ((event.ctrlKey || event.metaKey ) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    $("#task-search").focus();
+  }
+  if (event.key === "Escape") {
+    closeTaskModal();
+    closeUtilityModal();
+    closeMobile();
+  }
 });
 if (readStorage(STORAGE.theme, "light") === "dark") document.body.classList.add("dark");
 $("#profile-name").textContent = profile.name;
@@ -458,4 +745,5 @@ $("#profile-shortcut").textContent = $("#profile-avatar").textContent;
 $("#workspace-name").textContent = activeWorkspace;
 $("#workspace-avatar").textContent = activeWorkspace.charAt(0).toUpperCase();
 $("#year").textContent = new Date().getFullYear();
-renderProjects(); render();
+renderProjects();
+render();

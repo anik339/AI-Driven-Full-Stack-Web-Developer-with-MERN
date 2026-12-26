@@ -18,9 +18,9 @@ function errorHandler(err, req, res, next) {
   const code = normalized instanceof HttpError ? normalized.code : 'INTERNAL_SERVER_ERROR';
   if (status >= 500) console.error(`[${req.requestId}]`, err);
   res.status(status).json({ error: {
-    code, message: status >= 500 ? 'An unexpected server error occurred.' : normalized.message,
-    ...(status < 500 && normalized.details ? { details: normalized.details } : {}),
-    requestId: req.requestId
-  } });
+      code, message: status >= 500 ? 'An unexpected server error occurred.' : normalized.message,
+      ...(status < 500 && normalized.details ? { details: normalized.details } : {}),
+      requestId: req.requestId
+    } });
 }
 module.exports = { notFound, errorHandler };

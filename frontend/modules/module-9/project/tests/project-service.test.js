@@ -4,10 +4,12 @@ import { ProjectService } from "../js/services/project-service.js";
 
 class MemoryRepository {
   data = [];
-  load() { return this.data; }
+  load() {
+    return this.data;
+  }
   save(projects) {
     this.data = projects.map((project) =>
-      typeof project.toJSON === "function" ? project.toJSON() : project
+    typeof project.toJSON === "function" ? project.toJSON() : project
     );
     return true;
   }

@@ -9,18 +9,246 @@
 
 // 1. Sample job listings. Add more practice records to this array.
 const seedJobs = [
- {id:1,title:"Frontend Developer Intern",company:"PixelCraft Studio",logo:"P",logoBg:"#eeeaff",logoColor:"#7464d7",category:"Technology",type:"Internship",location:"Dhaka",mode:"Hybrid",experience:"Student",salary:"৳8k–12k / month",posted:"2 days ago",featured:true,description:"Work with a small product team to build accessible, responsive interfaces and learn modern frontend development through practical tasks.",skills:["HTML","CSS","JavaScript","React basics"],responsibilities:["Build and improve responsive UI components.","Collaborate with designers and developers.","Test pages across browsers and screen sizes."],requirements:["Comfortable with HTML, CSS and JavaScript fundamentals.","A portfolio or class project is a plus.","Curiosity and willingness to learn."]},
- {id:2,title:"Junior UI/UX Designer",company:"Mosaic Digital",logo:"M",logoBg:"#fff0e4",logoColor:"#c27b43",category:"Design",type:"Full-time",location:"Dhaka",mode:"On-site",experience:"Entry level",salary:"৳25k–35k / month",posted:"1 day ago",featured:true,description:"Help shape simple and thoughtful digital experiences, from early wireframes to polished interface designs.",skills:["Figma","Wireframing","Prototyping","Design systems"],responsibilities:["Create wireframes and interface mockups.","Work with developers to refine handoff details.","Contribute to user-focused design reviews."],requirements:["A design portfolio or academic work.","Basic understanding of usability.","Good communication and attention to detail."]},
- {id:3,title:"Data Analyst Intern",company:"InsightLoop",logo:"I",logoBg:"#e7f3ff",logoColor:"#4f91c9",category:"Data",type:"Internship",location:"Remote",mode:"Remote",experience:"Student",salary:"৳10k–15k / month",posted:"3 days ago",featured:false,description:"Support the analytics team with data cleaning, reporting, and simple visualisations for internal projects.",skills:["Excel","SQL basics","Python basics","Charts"],responsibilities:["Clean and organise small datasets.","Prepare weekly summary reports.","Help maintain simple dashboards."],requirements:["Interest in data analysis.","Basic spreadsheet skills.","Willingness to learn SQL or Python."]},
- {id:4,title:"Digital Marketing Associate",company:"BrightPath",logo:"B",logoBg:"#e9f6ed",logoColor:"#4e9b70",category:"Marketing",type:"Full-time",location:"Chattogram",mode:"Hybrid",experience:"Entry level",salary:"৳22k–30k / month",posted:"4 days ago",featured:false,description:"Assist with campaign planning, content calendars, and performance reporting across digital channels.",skills:["Content","Social media","Analytics","Communication"],responsibilities:["Schedule social content and campaign assets.","Track basic campaign metrics.","Support content and marketing research."],requirements:["Strong writing and communication.","Interest in digital marketing.","Basic familiarity with social platforms."]},
- {id:5,title:"Backend Developer Intern",company:"CodeHarbor",logo:"C",logoBg:"#e9edf9",logoColor:"#5c6eaa",category:"Technology",type:"Internship",location:"Dhaka",mode:"On-site",experience:"Student",salary:"৳10k–14k / month",posted:"5 days ago",featured:false,description:"Learn server-side development by assisting with small features, testing, and documentation under a mentor.",skills:["JavaScript","Node.js basics","Git","Problem solving"],responsibilities:["Assist with small development tasks.","Write clear technical notes.","Test endpoints in a guided learning environment."],requirements:["Programming fundamentals.","Interest in backend engineering.","Basic Git knowledge is helpful."]},
- {id:6,title:"Business Operations Trainee",company:"Nexa Commerce",logo:"N",logoBg:"#fff3df",logoColor:"#ba873d",category:"Business",type:"Full-time",location:"Dhaka",mode:"Hybrid",experience:"Entry level",salary:"৳20k–28k / month",posted:"1 week ago",featured:false,description:"Support day-to-day operations, coordinate information across teams, and help improve internal processes.",skills:["Excel","Organisation","Communication","Reporting"],responsibilities:["Maintain operational trackers.","Coordinate updates between teams.","Prepare routine reports."],requirements:["Good organisation and communication.","Comfortable using spreadsheets.","Fresh graduates are welcome."]},
- {id:7,title:"React Developer — Junior",company:"Orbit Labs",logo:"O",logoBg:"#e6f5f5",logoColor:"#3c9294",category:"Technology",type:"Full-time",location:"Remote",mode:"Remote",experience:"1–2 years",salary:"৳35k–50k / month",posted:"6 days ago",featured:true,description:"Build user-facing web features with a supportive engineering team and contribute to code quality and UI consistency.",skills:["React","JavaScript","CSS","Git"],responsibilities:["Develop reusable React components.","Work with design specifications.","Review and test frontend changes."],requirements:["Hands-on React project experience.","Good JavaScript fundamentals.","Portfolio or GitHub projects preferred."]},
- {id:8,title:"Content Writing Intern",company:"Paperplane Media",logo:"P",logoBg:"#f8eaf0",logoColor:"#b75d83",category:"Marketing",type:"Internship",location:"Remote",mode:"Remote",experience:"Student",salary:"৳6k–9k / month",posted:"1 week ago",featured:false,description:"Research topics and create clear, helpful content for digital audiences with editorial feedback.",skills:["Writing","Research","Editing","SEO basics"],responsibilities:["Draft short articles and social captions.","Research topics and verify information.","Apply editorial feedback."],requirements:["Clear written communication.","A writing sample is helpful.","Interest in digital publishing."]},
- {id:9,title:"QA Tester Intern",company:"QualityNest",logo:"Q",logoBg:"#edf0ff",logoColor:"#6576c8",category:"Technology",type:"Internship",location:"Dhaka",mode:"Hybrid",experience:"Student",salary:"৳8k–11k / month",posted:"8 days ago",featured:false,description:"Learn software testing practices by checking user flows, documenting bugs, and helping the team improve product quality.",skills:["Manual testing","Documentation","Attention to detail","Web basics"],responsibilities:["Test key website user journeys.","Write reproducible bug reports.","Retest fixes and update test notes."],requirements:["Careful and systematic approach.","Basic understanding of websites.","Interest in software quality."]},
- {id:10,title:"Graphic Design Assistant",company:"Form & Function",logo:"F",logoBg:"#f3ecff",logoColor:"#8c67c4",category:"Design",type:"Part-time",location:"Chattogram",mode:"On-site",experience:"Entry level",salary:"৳12k–18k / month",posted:"9 days ago",featured:false,description:"Support the creative team with social media graphics, presentation layouts, and visual asset preparation.",skills:["Illustrator","Photoshop","Canva","Typography"],responsibilities:["Prepare visual assets from briefs.","Organise design files and exports.","Assist with presentation layouts."],requirements:["A small design portfolio.","Basic design software knowledge.","Ability to follow a visual brief."]},
- {id:11,title:"Product Research Assistant",company:"Fieldnote",logo:"F",logoBg:"#e9f5ed",logoColor:"#4c9b70",category:"Business",type:"Contract",location:"Remote",mode:"Remote",experience:"1–2 years",salary:"৳25k–32k / month",posted:"10 days ago",featured:false,description:"Help the product team understand user needs through desk research, competitor reviews, and concise summaries.",skills:["Research","Writing","Spreadsheets","Analysis"],responsibilities:["Gather and organise research findings.","Summarise competitor features.","Prepare concise insight documents."],requirements:["Research or documentation experience.","Strong written communication.","Comfortable working independently."]},
- {id:12,title:"Junior Data Visualisation Associate",company:"MetricMint",logo:"M",logoBg:"#e7f1ff",logoColor:"#5689c4",category:"Data",type:"Full-time",location:"Dhaka",mode:"Hybrid",experience:"Entry level",salary:"৳28k–38k / month",posted:"12 days ago",featured:false,description:"Turn structured information into understandable charts and reports for internal and client-facing teams.",skills:["Excel","Power BI basics","Charts","Data storytelling"],responsibilities:["Prepare charts and simple reports.","Check data labels and consistency.","Support dashboard updates."],requirements:["Interest in data storytelling.","Good spreadsheet skills.","Portfolio or coursework is welcome."]}
+  {
+    id: 1,
+    title: "Frontend Developer Intern",
+    company: "PixelCraft Studio",
+    logo: "P",
+    logoBg: "#eeeaff",
+    logoColor: "#7464d7",
+    category: "Technology",
+    type: "Internship",
+    location: "Dhaka",
+    mode: "Hybrid",
+    experience: "Student",
+    salary: "৳8k–12k / month",
+    posted: "2 days ago",
+    featured: true,
+    description: "Work with a small product team to build accessible, responsive interfaces and learn modern frontend development through practical tasks.",
+    skills: ["HTML", "CSS", "JavaScript", "React basics"],
+    responsibilities: ["Build and improve responsive UI components.", "Collaborate with designers and developers.", "Test pages across browsers and screen sizes."],
+    requirements: ["Comfortable with HTML, CSS and JavaScript fundamentals.", "A portfolio or class project is a plus.", "Curiosity and willingness to learn."]
+  },
+  {
+    id: 2,
+    title: "Junior UI/UX Designer",
+    company: "Mosaic Digital",
+    logo: "M",
+    logoBg: "#fff0e4",
+    logoColor: "#c27b43",
+    category: "Design",
+    type: "Full-time",
+    location: "Dhaka",
+    mode: "On-site",
+    experience: "Entry level",
+    salary: "৳25k–35k / month",
+    posted: "1 day ago",
+    featured: true,
+    description: "Help shape simple and thoughtful digital experiences, from early wireframes to polished interface designs.",
+    skills: ["Figma", "Wireframing", "Prototyping", "Design systems"],
+    responsibilities: ["Create wireframes and interface mockups.", "Work with developers to refine handoff details.", "Contribute to user-focused design reviews."],
+    requirements: ["A design portfolio or academic work.", "Basic understanding of usability.", "Good communication and attention to detail."]
+  },
+  {
+    id: 3,
+    title: "Data Analyst Intern",
+    company: "InsightLoop",
+    logo: "I",
+    logoBg: "#e7f3ff",
+    logoColor: "#4f91c9",
+    category: "Data",
+    type: "Internship",
+    location: "Remote",
+    mode: "Remote",
+    experience: "Student",
+    salary: "৳10k–15k / month",
+    posted: "3 days ago",
+    featured: false,
+    description: "Support the analytics team with data cleaning, reporting, and simple visualisations for internal projects.",
+    skills: ["Excel", "SQL basics", "Python basics", "Charts"],
+    responsibilities: ["Clean and organise small datasets.", "Prepare weekly summary reports.", "Help maintain simple dashboards."],
+    requirements: ["Interest in data analysis.", "Basic spreadsheet skills.", "Willingness to learn SQL or Python."]
+  },
+  {
+    id: 4,
+    title: "Digital Marketing Associate",
+    company: "BrightPath",
+    logo: "B",
+    logoBg: "#e9f6ed",
+    logoColor: "#4e9b70",
+    category: "Marketing",
+    type: "Full-time",
+    location: "Chattogram",
+    mode: "Hybrid",
+    experience: "Entry level",
+    salary: "৳22k–30k / month",
+    posted: "4 days ago",
+    featured: false,
+    description: "Assist with campaign planning, content calendars, and performance reporting across digital channels.",
+    skills: ["Content", "Social media", "Analytics", "Communication"],
+    responsibilities: ["Schedule social content and campaign assets.", "Track basic campaign metrics.", "Support content and marketing research."],
+    requirements: ["Strong writing and communication.", "Interest in digital marketing.", "Basic familiarity with social platforms."]
+  },
+  {
+    id: 5,
+    title: "Backend Developer Intern",
+    company: "CodeHarbor",
+    logo: "C",
+    logoBg: "#e9edf9",
+    logoColor: "#5c6eaa",
+    category: "Technology",
+    type: "Internship",
+    location: "Dhaka",
+    mode: "On-site",
+    experience: "Student",
+    salary: "৳10k–14k / month",
+    posted: "5 days ago",
+    featured: false,
+    description: "Learn server-side development by assisting with small features, testing, and documentation under a mentor.",
+    skills: ["JavaScript", "Node.js basics", "Git", "Problem solving"],
+    responsibilities: ["Assist with small development tasks.", "Write clear technical notes.", "Test endpoints in a guided learning environment."],
+    requirements: ["Programming fundamentals.", "Interest in backend engineering.", "Basic Git knowledge is helpful."]
+  },
+  {
+    id: 6,
+    title: "Business Operations Trainee",
+    company: "Nexa Commerce",
+    logo: "N",
+    logoBg: "#fff3df",
+    logoColor: "#ba873d",
+    category: "Business",
+    type: "Full-time",
+    location: "Dhaka",
+    mode: "Hybrid",
+    experience: "Entry level",
+    salary: "৳20k–28k / month",
+    posted: "1 week ago",
+    featured: false,
+    description: "Support day-to-day operations, coordinate information across teams, and help improve internal processes.",
+    skills: ["Excel", "Organisation", "Communication", "Reporting"],
+    responsibilities: ["Maintain operational trackers.", "Coordinate updates between teams.", "Prepare routine reports."],
+    requirements: ["Good organisation and communication.", "Comfortable using spreadsheets.", "Fresh graduates are welcome."]
+  },
+  {
+    id: 7,
+    title: "React Developer — Junior",
+    company: "Orbit Labs",
+    logo: "O",
+    logoBg: "#e6f5f5",
+    logoColor: "#3c9294",
+    category: "Technology",
+    type: "Full-time",
+    location: "Remote",
+    mode: "Remote",
+    experience: "1–2 years",
+    salary: "৳35k–50k / month",
+    posted: "6 days ago",
+    featured: true,
+    description: "Build user-facing web features with a supportive engineering team and contribute to code quality and UI consistency.",
+    skills: ["React", "JavaScript", "CSS", "Git"],
+    responsibilities: ["Develop reusable React components.", "Work with design specifications.", "Review and test frontend changes."],
+    requirements: ["Hands-on React project experience.", "Good JavaScript fundamentals.", "Portfolio or GitHub projects preferred."]
+  },
+  {
+    id: 8,
+    title: "Content Writing Intern",
+    company: "Paperplane Media",
+    logo: "P",
+    logoBg: "#f8eaf0",
+    logoColor: "#b75d83",
+    category: "Marketing",
+    type: "Internship",
+    location: "Remote",
+    mode: "Remote",
+    experience: "Student",
+    salary: "৳6k–9k / month",
+    posted: "1 week ago",
+    featured: false,
+    description: "Research topics and create clear, helpful content for digital audiences with editorial feedback.",
+    skills: ["Writing", "Research", "Editing", "SEO basics"],
+    responsibilities: ["Draft short articles and social captions.", "Research topics and verify information.", "Apply editorial feedback."],
+    requirements: ["Clear written communication.", "A writing sample is helpful.", "Interest in digital publishing."]
+  },
+  {
+    id: 9,
+    title: "QA Tester Intern",
+    company: "QualityNest",
+    logo: "Q",
+    logoBg: "#edf0ff",
+    logoColor: "#6576c8",
+    category: "Technology",
+    type: "Internship",
+    location: "Dhaka",
+    mode: "Hybrid",
+    experience: "Student",
+    salary: "৳8k–11k / month",
+    posted: "8 days ago",
+    featured: false,
+    description: "Learn software testing practices by checking user flows, documenting bugs, and helping the team improve product quality.",
+    skills: ["Manual testing", "Documentation", "Attention to detail", "Web basics"],
+    responsibilities: ["Test key website user journeys.", "Write reproducible bug reports.", "Retest fixes and update test notes."],
+    requirements: ["Careful and systematic approach.", "Basic understanding of websites.", "Interest in software quality."]
+  },
+  {
+    id: 10,
+    title: "Graphic Design Assistant",
+    company: "Form & Function",
+    logo: "F",
+    logoBg: "#f3ecff",
+    logoColor: "#8c67c4",
+    category: "Design",
+    type: "Part-time",
+    location: "Chattogram",
+    mode: "On-site",
+    experience: "Entry level",
+    salary: "৳12k–18k / month",
+    posted: "9 days ago",
+    featured: false,
+    description: "Support the creative team with social media graphics, presentation layouts, and visual asset preparation.",
+    skills: ["Illustrator", "Photoshop", "Canva", "Typography"],
+    responsibilities: ["Prepare visual assets from briefs.", "Organise design files and exports.", "Assist with presentation layouts."],
+    requirements: ["A small design portfolio.", "Basic design software knowledge.", "Ability to follow a visual brief."]
+  },
+  {
+    id: 11,
+    title: "Product Research Assistant",
+    company: "Fieldnote",
+    logo: "F",
+    logoBg: "#e9f5ed",
+    logoColor: "#4c9b70",
+    category: "Business",
+    type: "Contract",
+    location: "Remote",
+    mode: "Remote",
+    experience: "1–2 years",
+    salary: "৳25k–32k / month",
+    posted: "10 days ago",
+    featured: false,
+    description: "Help the product team understand user needs through desk research, competitor reviews, and concise summaries.",
+    skills: ["Research", "Writing", "Spreadsheets", "Analysis"],
+    responsibilities: ["Gather and organise research findings.", "Summarise competitor features.", "Prepare concise insight documents."],
+    requirements: ["Research or documentation experience.", "Strong written communication.", "Comfortable working independently."]
+  },
+  {
+    id: 12,
+    title: "Junior Data Visualisation Associate",
+    company: "MetricMint",
+    logo: "M",
+    logoBg: "#e7f1ff",
+    logoColor: "#5689c4",
+    category: "Data",
+    type: "Full-time",
+    location: "Dhaka",
+    mode: "Hybrid",
+    experience: "Entry level",
+    salary: "৳28k–38k / month",
+    posted: "12 days ago",
+    featured: false,
+    description: "Turn structured information into understandable charts and reports for internal and client-facing teams.",
+    skills: ["Excel", "Power BI basics", "Charts", "Data storytelling"],
+    responsibilities: ["Prepare charts and simple reports.", "Check data labels and consistency.", "Support dashboard updates."],
+    requirements: ["Interest in data storytelling.", "Good spreadsheet skills.", "Portfolio or coursework is welcome."]
+  }
 ];
 
 // 2. Browser storage and app state.
@@ -55,9 +283,9 @@ function toast(message) {
 
 // A saved employer record is untrusted browser data; require the fields used by filters and cards.
 const validEmployerJob = job => job && typeof job.id === "string" &&
-  ["title", "company", "logo", "logoBg", "logoColor", "category", "type", "location", "mode", "experience", "salary", "posted", "description"].every(k => typeof job[k] === "string") &&
-  ["skills", "responsibilities", "requirements"].every(k => Array.isArray(job[k]) && job[k].every(value => typeof value === "string")) &&
-  /^#[0-9a-f]{6}$/i.test(job.logoBg) && /^#[0-9a-f]{6}$/i.test(job.logoColor);
+["title", "company", "logo", "logoBg", "logoColor", "category", "type", "location", "mode", "experience", "salary", "posted", "description"].every(k => typeof job[k] === "string") &&
+["skills", "responsibilities", "requirements"].every(k => Array.isArray(job[k]) && job[k].every(value => typeof value === "string")) &&
+/^#[0-9a-f]{6}$/i.test(job.logoBg) && /^#[0-9a-f]{6}$/i.test(job.logoColor);
 let employerJobs = readStorage(STORAGE.employerJobs, [], validEmployerJob);
 let jobs = [...seedJobs, ...employerJobs];
 let saved = readStorage(STORAGE.saved, [], id => jobs.some(job => String(job.id) === String(id)));
@@ -65,14 +293,24 @@ saved = [...new Map(saved.map(id => [String(id), id])).values()];
 if (!Array.isArray(saved)) saved = [];
 // Keep demo job metadata, not applicant contact information or resume names.
 let applications = readStorage(STORAGE.applications, [], item => item && Number.isSafeInteger(item.id) &&
-  typeof item.title === "string" && typeof item.company === "string" && typeof item.submittedAt === "string")
-  .map(({ id, jobId, title, company, submittedAt }) => ({ id, jobId, title, company, submittedAt }));
+typeof item.title === "string" && typeof item.company === "string" && typeof item.submittedAt === "string")
+.map(({ id, jobId, title, company, submittedAt }) => ( { id, jobId, title, company, submittedAt }));
 if (!Array.isArray(applications)) applications = [];
 let profile = readStorage(STORAGE.profile, { name: "Anik Chandra Dey", email: "anik65605@gmail.com" });
 let settings = readStorage(STORAGE.settings, { theme: "light", emailNotifications: true, showSalary: true });
 let notifications = readStorage(STORAGE.notifications, [
-  { id: 1, title: "Welcome to Launchpad", detail: "Explore the sample job and internship listings.", read: false },
-  { id: 2, title: "Profile checklist", detail: "Add your details before testing a demo application.", read: false }
+  {
+    id: 1,
+    title: "Welcome to Launchpad",
+    detail: "Explore the sample job and internship listings.",
+    read: false
+  },
+  {
+    id: 2,
+    title: "Profile checklist",
+    detail: "Add your details before testing a demo application.",
+    read: false
+  }
 ], item => item && Number.isSafeInteger(item.id) && typeof item.title === "string" && typeof item.detail === "string" && typeof item.read === "boolean");
 let activeJobId = null;
 let savedOnly = false;
@@ -102,14 +340,14 @@ function getFilteredJobs() {
 
   const filtered = jobs.filter((job) => {
     const searchable = `${job.title} ${job.company} ${job.category} ${job.skills.join(" ")}`.toLowerCase();
-    return (!savedOnly || isSaved(job.id)) &&
-      (!query || searchable.includes(query)) &&
-      (location === "all" || job.location === location || job.mode === location) &&
-      (type === "all" || job.type === type) &&
-      (category === "all" || job.category === category) &&
-      (!modes.length || modes.includes(job.mode)) &&
-      (!experiences.length || experiences.includes(job.experience)) &&
-      (!types.length || types.includes(job.type));
+    return (!savedOnly || isSaved(job.id) ) &&
+    ( !query || searchable.includes(query)) &&
+    ( location === "all" || job.location === location || job.mode === location) &&
+    ( type === "all" || job.type === type) &&
+    ( category === "all" || job.category === category) &&
+    ( !modes.length || modes.includes(job.mode)) &&
+    ( !experiences.length || experiences.includes(job.experience)) &&
+    ( !types.length || types.includes(job.type));
   });
 
   const sort = $("#sort-filter").value;
@@ -124,7 +362,7 @@ function renderJobs() {
   const filtered = getFilteredJobs();
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   page = Math.min(page, pageCount);
-  const start = (page - 1) * pageSize;
+  const start = (page - 1 ) * pageSize;
   const visible = filtered.slice(start, start + pageSize);
 
   $("#job-list").innerHTML = visible.map((job) => `
@@ -154,8 +392,8 @@ function toggleSave(id) {
   const canonicalId = job ? job.id : id;
   const alreadySaved = isSaved(canonicalId);
   saved = alreadySaved
-    ? saved.filter((item) => String(item) !== String(canonicalId))
-    : [...saved, canonicalId];
+  ? saved.filter((item) => String(item) !== String(canonicalId))
+  : [...saved, canonicalId];
   saveSaved();
   renderJobs();
   toast(alreadySaved ? "Removed from saved opportunities." : "Opportunity saved.");
@@ -176,10 +414,15 @@ function openJob(id) {
     <section class="detail-section"><h3>Relevant skills</h3><p>${job.skills.map(escapeHTML).join(" · ")}</p></section>
     <div class="detail-actions"><button class="view-job" id="detail-save" type="button">${isSaved(job.id) ? "♥ Saved" : "♡ Save opportunity"}</button><button class="apply-submit" id="detail-apply" type="button">Apply in demo <span>↗</span></button></div>`;
   $("#job-modal").hidden = false;
-  $("#detail-save").addEventListener("click", () => { toggleSave(job.id); $("#detail-save").textContent = isSaved(job.id) ? "♥ Saved" : "♡ Save opportunity"; });
+  $("#detail-save").addEventListener("click", () => {
+    toggleSave(job.id);
+    $("#detail-save").textContent = isSaved(job.id) ? "♥ Saved" : "♡ Save opportunity";
+  });
   $("#detail-apply").addEventListener("click", () => openApply(job.id));
 }
-function closeJob() { $("#job-modal").hidden = true; }
+function closeJob() {
+  $("#job-modal").hidden = true;
+}
 function openApply(id) {
   const job = jobs.find((item) => String(item.id) === String(id));
   if (!job) return;
@@ -188,7 +431,9 @@ function openApply(id) {
   $("#apply-job-name").textContent = `Applying for: ${job.title} at ${job.company}`;
   $("#apply-form").reset();
   $("#apply-error").textContent = "";
-  document.querySelectorAll(".field-error").forEach((field) => { field.textContent = ""; });
+  document.querySelectorAll(".field-error").forEach((field) => {
+    field.textContent = "";
+  });
   document.querySelectorAll("#apply-form input").forEach((input) => input.removeAttribute("aria-invalid"));
   $("#job-modal").hidden = true;
   $("#apply-modal").hidden = false;
@@ -196,7 +441,9 @@ function openApply(id) {
   $("#applicant-email").value = profile.email;
   $("#applicant-name").focus();
 }
-function closeApply() { $("#apply-modal").hidden = true; }
+function closeApply() {
+  $("#apply-modal").hidden = true;
+}
 function validate(input, errorSelector, message, validator) {
   const valid = validator(input.value.trim());
   input.setAttribute("aria-invalid", String(!valid));
@@ -211,9 +458,13 @@ $("#job-list").addEventListener("click", (event) => {
   if (viewButton) openJob(viewButton.dataset.view);
 });
 $("#close-job-modal").addEventListener("click", closeJob);
-$("#job-modal").addEventListener("click", (event) => { if (event.target.id === "job-modal") closeJob(); });
+$("#job-modal").addEventListener("click", (event) => {
+  if (event.target.id === "job-modal") closeJob();
+});
 $("#close-apply-modal").addEventListener("click", closeApply);
-$("#apply-modal").addEventListener("click", (event) => { if (event.target.id === "apply-modal") closeApply(); });
+$("#apply-modal").addEventListener("click", (event) => {
+  if (event.target.id === "apply-modal") closeApply();
+});
 $("#apply-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const name = $("#applicant-name");
@@ -222,13 +473,27 @@ $("#apply-form").addEventListener("submit", (event) => {
   const validName = validate(name, "#name-error", "Please enter at least 2 characters.", (value) => value.length >= 2);
   const validEmail = validate(email, "#email-error", "Enter a valid email address.", (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
   const validLink = validate(link, "#link-error", "Enter a valid URL or leave this field blank.", (value) => !value || /^https?:\/\/.+\..+/.test(value));
-  if (!validName || !validEmail || !validLink) { $("#apply-error").textContent = "Please correct the highlighted fields."; return; }
+  if (!validName || !validEmail || !validLink) {
+    $("#apply-error").textContent = "Please correct the highlighted fields.";
+    return;
+  }
 
   const job = jobs.find((item) => String(item.id) === String(activeJobId));
   if (!job) return;
-  applications.unshift({ id: Date.now(), jobId: job.id, title: job.title, company: job.company, submittedAt: new Date().toLocaleString() });
+  applications.unshift({
+    id: Date.now(),
+    jobId: job.id,
+    title: job.title,
+    company: job.company,
+    submittedAt: new Date().toLocaleString()
+  });
   writeStorage(STORAGE.applications, applications);
-  notifications.unshift({ id: Date.now() + 1, title: "Demo application saved", detail: `Your local application for ${job.title} is in your profile history.`, read: false });
+  notifications.unshift({
+    id: Date.now() + 1,
+    title: "Demo application saved",
+    detail: `Your local application for ${job.title} is in your profile history.`,
+    read: false
+  });
   writeStorage(STORAGE.notifications, notifications);
   closeApply();
   toast("Demo application saved locally. Nothing was sent to an employer.");
@@ -239,27 +504,55 @@ function clearFilters() {
   $("#search-form").reset();
   $("#category-filter").value = "all";
   $("#sort-filter").value = "latest";
-  document.querySelectorAll(".filter-group input").forEach((input) => { input.checked = false; });
+  document.querySelectorAll(".filter-group input").forEach((input) => {
+    input.checked = false;
+  });
   savedOnly = false;
   page = 1;
   renderJobs();
 }
-$("#search-form").addEventListener("submit", (event) => { event.preventDefault(); page = 1; renderJobs(); $("#jobs").scrollIntoView({ behavior: "smooth" }); });
-["keyword-search", "location-filter", "type-filter", "category-filter", "sort-filter"].forEach((id) => {
-  $("#" + id).addEventListener(id === "keyword-search" ? "input" : "change", () => { page = 1; renderJobs(); });
+$("#search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  page = 1;
+  renderJobs();
+  $("#jobs").scrollIntoView({ behavior: "smooth" });
 });
-document.querySelectorAll(".filter-group input").forEach((input) => input.addEventListener("change", () => { page = 1; renderJobs(); }));
+["keyword-search", "location-filter", "type-filter", "category-filter", "sort-filter"].forEach((id) => {
+  $("#" + id).addEventListener(id === "keyword-search" ? "input" : "change", () => {
+    page = 1;
+    renderJobs();
+  });
+});
+document.querySelectorAll(".filter-group input").forEach((input) => input.addEventListener("change", () => {
+  page = 1;
+  renderJobs();
+}));
 $("#reset-filters").addEventListener("click", clearFilters);
 $("#clear-all").addEventListener("click", clearFilters);
 $("#empty-reset").addEventListener("click", clearFilters);
-$("#previous-page").addEventListener("click", () => { if (page > 1) { page -= 1; renderJobs(); } });
-$("#next-page").addEventListener("click", () => { if (page < Math.ceil(getFilteredJobs().length / pageSize)) { page += 1; renderJobs(); } });
+$("#previous-page").addEventListener("click", () => {
+  if (page > 1) {
+    page -= 1;
+    renderJobs();
+  }
+});
+$("#next-page").addEventListener("click", () => {
+  if (page < Math.ceil(getFilteredJobs().length / pageSize)) {
+    page += 1;
+    renderJobs();
+  }
+});
 $("#saved-shortcut").addEventListener("click", () => {
   savedOnly = !savedOnly;
   page = 1;
   if (savedOnly) {
-    $("#keyword-search").value = ""; $("#location-filter").value = "all"; $("#type-filter").value = "all"; $("#category-filter").value = "all";
-    document.querySelectorAll(".filter-group input").forEach((input) => { input.checked = false; });
+    $("#keyword-search").value = "";
+    $("#location-filter").value = "all";
+    $("#type-filter").value = "all";
+    $("#category-filter").value = "all";
+    document.querySelectorAll(".filter-group input").forEach((input) => {
+      input.checked = false;
+    });
     toast(saved.length ? `Showing ${saved.length} saved opportunities.` : "Your saved list is empty. Save a job with the heart button.");
   } else toast("Showing all opportunities.");
   renderJobs();
@@ -272,7 +565,9 @@ function openPortalModal(title, html) {
   $("#portal-modal-content").innerHTML = html;
   $("#portal-modal-backdrop").hidden = false;
 }
-function closePortalModal() { $("#portal-modal-backdrop").hidden = true; }
+function closePortalModal() {
+  $("#portal-modal-backdrop").hidden = true;
+}
 function renderEmployerWorkspace() {
   openPortalModal("Employer workspace", `<p class="portal-note">Create and manage sample job posts. These listings are visible in the public job list in this browser only.</p>
     <form id="employer-job-form" class="portal-form">
@@ -304,7 +599,12 @@ $("#portal-modal-content").addEventListener("submit", (event) => {
   employerJobs.unshift(job);
   jobs = [...seedJobs, ...employerJobs];
   writeStorage(STORAGE.employerJobs, employerJobs);
-  notifications.unshift({ id: Date.now() + 2, title: "Job post published", detail: `${title} at ${company} is now visible in your local demo portal.`, read: false });
+  notifications.unshift({
+    id: Date.now() + 2,
+    title: "Job post published",
+    detail: `${title} at ${company} is now visible in your local demo portal.`,
+    read: false
+  });
   writeStorage(STORAGE.notifications, notifications);
   renderJobs();
   renderEmployerWorkspace();
@@ -346,18 +646,34 @@ function renderNotifications() {
 $("#profile-shortcut").addEventListener("click", renderProfile);
 $("#notification-button").addEventListener("click", renderNotifications);
 $("#portal-modal-close").addEventListener("click", closePortalModal);
-$("#portal-modal-backdrop").addEventListener("click", (event) => { if (event.target.id === "portal-modal-backdrop") closePortalModal(); });
+$("#portal-modal-backdrop").addEventListener("click", (event) => {
+  if (event.target.id === "portal-modal-backdrop") closePortalModal();
+});
 $("#portal-modal-content").addEventListener("click", (event) => {
   const readButton = event.target.closest("[data-read-notification]");
-  if (readButton) { const id = Number(readButton.dataset.readNotification); notifications = notifications.map((item) => item.id === id ? { ...item, read: true } : item); writeStorage(STORAGE.notifications, notifications); renderNotifications(); }
-  if (event.target.id === "mark-all-read") { notifications = notifications.map((item) => ({ ...item, read: true })); writeStorage(STORAGE.notifications, notifications); renderNotifications(); toast("Notifications marked as read."); }
+  if (readButton) {
+    const id = Number(readButton.dataset.readNotification);
+    notifications = notifications.map((item) => item.id === id ? { ...item, read: true } : item);
+    writeStorage(STORAGE.notifications, notifications);
+    renderNotifications();
+  }
+  if (event.target.id === "mark-all-read") {
+    notifications = notifications.map((item) => ( { ...item, read: true }));
+    writeStorage(STORAGE.notifications, notifications);
+    renderNotifications();
+    toast("Notifications marked as read.");
+  }
 });
 $("#portal-modal-content").addEventListener("submit", (event) => {
   if (event.target.id !== "profile-form") return;
   event.preventDefault();
   const form = event.target;
   profile = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim() };
-  settings = { theme: form.elements.theme.value, emailNotifications: form.elements.emailNotifications.checked, showSalary: form.elements.showSalary.checked };
+  settings = {
+    theme: form.elements.theme.value,
+    emailNotifications: form.elements.emailNotifications.checked,
+    showSalary: form.elements.showSalary.checked
+  };
   writeStorage(STORAGE.profile, profile);
   writeStorage(STORAGE.settings, settings);
   document.body.classList.toggle("dark", settings.theme === "dark");
@@ -383,7 +699,14 @@ document.querySelectorAll("#main-nav a").forEach((link) => link.addEventListener
   $("#main-nav").classList.remove("mobile-open");
   $("#mobile-menu").setAttribute("aria-expanded", "false");
 }));
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeJob(); closeApply(); closePortalModal(); $("#main-nav").classList.remove("mobile-open"); } });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeJob();
+    closeApply();
+    closePortalModal();
+    $("#main-nav").classList.remove("mobile-open");
+  }
+});
 $("#year").textContent = new Date().getFullYear();
 if (settings.theme === "dark" || readStorage(STORAGE.theme, "light") === "dark") document.body.classList.add("dark");
 saveSaved();

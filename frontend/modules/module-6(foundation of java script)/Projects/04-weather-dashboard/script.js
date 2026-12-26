@@ -64,7 +64,7 @@ function displayWeather(place, data) {
   const description = describeWeather(current.weather_code);
 
   document.querySelector("#location-name").textContent =
-    [place.name, place.admin1, place.country].filter(Boolean).join(", ");
+  [place.name, place.admin1, place.country].filter(Boolean).join(", ");
   document.querySelector("#local-time").textContent = `Local time: ${current.time.replace("T", " ")}`;
   document.querySelector("#condition").textContent = description.label;
   document.querySelector("#weather-icon").textContent = description.icon;

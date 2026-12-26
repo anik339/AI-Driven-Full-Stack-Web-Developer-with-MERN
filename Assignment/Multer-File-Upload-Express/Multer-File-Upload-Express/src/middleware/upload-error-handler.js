@@ -1,3 +1,4 @@
+// Upload error mapping — middleware errors থেকে HTTP response তৈরি হয়।
 const multer = require("multer");
 const { MAX_FILES } = require("../config/multer");
 

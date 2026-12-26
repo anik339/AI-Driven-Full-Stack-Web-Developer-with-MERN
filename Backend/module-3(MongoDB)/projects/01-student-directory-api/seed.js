@@ -18,6 +18,11 @@ async function seed() { // Seed routine.
       { name: 'Sakib', email: 'sakib@example.com', department: 'CSE', age: 25, active: true }
     ]); // Insert sample records.
     console.log('Student sample data ready:', await students.countDocuments({})); // Confirm count.
-  } finally { await client.close(); } // Always release client.
+  } finally {
+    await client.close();
+  } // Always release client.
 }
-seed().catch((error) => { console.error(error); process.exitCode = 1; }); // Report seed failure.
+seed().catch ((error) => {
+  console.error(error);
+  process.exitCode = 1;
+}); // Report seed failure.

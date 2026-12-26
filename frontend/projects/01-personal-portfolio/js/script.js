@@ -18,8 +18,8 @@ if (menuToggle && navigation) {
     const isOpen = navigation.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation menu" : "Open navigation menu"
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
     );
   });
 
@@ -43,8 +43,8 @@ themeToggle?.addEventListener("click", () => {
   const isDark = document.body.classList.toggle("dark-theme");
   FrontendStorage.writeText(() => window.localStorage, "portfolio-theme", isDark ? "dark" : "light");
   themeToggle.setAttribute(
-    "aria-label",
-    isDark ? "Switch to light mode" : "Switch to dark mode"
+  "aria-label",
+  isDark ? "Switch to light mode" : "Switch to dark mode"
   );
 });
 
@@ -58,17 +58,17 @@ if (yearElement) {
 const sections = document.querySelectorAll("main section[id]");
 if ("IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
 
-        navLinks.forEach((link) => {
-          const isCurrent = link.getAttribute("href") === `#${entry.target.id}`;
-          link.classList.toggle("active", isCurrent);
-        });
+      navLinks.forEach((link) => {
+        const isCurrent = link.getAttribute("href") === `#${entry.target.id}`;
+        link.classList.toggle("active", isCurrent);
       });
-    },
-    { rootMargin: "-35% 0px -55% 0px" }
+    });
+  },
+  { rootMargin: "-35% 0px -55% 0px" }
   );
 
   sections.forEach((section) => sectionObserver.observe(section));
@@ -126,7 +126,7 @@ if (contactForm) {
     if (!formIsValid) {
       formStatus.textContent = "Please correct the highlighted fields and try again.";
       fields[Object.keys(fields).find((key) => !fields[key].valid(fields[key].input.value))]
-        ?.input.focus();
+      ?.input.focus();
       return;
     }
 

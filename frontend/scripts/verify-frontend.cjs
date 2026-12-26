@@ -39,7 +39,9 @@ for (const file of files) {
         if (!relative) continue;
         try {
           if (!fs.existsSync(path.resolve(path.dirname(file), decodeURIComponent(relative)))) errors.push(label(file) + ': missing local ' + key + ' ' + value);
-        } catch { errors.push(label(file) + ': invalid URL ' + value); }
+        } catch {
+          errors.push(label(file) + ': invalid URL ' + value);
+        }
       }
       for (const child of node.childNodes || []) visit(child);
     }
@@ -54,5 +56,8 @@ for (const file of files) {
   }
 }
 console.log('HTML files:', htmlCount, '| JavaScript files:', jsCount, '| errors:', errors.length);
-if (errors.length) { errors.forEach(error => console.error(error)); process.exitCode = 1; }
+if (errors.length) {
+  errors.forEach(error => console.error(error));
+  process.exitCode = 1;
+}
 else console.log('PASS: document language/title, duplicate IDs, local links and JavaScript syntax. Visual QA is separate.');

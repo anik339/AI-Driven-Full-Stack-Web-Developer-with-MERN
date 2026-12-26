@@ -1,3 +1,4 @@
+// Upload configuration — storage, allowed types ও size limits এখানে যাচাই করুন।
 const fs = require("node:fs");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
@@ -34,7 +35,7 @@ function fileFilter(_request, file, callback) {
 
   if (!expectedMimeType || file.mimetype !== expectedMimeType) {
     return callback(
-      new Error("Unsupported file type. Upload JPG, JPEG, PNG, GIF, WEBP, or PDF files only.")
+    new Error("Unsupported file type. Upload JPG, JPEG, PNG, GIF, WEBP, or PDF files only.")
     );
   }
 

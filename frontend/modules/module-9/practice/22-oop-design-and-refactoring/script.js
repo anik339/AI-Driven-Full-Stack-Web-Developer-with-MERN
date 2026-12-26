@@ -1,8 +1,9 @@
+// OOP separation — model ও repository-র আলাদা দায়িত্ব দেখুন।
 const output = document.querySelector("#output");
-    const lines = [];
-    const show = (label, value) => lines.push(`${label}: ${value}`);
+const lines = [];
+const show = (label, value) => lines.push(`${label}: ${value}`);
 
-    class Task {
+class Task {
   constructor(title) {
     if (typeof title !== "string" || !title.trim()) {
       throw new TypeError("A task title is required.");
@@ -16,6 +17,7 @@ const output = document.querySelector("#output");
   }
 }
 
+// Keep the task collection separate from individual task behaviour.
 class TaskRepository {
   #tasks = [];
 
@@ -40,7 +42,7 @@ class TaskService {
   }
 }
 
-    const repository = new TaskRepository();
+const repository = new TaskRepository();
 const service = new TaskService(repository);
 service.create("Practise OOP responsibilities");
 show("Repository task count", repository.getAll().length);

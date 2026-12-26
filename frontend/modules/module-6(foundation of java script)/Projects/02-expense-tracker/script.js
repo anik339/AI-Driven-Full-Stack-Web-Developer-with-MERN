@@ -62,11 +62,11 @@ list.addEventListener("click", (event) => {
 
 function renderSummary() {
   const income = transactions
-    .filter((item) => item.type === "income")
-    .reduce((total, item) => total + item.amount, 0);
+  .filter((item) => item.type === "income")
+  .reduce((total, item) => total + item.amount, 0);
   const expenses = transactions
-    .filter((item) => item.type === "expense")
-    .reduce((total, item) => total + item.amount, 0);
+  .filter((item) => item.type === "expense")
+  .reduce((total, item) => total + item.amount, 0);
 
   document.querySelector("#income").textContent = money.format(income);
   document.querySelector("#expenses").textContent = money.format(expenses);

@@ -9,16 +9,31 @@ const area = document.querySelector("#demo-area");
 function runExample() {
   const form = document.createElement("form");
   const name = document.createElement("input");
-  name.className = "demo-input"; name.placeholder = "Name"; name.required = true;
+  name.className = "demo-input";
+  name.placeholder = "Name";
+  name.required = true;
   const email = document.createElement("input");
-  email.className = "demo-input"; email.placeholder = "Email"; email.type = "email"; email.required = true;
+  email.className = "demo-input";
+  email.placeholder = "Email";
+  email.type = "email";
+  email.required = true;
   const button = document.createElement("button");
-  button.className = "demo-button"; button.textContent = "Validate";
-  form.append(name, email, button); area.replaceChildren(form);
+  button.className = "demo-button";
+  button.textContent = "Validate";
+  form.append(name, email, button);
+  area.replaceChildren(form);
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (!name.value.trim()) { output.textContent = "Please enter your name."; name.focus(); return; }
-    if (!email.checkValidity()) { output.textContent = "Please enter a valid email."; email.focus(); return; }
+    if (!name.value.trim()) {
+      output.textContent = "Please enter your name.";
+      name.focus();
+      return;
+    }
+    if (!email.checkValidity()) {
+      output.textContent = "Please enter a valid email.";
+      email.focus();
+      return;
+    }
     output.textContent = `Valid form. Welcome ${name.value.trim()}!`;
   });
   output.textContent = "Complete both fields and submit.";

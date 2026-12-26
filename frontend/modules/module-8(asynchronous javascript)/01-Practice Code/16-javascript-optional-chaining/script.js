@@ -1,4 +1,4 @@
-const user = { name:"Morgan", contact:{email:"morgan@example.com"} };
+const user = { name: "Morgan", contact: {email: "morgan@example.com"} };
 document.querySelector("#run").addEventListener("click", () => {
   const email = user.contact?.email ?? "No email";
   const phone = user.contact?.phone ?? "No phone";
