@@ -17,7 +17,7 @@
 | 11 | [Count By Department](11-count-by-department/) | Count all CSE students. |
 | 12 | [Update Stock](12-update-stock/) | Increase KB-101 product stock by 4. |
 | 13 | [Low Stock Products](13-low-stock-products/) | Find products with stock less than 10. |
-| 14 | [Delete Demo Record](14-delete-demo-record/) | Delete inactive records from the disposable crud_demo collection. |
+| 14 | [Delete Demo Record](14-delete-demo-record/) | Delete inactive records from the disposable challenge_demo collection. |
 | 15 | [Group Departments](15-group-departments/) | Group students by department and count each group. |
 | 16 | [Revenue By Status](16-revenue-by-status/) | Calculate total, average and maximum order value by status. |
 | 17 | [Lookup Product](17-lookup-product/) | Join orders with products using productSku and sku. |
@@ -27,6 +27,15 @@
 
 ## Run
 
-প্রথমে sample data setup করো, তারপর প্রতিটি challenge-এর README-তে দেওয়া `mongosh --file` command চালাও।
+প্রথমে sample data setup করো। নিচের command **MongoDB module root** থেকে চালাও। এটি আলাদা local practice database-এর sample collections reset করে; নিজের data বা production database-এ চালাবে না।
+
+```powershell
+mongosh "mongodb://127.0.0.1:27017/mern_challenge_lab" --file "practice-code/00-setup-sample-data/index.js"
+$env:MONGODB_URI = "mongodb://127.0.0.1:27017/mern_challenge_lab"
+npm run problems
+Remove-Item Env:MONGODB_URI
+```
+
+Query results are printed explicitly. The runner checks command exit codes, not independent correctness. Seed again before repeating the full set because challenge 12 changes stock.
 
 **Learning rule:** `solution.js` আগে খুলবে না। Challenge নিজে লিখে চালাও, তারপর reference answer দিয়ে compare করো।

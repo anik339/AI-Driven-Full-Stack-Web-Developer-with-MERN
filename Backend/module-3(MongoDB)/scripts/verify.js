@@ -51,7 +51,7 @@ for (const folder of projectFolders) { // Inspect each standalone project.
   const walk = (directory) => { // Recursively collect JavaScript source files.
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       const fullPath = path.join(directory, entry.name); // Resolve child path.
-      if (entry.isDirectory()) walk(fullPath); // Recurse into source folders.
+      if (entry.isDirectory() && !["node_modules", ".git", "coverage"].includes(entry.name)) walk(fullPath); // Recurse into source folders.
       else if (entry.isFile() && entry.name.endsWith('.js')) { // Syntax-check JavaScript files.
         const result = spawnSync(process.execPath, ['--check', fullPath], { encoding: 'utf8' }); // Parse without executing DB operations.
         if (result.status !== 0) errors.push(`${path.relative(projectPath, fullPath)}: ${result.stderr || result.stdout}`); // Record syntax issue.

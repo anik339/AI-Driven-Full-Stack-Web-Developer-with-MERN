@@ -16,7 +16,7 @@ I enjoy understanding how applications work, writing clean and readable code, so
 
 - 🌱 Learning Full-Stack Web Development.
 - 💻 Practicing frontend and backend development.
-- 🔧 Building projects using JavaScript, Node.js and Express.js.
+- 🔧 Building projects using JavaScript, Node.js, Express.js and MongoDB.
 - 📚 Improving problem-solving and programming fundamentals.
 - 🎯 Working towards becoming a professional Full-Stack Developer.
 
@@ -32,6 +32,8 @@ I enjoy understanding how applications work, writing clean and readable code, so
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+
 ### Tools
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
@@ -46,7 +48,7 @@ My structured web development learning repository, containing:
 
 - Frontend learning modules
 - JavaScript practice and exercises
-- Node.js and Express.js lessons
+- Node.js, Express.js and MongoDB lessons
 - REST API development
 - Practical projects and assignments
 - Backend problem-solving exercises
@@ -60,7 +62,7 @@ My structured web development learning repository, containing:
 - Strengthening JavaScript fundamentals.
 - Learning advanced backend development.
 - Exploring React.js.
-- Learning MongoDB and Mongoose.
+- Practising MongoDB and Mongoose through API projects.
 - Building complete MERN stack applications.
 - Improving software development practices.
 

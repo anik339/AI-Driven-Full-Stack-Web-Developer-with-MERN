@@ -1,5 +1,13 @@
 # Changelog
 
+## 26 December 2026 — MongoDB checkpoint polish
+
+- Aligned current documentation and tracker with 580 prepared exercises, including 42 MongoDB lessons and 5 projects.
+- Added backend lesson, challenge and project study checklists.
+- Added explicit MongoDB query output and isolated practice database instructions.
+- Expanded backend CI commands and added an interview revision guide.
+
+
 ## 2026-12-16 — Express.js class update and repository organization
 
 - Preserved the supplied frontend modules, assignments, problem sets and existing projects.

@@ -1,6 +1,6 @@
 # শুরু এখান থেকে — Full-Stack Web Development Repository
 
-এই repository-টি HTML/CSS থেকে JavaScript, Node.js ও Express.js পর্যন্ত শেখার উপকরণ, assignments, practice problems এবং projects এক জায়গায় রাখে। প্রতিটি module-এর README আগে পড়বে, তারপর code run করবে। কোনো folder-এর নাম দেখে topic skip করবে না।
+এই repository-টি HTML/CSS থেকে JavaScript, Node.js, Express.js ও MongoDB পর্যন্ত শেখার উপকরণ, assignments, practice problems এবং projects এক জায়গায় রাখে। প্রতিটি module-এর README আগে পড়বে, তারপর code run করবে। কোনো folder-এর নাম দেখে topic skip করবে না।
 
 ## ১. প্রথমবার setup
 
@@ -68,6 +68,12 @@ Folder: `Backend/module-1(node.js)/`
 
 Folder: `Backend/module-2(Express.js)/`
 
+### MongoDB — Module 03
+
+- 42 lessons, 20 query challenges, 5 API projects
+- [MongoDB learning guide](Backend/module-3%28MongoDB%29/README.md)
+- [MongoDB problem-solving setup](Backend/module-3%28MongoDB%29/problem-solving/README.md)
+
 Backend guide: [Backend/CODE-TOUR-BN.md](Backend/CODE-TOUR-BN.md)
 
 ## ৫. গুরুত্বপূর্ণ Express commands
@@ -109,13 +115,13 @@ npm run express:project:06
 
 ## ৭. কী এখনো MERN stack-এর পরের ধাপ
 
-এই repository-তে HTML/CSS/Tailwind/Vanilla JavaScript, Node.js ও Express.js-এর learning material আছে। এটি এখনো সম্পূর্ণ MERN application নয়। React, MongoDB, Mongoose, real authentication/authorization, deployment এবং production monitoring পরবর্তী ধাপ। README-তে কোনো technology-কে completed বলা হয়নি যদি তার code/module এখানে না থাকে।
+এই repository-তে HTML/CSS/Tailwind/Vanilla JavaScript, Node.js, Express.js, MongoDB ও Mongoose-এর learning material আছে। এটি এখনো সম্পূর্ণ MERN application নয়। React, real authentication/authorization, deployment এবং production monitoring পরবর্তী ধাপ। README-তে কোনো technology-কে completed বলা হয়নি যদি তার code/module এখানে না থাকে।
 
 ## ৮. GitHub-এ push
 
 প্রথমে [GITHUB_PUSH_GUIDE_BN.md](GITHUB_PUSH_GUIDE_BN.md) অনুসরণ করো। ZIP-এর মধ্যে `.git` history থাকে না। Existing GitHub repository update করলে তোমার আগের local repository-এর hidden `.git` folder অক্ষত রাখতে হবে।
 
-## ৭. Update history ও পরীক্ষা
+## ৯. Update history ও পরীক্ষা
 
 - কী কী পরিবর্তন হয়েছে: [CHANGELOG.md](CHANGELOG.md)
 - কোন static check pass করেছে এবং কোন API test তোমার PC-তে চালাতে হবে: [QA_REPORT_BN.md](QA_REPORT_BN.md)

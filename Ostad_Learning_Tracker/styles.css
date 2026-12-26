@@ -76,3 +76,14 @@
 .repository-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--edge,#34485a)}
 .repository-shortcuts a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid #456273;border-radius:8px;background:#172a37;color:#c9e8e3;text-decoration:none;font-size:.75rem;font-weight:800}
 .repository-shortcuts a:hover{background:#203b4b;text-decoration:none}
+
+/* Backend checklist: keep the existing tracker theme and make long lists scrollable. */
+.backend-card{gap:10px}
+.backend-card .module-check{align-self:flex-start}
+.backend-checklist{border-top:1px solid var(--edge);padding-top:9px}
+.backend-checklist summary{cursor:pointer;color:#c5e8d9;font-size:.8rem;font-weight:700}
+.backend-checklist ul{list-style:none;padding:0;margin:10px 0 0;max-height:260px;overflow:auto}
+.backend-checklist li{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--edge);font-size:.76rem}
+.backend-checklist label{display:flex;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere}
+.backend-checklist input{accent-color:#69d9b9;flex:none;margin:3px 0 0}
+.backend-checklist li a{flex:none}

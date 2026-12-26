@@ -272,14 +272,14 @@ Try solving each challenge using the starter file before checking its reference 
 
 ### Run MongoDB Projects
 
-Run these commands from the `Backend/` directory:
+Run these commands from the `Backend/module-3(MongoDB)/` directory. Before starting a project, follow its own README for dependency installation, environment setup and sample data.
 
 ```powershell
-npm run mongodb:project:01
-npm run mongodb:project:02
-npm run mongodb:project:03
-npm run mongodb:project:04
-npm run mongodb:project:05
+npm run project:01
+npm run project:02
+npm run project:03
+npm run project:04
+npm run project:05
 ```
 
 ### Five MongoDB Projects

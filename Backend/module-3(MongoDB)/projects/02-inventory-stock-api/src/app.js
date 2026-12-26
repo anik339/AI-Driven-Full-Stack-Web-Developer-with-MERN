@@ -7,7 +7,8 @@ app.use(express.json({ limit: '20kb' })); // Parse JSON requests.
 
 app.get('/api/products/low-stock', async (req, res, next) => { // Report products at/below threshold.
   try {
-    const threshold = Math.max(Number(req.query.threshold) || 5, 0); // Validate threshold.
+    const threshold = req.query.threshold === undefined ? 5 : Number(req.query.threshold);
+    if (!Number.isInteger(threshold) || threshold < 0) return res.status(400).json({ message: "threshold must be a non-negative integer" });
     const data = await Product.find({ stock: { $lte: threshold }, active: true }).sort({ stock: 1 }).lean(); // Find low inventory.
     res.json({ data, threshold }); // Return low-stock list.
   } catch (error) { next(error); }

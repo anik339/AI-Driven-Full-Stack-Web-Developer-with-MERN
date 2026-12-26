@@ -1,4 +1,4 @@
-﻿name: Backend CI
+name: Backend CI
 
 on:
   push:
@@ -39,6 +39,27 @@ jobs:
           else
             npm install
           fi
+
+      - name: Verify Node.js and Express.js module structure
+        run: |
+          npm run verify
+          npm run express:verify
+
+      - name: Run Node.js and Express.js reference challenges
+        run: |
+          npm run problems:all
+          npm run express:problems:all
+
+      - name: Run Express.js integration tests
+        run: npm run express:test
+
+      - name: Install MongoDB module dependencies
+        working-directory: 'Backend/module-3(MongoDB)'
+        run: npm ci
+
+      - name: Verify MongoDB structure and syntax
+        working-directory: 'Backend/module-3(MongoDB)'
+        run: npm run verify
 
       - name: Run Tests
         run: npm test --if-present

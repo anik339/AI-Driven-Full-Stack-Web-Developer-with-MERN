@@ -146,4 +146,4 @@ Frontend client: `frontend/projects/06-course-library-client/` — Live Server �
 
 ## ৮. পরবর্তী MERN ধাপ
 
-React, MongoDB, Mongoose, authentication/authorization, integration testing, deployment, monitoring ও production security এখনো আলাদা শেখার বিষয়। এই repository সেগুলো complete হয়েছে বলে দাবি করে না।
+React, authentication/authorization, integration testing, deployment, monitoring ও production security এখনো আলাদা শেখার বিষয়। এই repository সেগুলো complete হয়েছে বলে দাবি করে না।
