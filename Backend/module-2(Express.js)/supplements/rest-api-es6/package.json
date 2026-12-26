@@ -1,0 +1,15 @@
+{
+  "name": "rest-api-es6-supplement",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/core.test.js",
+    "test:api": "node --test tests/api.test.js",
+    "crypto": "node examples/crypto-demo.js",
+    "jwt": "node examples/jwt-inspect.js"
+  }
+}

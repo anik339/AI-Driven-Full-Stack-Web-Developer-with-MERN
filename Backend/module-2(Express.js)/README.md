@@ -64,3 +64,8 @@ See `projects/06-course-library-api/README.md` for the full file-by-file explana
 - [Problem-solving index](problem-solving/README.md)
 
 **Security note:** examples are educational. Upload MIME/extension checks are not a complete security guarantee, demo cookies are not authentication, and local data stores are not production databases.
+
+
+## REST API Development — ES6 Supplement
+
+13 video topics and three class guides: [Open the supplementary study plan](supplements/rest-api-es6/README.md).

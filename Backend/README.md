@@ -433,3 +433,7 @@ After strengthening the backend fundamentals, the next learning stages will be:
 **Learning Principle:** Understand the code, practice independently, build projects, test everything, and improve continuously.
 
 **Learn • Practice • Build • Debug • Improve**
+
+## REST API Development — ES6 Supplement
+
+13 video topics and three class guides: [Open the supplementary study plan](module-2%28Express.js%29/supplements/rest-api-es6/README.md).

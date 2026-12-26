@@ -513,3 +513,8 @@ Explore the individual learning module READMEs under `frontend/modules/`.
 Run locally using the project README. A public backend deployment is not included.
 
 - [Code Readability & Interview Revision (বাংলা)](docs/CODE-READABILITY-AND-REVISION-BN.md) — how to read, modify, debug and revise the existing projects.
+
+
+## REST API Development — ES6 Supplement
+
+13 video topics and three class guides: [Open the supplementary study plan](Backend/module-2%28Express.js%29/supplements/rest-api-es6/README.md).

@@ -1,0 +1,46 @@
+@base = http://127.0.0.1:4709
+
+GET {{base}}/api/health
+
+###
+GET {{base}}/api/products
+
+###
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"name":"Mouse","price":500,"category":"Electronics"}
+
+###
+# Replace demo-1 with the returned id for the created item.
+PATCH {{base}}/api/products/demo-1
+Content-Type: application/json
+
+{"price":900}
+
+###
+POST {{base}}/api/products
+Content-Type: application/json
+
+{"name":"Invalid","price":-10,"category":"Demo"}
+
+###
+POST {{base}}/demo/cookie
+
+###
+POST {{base}}/api/ai
+Content-Type: application/json
+
+{"task":"classify","text":"I need help with my order"}
+
+###
+POST {{base}}/api/ai
+Content-Type: application/json
+
+{"task":"summarize","text":"Node.js runs JavaScript on the server. Express handles HTTP routes."}
+
+###
+POST {{base}}/api/ai
+Content-Type: application/json
+
+{"task":"describe","text":"Wireless keyboard with USB receiver"}
