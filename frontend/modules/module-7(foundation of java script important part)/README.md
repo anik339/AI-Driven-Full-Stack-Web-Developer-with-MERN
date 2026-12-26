@@ -1,5 +1,7 @@
 # Module 7 — Foundation of JavaScript (Important Part)
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 This module follows the 11 DOM and Events video topics shown in the supplied screenshots.
 
 ## Exact folder structure
@@ -48,7 +50,12 @@ module-7(foundation of java script important part)/
 4. Dynamic Product Cart
 5. Smart Signup Form Validator
 
-## বাংলা Study Guide ও Code Tour\n\n- [বাংলা Study Guide](STUDY-GUIDE-BN.md): DOM, selectors, text, attributes, events, propagation, delegation, debugging ও revision।\n- প্রতিটি lesson/project-এর নিজস্ব `README.md`-এ সংশ্লিষ্ট example-এর উদ্দেশ্য ও run instructions দেখো।\n\n## How to run any lesson or project
+## বাংলা Study Guide ও Code Tour
+
+- [বাংলা Study Guide](STUDY-GUIDE-BN.md): DOM, selectors, text, attributes, events, propagation, delegation, debugging ও revision।
+- প্রতিটি lesson/project-এর নিজস্ব `README.md`-এ সংশ্লিষ্ট example-এর উদ্দেশ্য ও run instructions দেখো।
+
+## How to run any lesson or project
 
 1. Open the required subfolder in VS Code.
 2. Open `index.html`.

@@ -1,5 +1,7 @@
 # Module 06 — JavaScript Foundation
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 A beginner-friendly JavaScript workspace with 32 topic folders, commented examples and 10 practical browser projects. The module is designed to run locally in a browser; the dashboard says no npm installation is required for the core lessons.
 
 ## Start here

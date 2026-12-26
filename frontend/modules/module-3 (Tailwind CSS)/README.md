@@ -1,5 +1,7 @@
 # Module 03 — Tailwind CSS
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 A practical learning module for building responsive interfaces with Tailwind CSS's utility-first workflow. The module dashboard is `index.html`; the dedicated learning-resource page is `resources.html`.
 
 ## Learning path

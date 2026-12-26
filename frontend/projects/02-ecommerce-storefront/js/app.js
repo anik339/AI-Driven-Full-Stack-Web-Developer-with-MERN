@@ -25,8 +25,8 @@ const state = {
   search: "",
   sort: "featured",
   wishlistOnly: false,
-  cart: readStorage(STORAGE_KEYS.cart, []),
-  wishlist: readStorage(STORAGE_KEYS.wishlist, [])
+  cart: FrontendStorage.normalizeCart(readStorage(STORAGE_KEYS.cart, []), products),
+  wishlist: FrontendStorage.normalizeWishlist(readStorage(STORAGE_KEYS.wishlist, []), products)
 };
 
 const elements = {
@@ -51,17 +51,14 @@ const elements = {
 };
 
 function readStorage(key, fallback) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(fallback) && Array.isArray(value) ? value : (value ?? fallback);
-  } catch {
-    return fallback;
-  }
+  return FrontendStorage.readJSON(() => window.localStorage, key, fallback);
 }
 
 function saveStorage() {
-  localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
-  localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(state.wishlist));
+  // Both writes are attempted independently. The in-memory cart remains usable when storage is blocked.
+  const cartSaved = FrontendStorage.writeJSON(() => window.localStorage, STORAGE_KEYS.cart, state.cart);
+  const wishlistSaved = FrontendStorage.writeJSON(() => window.localStorage, STORAGE_KEYS.wishlist, state.wishlist);
+  if (!cartSaved || !wishlistSaved) console.warn("Browser storage is unavailable; changes may not persist.");
 }
 
 function money(amount) {
@@ -207,6 +204,7 @@ function addToCart(id) {
   const product = getProduct(id);
   if (!product) return;
   const existing = state.cart.find((item) => item.id === product.id);
+  if (existing && existing.quantity >= 99) return showToast("Maximum 99 of each product in this demo.");
   if (existing) existing.quantity += 1;
   else state.cart.push({ id: product.id, quantity: 1 });
   saveStorage();
@@ -217,7 +215,7 @@ function addToCart(id) {
 function changeQuantity(id, change) {
   const item = state.cart.find((entry) => entry.id === Number(id));
   if (!item) return;
-  item.quantity += change;
+  item.quantity = Math.min(99, item.quantity + change);
   if (item.quantity <= 0) {
     state.cart = state.cart.filter((entry) => entry.id !== Number(id));
   }
@@ -421,7 +419,7 @@ document.querySelector("#wishlist-shortcut").addEventListener("click", () => {
 
 document.querySelector("#theme-toggle").addEventListener("click", () => {
   const isDark = document.body.classList.toggle("dark-theme");
-  localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
+  FrontendStorage.writeText(() => window.localStorage, STORAGE_KEYS.theme, isDark ? "dark" : "light");
   document.querySelector("#theme-toggle").setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
 });
 
@@ -484,7 +482,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+const savedTheme = FrontendStorage.readText(() => window.localStorage, STORAGE_KEYS.theme, "light");
 if (savedTheme === "dark") {
   document.body.classList.add("dark-theme");
   document.querySelector("#theme-toggle").setAttribute("aria-label", "Switch to light mode");

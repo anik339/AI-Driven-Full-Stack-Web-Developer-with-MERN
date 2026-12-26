@@ -33,7 +33,7 @@ if (menuToggle && navigation) {
 }
 
 // Light / dark theme
-const savedTheme = localStorage.getItem("portfolio-theme");
+const savedTheme = FrontendStorage.readText(() => window.localStorage, "portfolio-theme", "light");
 if (savedTheme === "dark") {
   document.body.classList.add("dark-theme");
   themeToggle?.setAttribute("aria-label", "Switch to light mode");
@@ -41,7 +41,7 @@ if (savedTheme === "dark") {
 
 themeToggle?.addEventListener("click", () => {
   const isDark = document.body.classList.toggle("dark-theme");
-  localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+  FrontendStorage.writeText(() => window.localStorage, "portfolio-theme", isDark ? "dark" : "light");
   themeToggle.setAttribute(
     "aria-label",
     isDark ? "Switch to light mode" : "Switch to dark mode"

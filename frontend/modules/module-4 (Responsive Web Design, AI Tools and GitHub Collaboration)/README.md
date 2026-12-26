@@ -1,5 +1,7 @@
 # Module 04 — Responsive Web Design, AI Tools and GitHub Collaboration
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 This module combines responsive interface design, practical AI-assisted workflows and Git/GitHub collaboration. Begin with the module dashboard and use the resource library for reference material.
 
 ## Start here

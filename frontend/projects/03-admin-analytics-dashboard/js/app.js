@@ -50,25 +50,14 @@ const STORAGE = {
   theme: "northstar-dashboard-theme"
 };
 
-function readStorage(key, fallback) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value ?? fallback;
-  } catch (error) {
-    console.warn(`Could not read ${key} from localStorage. Using sample data.`, error);
-    return fallback;
-  }
+function readStorage(key, fallback, itemValidator) {
+  return FrontendStorage.readJSON(() => window.localStorage, key, fallback, itemValidator);
 }
 
 function writeStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (error) {
-    toast("Browser storage is unavailable. Changes may not persist after refresh.");
-    console.error(`Could not save ${key}.`, error);
-    return false;
-  }
+  const saved = FrontendStorage.writeJSON(() => window.localStorage, key, value);
+  if (!saved) toast("Browser storage is unavailable. Changes may not persist after refresh.");
+  return saved;
 }
 
 function escapeHTML(value) {
@@ -79,7 +68,7 @@ function escapeHTML(value) {
 
 function formatMoney(value) {
   // This setting changes number grouping only; it does not convert currencies.
-  const locale = settings.numberLocale || "en-BD";
+  const locale = ["en-BD", "en-US", "en-GB", "bn-BD"].includes(settings.numberLocale) ? settings.numberLocale : "en-BD";
   return `৳${Number(value).toLocaleString(locale)}`;
 }
 
@@ -92,10 +81,16 @@ function toast(message) {
 }
 
 // 3. Editable demo state. Each list is persisted independently.
-let customers = readStorage(STORAGE.customers, seedCustomers);
-let products = readStorage(STORAGE.products, seedProducts);
-let workspaces = readStorage(STORAGE.workspaces, ["Northstar Studio"]);
+// Keep valid records even when a stored list contains an obsolete or malformed entry.
+const validCustomer = item => item && Number.isSafeInteger(item.id) && ['name', 'email', 'location'].every(k => typeof item[k] === 'string') && ['orders', 'spent'].every(k => Number.isFinite(item[k]) && item[k] >= 0);
+const validProduct = item => item && Number.isSafeInteger(item.id) && ['name', 'category'].every(k => typeof item[k] === 'string') && ['price', 'stock', 'sold'].every(k => Number.isFinite(item[k]) && item[k] >= 0);
+const validNotification = item => item && Number.isSafeInteger(item.id) && typeof item.title === 'string' && typeof item.detail === 'string' && typeof item.read === 'boolean';
+let customers = readStorage(STORAGE.customers, seedCustomers, validCustomer);
+let products = readStorage(STORAGE.products, seedProducts, validProduct);
+let workspaces = readStorage(STORAGE.workspaces, ["Northstar Studio"], item => typeof item === "string" && item.trim());
+if (!workspaces.length) workspaces = ["Northstar Studio"];
 let activeWorkspace = readStorage(STORAGE.activeWorkspace, "Northstar Studio");
+if (!workspaces.includes(activeWorkspace)) activeWorkspace = workspaces[0];
 let settings = readStorage(STORAGE.settings, {
   name: "Anik Chandra Dey", email: "anik65605@gmail.com", numberLocale: "en-BD",
   notifications: true, weeklySummary: false, compactMode: false
@@ -104,7 +99,7 @@ let notifications = readStorage(STORAGE.notifications, [
   { id: 1, title: "Welcome to Northstar", detail: "Your sample workspace is ready to explore.", read: false },
   { id: 2, title: "Report available", detail: "A sample analytics report is ready for export.", read: false },
   { id: 3, title: "New customer added", detail: "Maya Rahman joined the sample customer list.", read: true }
-]);
+], validNotification);
 let state = { page: "Overview", pageNumber: 1, search: "", status: "all" };
 
 // 4. Chart drawing helpers. SVG keeps the chart dependency-free.
@@ -492,7 +487,9 @@ $("#page-view").addEventListener("click", (event) => {
     if (!product) return;
     const name = prompt("Edit product name:", product.name);
     if (name === null) return;
-    const price = Number(prompt("Edit price in BDT:", product.price));
+    const priceInput = prompt("Edit price in BDT:", product.price);
+    if (priceInput === null || !priceInput.trim()) return; // Cancel should never overwrite price with zero.
+    const price = Number(priceInput);
     if (!name.trim() || !Number.isFinite(price) || price <= 0) { toast("Enter a valid product name and price."); return; }
     product.name = name.trim(); product.price = price;
     writeStorage(STORAGE.products, products); renderProductsPage(); toast("Product updated.");

@@ -1,5 +1,7 @@
 # Frontend Project 06 — Course Library Client
 
+[Code ownership and modification guide (বাংলা)](CODE-GUIDE-BN.md)
+
 A responsive HTML, CSS and Vanilla JavaScript client for `Backend/module-2(Express.js)/projects/06-course-library-api`.
 
 ## Run it

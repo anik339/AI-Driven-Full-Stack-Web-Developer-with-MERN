@@ -1,4 +1,6 @@
-﻿# Module 8 — Asynchronous & Advanced JavaScript
+# Module 8 — Asynchronous & Advanced JavaScript
+
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
 
 This is the final JavaScript module in your sequence:
 - Module 6 — JavaScript fundamentals

@@ -50,6 +50,8 @@ I believe in learning by doing, writing cleaner code, and continuously improving
 
 ## ◈ LEARNING JOURNEY
 
+[বাংলা Frontend Mastery and Maintenance Guide](FRONTEND-MASTERY-BN.md) — learning coverage, modification workflow, code ownership and verification commands.
+
 A structured collection of frontend learning modules, lesson files, resources, projects and practical exercises.
 
 | Module | Learning Area | Status |
@@ -94,7 +96,7 @@ Each module also includes its own visual `resources.html` page and detailed `RES
 
 ## ◈ FEATURED PROJECTS
 
-Five practical frontend projects developed to apply my learning through real-world-inspired interfaces and interactive functionality.
+Six practical frontend projects developed to apply my learning through real-world-inspired interfaces and interactive functionality.
 
 ### 01 — Personal Portfolio
 
@@ -165,6 +167,14 @@ Five practical frontend projects developed to apply my learning through real-wor
 
 ---
 
+### 06 — Course Library Client
+
+A frontend learning client for REST requests, asynchronous search, error handling, uploads and cookies. The separate Express backend is required for live operation.
+
+[→ Explore Project 06](./projects/06-course-library-client/)
+
+---
+
 ## ◈ BACKEND LEARNING
 
 The repository also contains Node.js and Express.js lessons, API exercises, and practical backend projects. Start with the [Backend README](../Backend/README.md) and the [Bengali Backend Code Tour](../Backend/CODE-TOUR-BN.md). The latest Express lessons (21–30) cover middleware, Multer uploads, third-party middleware, cookies, dotenv, project structure, REST APIs, and 404 handling.
@@ -180,7 +190,7 @@ Beyond course modules, this repository also contains additional learning resourc
 | `../Assignment/` | Course assignments and practical tasks |
 | `../Problem-Solving/` | JavaScript exercises and programming challenges |
 | `../Ostad_Learning_Tracker/` | Learning progress and course tracking |
-| `projects/` | Five practical frontend applications |
+| `projects/` | Six practical frontend applications |
 
 ---
 

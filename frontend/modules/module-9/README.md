@@ -1,5 +1,7 @@
 # Module 09 — Git & GitHub | JavaScript & OOP
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 Module 9 develops two professional skills: managing code with Git/GitHub and designing maintainable JavaScript applications with object-oriented programming.
 
 ## Learning outcomes

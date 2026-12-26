@@ -23,19 +23,60 @@ function showMessage(element, message, type = '') {
   element.classList.toggle('is-success', type === 'success');
 }
 
+// Central HTTP boundary: timeout, cancellation, JSON parsing and meaningful errors.
+// Other features should call this helper rather than repeating fetch configuration.
 async function requestJson(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    credentials: 'include', // Required when the API sets/reads cookies across origins.
-    headers: {
-      ...(options.body && !(options.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
-      ...options.headers
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const upstream = options.signal;
+  if (upstream?.aborted) cancel();
+  else upstream?.addEventListener('abort', cancel, { once: true });
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; cancel(); }, 12000);
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      credentials: 'include', // Cookies require an explicit API CORS policy.
+      headers: {
+        ...(options.body && !(options.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
+        ...options.headers
+      }
+    });
+    if (response.status === 204) return {};
+    let responseBody;
+    try { responseBody = await response.json(); }
+    catch {
+      if (!response.ok) throw new Error(`Request failed (${response.status}).`);
+      throw new Error('Invalid JSON response from the API.');
     }
-  });
+    if (!response.ok) throw new Error(responseBody?.message || `Request failed (${response.status}).`);
+    return responseBody;
+  } catch (error) {
+    if (timedOut) throw new Error('Request timed out. Try again.');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    upstream?.removeEventListener('abort', cancel);
+  }
+}
 
-  const responseBody = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(responseBody.message || `Request failed (${response.status}).`);
-  return responseBody;
+// Abort old searches and ignore stale responses, even when an API ignores cancellation.
+let activeListController;
+let listRequestId = 0;
+let createPending = false;
+let uploadPending = false;
+const pendingCourseIds = new Set();
+function updateFormButtons() {
+  const busy = createPending || uploadPending;
+  elements.courseForm.querySelector('button[type="submit"]').disabled = busy;
+  elements.uploadForm.querySelector('button[type="submit"]').disabled = busy;
+}
+function courseImageUrl(value) {
+  try {
+    const url = new URL(value, apiOrigin);
+    return url.origin === apiOrigin && url.pathname.startsWith('/uploads/') ? url.href : null;
+  } catch { return null; }
 }
 
 async function checkApiConnection() {
@@ -56,10 +97,11 @@ function createCourseCard(course) {
   const card = document.createElement('article');
   card.className = 'course-card';
 
-  if (course.imageUrl) {
+  const imageUrl = course.imageUrl ? courseImageUrl(course.imageUrl) : null;
+  if (imageUrl) {
     const image = document.createElement('img');
     image.className = 'course-image';
-    image.src = `${apiOrigin}${course.imageUrl}`;
+    image.src = imageUrl;
     image.alt = `${course.title} course cover`;
     card.append(image);
   } else {
@@ -102,6 +144,11 @@ function createCourseCard(course) {
 }
 
 async function loadCourses(searchTerm = '') {
+  activeListController?.abort();
+  const controller = new AbortController();
+  activeListController = controller;
+  const requestId = ++listRequestId;
+  elements.courseGrid.setAttribute('aria-busy', 'true');
   elements.courseGrid.replaceChildren();
   const loading = document.createElement('p');
   loading.className = 'empty-state';
@@ -110,7 +157,9 @@ async function loadCourses(searchTerm = '') {
 
   try {
     const query = searchTerm ? `?search=${encodeURIComponent(searchTerm)}` : '';
-    const result = await requestJson(`${apiBaseUrl}/courses${query}`);
+    const result = await requestJson(`${apiBaseUrl}/courses${query}`, { signal: controller.signal });
+    if (requestId !== listRequestId) return;
+    if (!Array.isArray(result?.data) || result.data.some(course => !course || typeof course.title !== "string" || typeof course.instructor !== "string" || course.id == null)) throw new Error("Unexpected course response from the API.");
     elements.courseGrid.replaceChildren();
     if (result.data.length === 0) {
       const empty = document.createElement('p');
@@ -121,18 +170,23 @@ async function loadCourses(searchTerm = '') {
     }
     result.data.forEach((course) => elements.courseGrid.append(createCourseCard(course)));
   } catch (error) {
+    if (requestId !== listRequestId || controller.signal.aborted) return;
     elements.courseGrid.replaceChildren();
     const message = document.createElement('p');
     message.className = 'empty-state';
     message.textContent = error.message;
     elements.courseGrid.append(message);
+  } finally {
+    if (requestId === listRequestId) elements.courseGrid.setAttribute('aria-busy', 'false');
   }
 }
 
 async function createCourse(event) {
   event.preventDefault();
+  if (createPending || uploadPending) return;
   const formData = new FormData(elements.courseForm);
   const payload = Object.fromEntries(formData.entries());
+  createPending = true; updateFormButtons();
   try {
     await requestJson(`${apiBaseUrl}/courses`, { method: 'POST', body: JSON.stringify(payload) });
     elements.courseForm.reset();
@@ -142,30 +196,36 @@ async function createCourse(event) {
     await loadCourses(elements.searchInput.value.trim());
   } catch (error) {
     showMessage(elements.courseMessage, error.message, 'error');
-  }
+  } finally { createPending = false; updateFormButtons(); }
 }
 
 async function uploadCourseImage(event) {
   event.preventDefault();
+  if (createPending || uploadPending) return;
   const fileInput = document.querySelector('#courseImage');
   const file = fileInput.files[0];
   if (!file) return showMessage(elements.uploadMessage, 'Choose an image first.', 'error');
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 3 * 1024 * 1024) return showMessage(elements.uploadMessage, 'Choose a JPG, PNG or WEBP image up to 3 MB.', 'error');
 
   const multipartData = new FormData();
   multipartData.append('file', file);
+  uploadPending = true; updateFormButtons();
   try {
     // Do not add Content-Type here. The browser must add the multipart boundary.
     const result = await requestJson(`${apiBaseUrl}/uploads`, { method: 'POST', body: multipartData });
+    if (!result?.file || !courseImageUrl(result.file.url)) throw new Error("Unexpected upload response from the API.");
     elements.imageUrl.value = result.file.url;
     elements.selectedImage.textContent = `Image ready: ${result.file.originalName}. It will be attached to the next course you create.`;
     showMessage(elements.uploadMessage, 'Image uploaded successfully.', 'success');
     elements.uploadForm.reset();
   } catch (error) {
     showMessage(elements.uploadMessage, error.message, 'error');
-  }
+  } finally { uploadPending = false; updateFormButtons(); }
 }
 
 async function updateCourseLevel(courseId) {
+  if (pendingCourseIds.has(courseId)) return;
+  pendingCourseIds.add(courseId);
   try {
     await requestJson(`${apiBaseUrl}/courses/${encodeURIComponent(courseId)}`, {
       method: 'PATCH', body: JSON.stringify({ level: 'Advanced' })
@@ -173,16 +233,18 @@ async function updateCourseLevel(courseId) {
     await loadCourses(elements.searchInput.value.trim());
   } catch (error) {
     showMessage(elements.courseMessage, error.message, 'error');
-  }
+  } finally { pendingCourseIds.delete(courseId); }
 }
 
 async function deleteCourse(courseId) {
+  if (pendingCourseIds.has(courseId)) return;
+  pendingCourseIds.add(courseId);
   try {
     await requestJson(`${apiBaseUrl}/courses/${encodeURIComponent(courseId)}`, { method: 'DELETE' });
     await loadCourses(elements.searchInput.value.trim());
   } catch (error) {
     showMessage(elements.courseMessage, error.message, 'error');
-  }
+  } finally { pendingCourseIds.delete(courseId); }
 }
 
 async function setDemoCookie() {
