@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inventory management client for an Express and MongoDB REST API.">
+  <title>Stockroom | Inventory Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">S</span><span>Stockroom <small>Inventory workspace</small></span></div>
+    <div class="top-actions"><span id="connection" class="connection" role="status">Connecting…</span><button class="button secondary" id="refresh" type="button">Refresh</button></div>
+  </header>
+  <main id="main" class="container">
+    <div class="page-heading">
+      <div><h1>Inventory overview</h1><p>Manage products, monitor stock and keep your inventory up to date.</p></div>
+      <button id="add-product" type="button" class="button primary">+ Add product</button>
+    </div>
+    <section class="metrics" aria-label="Inventory summary">
+      <article class="metric"><span>Products loaded</span><strong id="total">—</strong><small>Across all categories</small></article>
+      <article class="metric"><span>Stock units</span><strong id="units">—</strong><small>All loaded products</small></article>
+      <article class="metric"><span>Low stock</span><strong id="low">—</strong><small>Active products · 5 or fewer</small></article>
+      <article class="metric"><span>Inventory value</span><strong id="value">—</strong><small>Price × stock · BDT</small></article>
+    </section>
+    <section class="panel" aria-labelledby="products-title">
+      <div class="panel-heading"><div><h2 id="products-title">Products</h2><p id="result-count" aria-live="polite">Loading inventory…</p></div><button id="export" class="button secondary" type="button" disabled>Export CSV</button></div>
+      <div class="filters">
+        <label class="search-field">Search <input id="search" type="search" placeholder="Product name or SKU"></label>
+        <label>Category <select id="category"><option value="">All categories</option></select></label>
+        <label>Status <select id="status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></label>
+        <label>Sort <select id="sort"><option value="name">Name A–Z</option><option value="stock">Stock: low to high</option><option value="price">Price: high to low</option></select></label>
+        <button id="clear" class="button text-button" type="button">Reset filters</button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="table-wrap" tabindex="0" aria-label="Scrollable product table">
+        <table><thead><tr><th>Product</th><th>Category</th><th class="number">Price (BDT)</th><th class="number">Stock</th><th>Status</th><th class="actions-head">Actions</th></tr></thead><tbody id="products"></tbody></table>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+      <div class="panel-footer"><span>View: up to 100 products returned by the existing API.</span><span id="updated">Not loaded yet</span></div>
+    </section>
+    <footer>Stockroom · Vanilla JavaScript + Express + MongoDB learning project</footer>
+  </main>
+  <dialog id="product-dialog">
+    <form id="product-form">
+      <div class="dialog-heading"><div><h2 id="product-title">Add product</h2><p>Enter the product information below.</p></div><button type="button" class="icon-button" data-close aria-label="Close dialog">×</button></div>
+      <div class="form-grid">
+        <label>SKU<input name="sku" required maxlength="80" placeholder="KB-101"></label>
+        <label>Product name<input name="name" required maxlength="120" placeholder="Wireless keyboard"></label>
+        <label>Category<input name="category" required maxlength="100" placeholder="Electronics"></label>
+        <label>Price (BDT)<input name="price" required type="number" min="0" step="0.01" placeholder="0.00"></label>
+        <label id="stock-field">Opening stock<input name="stock" required type="number" min="0" step="1" value="0"></label>
+        <label id="active-field" hidden>Availability<select name="active"><option value="true">Active</option><option value="false">Inactive</option></select></label>
+      </div>
+      <p id="product-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button secondary" data-close type="button">Cancel</button><button class="button primary" id="save-product" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+  <dialog id="stock-dialog">
+    <form id="stock-form">
+      <div class="dialog-heading"><div><h2>Adjust stock</h2><p id="stock-product"></p></div><button type="button" class="icon-button" data-close aria-label="Close dialog">×</button></div>
+      <label>Action<select name="direction"><option value="1">Add units</option><option value="-1">Remove units</option></select></label>
+      <label>Quantity<input name="quantity" type="number" min="1" step="1" required value="1"></label>
+      <p class="hint">The server checks available stock before applying a removal.</p>
+      <p id="stock-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button secondary" data-close type="button">Cancel</button><button class="button primary" type="submit">Apply adjustment</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog">
+    <form id="delete-form">
+      <div class="dialog-heading"><div><h2>Delete product?</h2><p id="delete-product"></p></div><button type="button" class="icon-button" data-close aria-label="Close dialog">×</button></div>
+      <p>This permanently removes the product from the connected database. To hide a product without deleting it, edit its availability instead.</p>
+      <p id="delete-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button secondary" data-close type="button" autofocus>Cancel</button><button class="button danger" type="submit">Delete product</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

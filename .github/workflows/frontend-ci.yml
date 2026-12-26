@@ -1,4 +1,4 @@
-﻿name: Frontend CI
+name: Frontend CI
 
 on:
   push:
@@ -42,4 +42,8 @@ jobs:
         run: npm run check
 
       - name: Run Automated Tests
+        run: npm test
+
+      - name: Run Inventory Client Tests
+        working-directory: frontend/projects/07-inventory-stock-client
         run: npm test

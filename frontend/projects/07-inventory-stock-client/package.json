@@ -1,0 +1,14 @@
+{
+  "name": "inventory-stock-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vanilla JavaScript inventory dashboard for the existing MongoDB inventory API",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/client.test.js"
+  }
+}

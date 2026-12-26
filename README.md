@@ -496,3 +496,18 @@ For detailed learning materials and development instructions:
 - [Project Structure](docs/PROJECT-STRUCTURE.md)
 
 Explore the individual learning module READMEs under `frontend/modules/`.
+
+## Featured Full-Stack Practice Project
+
+### Stockroom — Inventory Management System
+
+- HTML, CSS and Vanilla JavaScript
+- Node.js, Express.js, MongoDB and Mongoose
+- Product CRUD, stock adjustment, filters and CSV export
+- Four automated tests and eight local live API checks passed
+
+[Frontend Source and Setup Guide](frontend/projects/07-inventory-stock-client/README.md)
+
+[Backend Inventory API](Backend/module-3%28MongoDB%29/projects/02-inventory-stock-api/README.md)
+
+Run locally using the project README. A public backend deployment is not included.
