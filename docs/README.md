@@ -1,4 +1,4 @@
-﻿# Documentation Hub
+# Documentation Hub
 
 Welcome to the central documentation of the AI-Driven Full-Stack Web Developer with MERN repository.
 
@@ -38,3 +38,7 @@ See the Setup Guide for installation and verification commands.
 - Use relative links wherever possible.
 - Do not document unverified commands.
 - Update documentation when project structure changes.
+
+## Architecture
+
+- [MERN Architecture Guide](ARCHITECTURE.md)
