@@ -1,5 +1,7 @@
 # Module 02 — CSS Fundamentals
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 > Turn structured HTML into clear, responsive interfaces using maintainable CSS.
 
 ## Module overview

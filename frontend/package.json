@@ -1,0 +1,17 @@
+{
+  "name": "mern-frontend-learning-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verification and DOM regression tests for the HTML/CSS/JavaScript learning workspace.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-frontend.cjs",
+    "test": "node --test tests/frontend-regression.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "27.0.1",
+    "parse5": "8.1.1"
+  }
+}

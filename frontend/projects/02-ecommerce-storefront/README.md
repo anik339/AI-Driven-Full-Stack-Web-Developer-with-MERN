@@ -1,5 +1,7 @@
 # Project 02 — NOVA Market E-commerce Storefront
 
+[Code ownership and modification guide (বাংলা)](CODE-GUIDE-BN.md)
+
 A responsive frontend-only e-commerce storefront built with **HTML5, CSS3, and vanilla JavaScript**.
 
 This is the second project in the frontend practice sequence:

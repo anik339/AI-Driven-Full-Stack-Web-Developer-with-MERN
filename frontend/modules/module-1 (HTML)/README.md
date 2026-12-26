@@ -1,5 +1,7 @@
 # Module 01 — HTML Fundamentals
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 > Build well-structured, semantic, accessible web pages with HTML5.
 
 ## Module overview

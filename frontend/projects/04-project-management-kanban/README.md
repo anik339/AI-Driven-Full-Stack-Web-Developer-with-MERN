@@ -1,5 +1,7 @@
 # Project 04 — Taskflow Project Management & Kanban Board
 
+[Code ownership and modification guide (বাংলা)](CODE-GUIDE-BN.md)
+
 A responsive frontend-only project management app built with HTML5, CSS3, and vanilla JavaScript.
 
 ## Working features

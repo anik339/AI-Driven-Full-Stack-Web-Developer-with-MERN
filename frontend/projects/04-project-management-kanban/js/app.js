@@ -37,13 +37,13 @@ const LEGACY_TASK_KEY = "taskflow-kanban-tasks-v1";
 const $ = (selector) => document.querySelector(selector);
 
 // 2. Safe localStorage helpers prevent the app from crashing if storage is blocked.
-function readStorage(key, fallback) {
-  try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
-  catch (error) { console.warn(`Could not read ${key}; using sample data.`, error); return fallback; }
+function readStorage(key, fallback, itemValidator) {
+  return FrontendStorage.readJSON(() => window.localStorage, key, fallback, itemValidator);
 }
 function writeStorage(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-  catch (error) { notify("Browser storage is unavailable; changes may not persist."); console.error(error); return false; }
+  const saved = FrontendStorage.writeJSON(() => window.localStorage, key, value);
+  if (!saved) notify("Browser storage is unavailable; changes may not persist.");
+  return saved;
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -68,11 +68,11 @@ function statusName(status) {
 function initials(name) { return name === "Unassigned" ? "—" : name; }
 
 // 3. Workspace, project, profile, and notification state.
-let workspaces = readStorage(STORAGE.workspace, ["Northstar Studio"]);
+let workspaces = readStorage(STORAGE.workspace, ["Northstar Studio"], item => typeof item === "string" && item.trim());
 if (!Array.isArray(workspaces) || !workspaces.length) workspaces = ["Northstar Studio"];
 let activeWorkspace = readStorage("taskflow-active-workspace-v2", workspaces[0]);
 if (!workspaces.includes(activeWorkspace)) activeWorkspace = workspaces[0];
-let projects = readStorage(STORAGE.projects, defaultProjects);
+let projects = readStorage(STORAGE.projects, defaultProjects, project => project && typeof project.id === "string" && typeof project.name === "string" && ["purple", "blue", "orange", "green", "pink"].includes(project.colour));
 if (!Array.isArray(projects) || !projects.length) projects = defaultProjects.map((item) => ({ ...item }));
 let activeProjectId = readStorage(STORAGE.activeProject, projects[0].id);
 if (!projects.some((project) => project.id === activeProjectId)) activeProjectId = projects[0].id;
@@ -80,7 +80,7 @@ let profile = readStorage(STORAGE.profile, { name: "Anik Chandra Dey", email: "a
 let notifications = readStorage(STORAGE.notifications, [
   { id: 1, title: "Welcome to Taskflow", detail: "Your first project board is ready.", read: false },
   { id: 2, title: "Task due soon", detail: "Review your upcoming due dates on the calendar view.", read: false }
-]);
+], item => item && Number.isSafeInteger(item.id) && typeof item.title === "string" && typeof item.detail === "string" && typeof item.read === "boolean");
 let taskSettings = readStorage("taskflow-settings-v2", { taskReminders: true, confirmDelete: true });
 let viewMode = "board";
 let dueFilter = "all";
@@ -89,13 +89,20 @@ let calendarDate = new Date();
 
 // 4. Each project has its own task list, so switching projects changes the board data.
 function taskStorageKey(projectId) { return `${TASK_KEY_PREFIX}${projectId}`; }
+function validTask(task) {
+  return task && Number.isSafeInteger(task.id) && typeof task.title === "string" &&
+    typeof task.description === "string" && ["Design", "Research", "Content", "Development"].includes(task.category) &&
+    ["todo", "progress", "review", "done"].includes(task.status) && ["Low", "Medium", "High"].includes(task.priority) &&
+    ["AD", "MR", "SK", "FN", "Unassigned"].includes(task.assignee) && typeof task.due === "string" &&
+    (!task.due || /^\d{4}-\d{2}-\d{2}$/.test(task.due) && !Number.isNaN(Date.parse(task.due)));
+}
 function loadTasks(projectId) {
   const stored = readStorage(taskStorageKey(projectId), null);
-  if (Array.isArray(stored)) return stored;
+  if (Array.isArray(stored)) return stored.filter(validTask);
   // Migrate the earlier single-board version into the first project once.
   if (projectId === "website") {
     const legacy = readStorage(LEGACY_TASK_KEY, null);
-    if (Array.isArray(legacy)) return legacy;
+    if (Array.isArray(legacy)) return legacy.filter(validTask);
     return seedTasks.map((task) => ({ ...task }));
   }
   return [];
@@ -238,7 +245,11 @@ $("#task-form").addEventListener("submit", (event) => {
   if (title.length < 3) { $("#form-error").textContent = "Please enter a task title with at least 3 characters."; $("#task-title").focus(); return; }
   const id = $("#task-id").value;
   const values = { title, description: $("#task-description").value.trim(), status: $("#task-status").value, priority: $("#task-priority").value, assignee: $("#task-assignee").value, due: $("#task-due").value, category: guessCategory(title) };
-  if (id) { Object.assign(tasks.find((task) => task.id === Number(id)), values); notify("Task updated."); }
+  if (id) {
+    const existing = tasks.find((task) => task.id === Number(id));
+    if (!existing) { closeTaskModal(); render(); return notify("Task no longer exists. Reopen the task list."); }
+    Object.assign(existing, values); notify("Task updated.");
+  }
   else { tasks.unshift({ id: Date.now(), ...values }); notify("Task created."); }
   persistTasks(); render(); closeTaskModal();
 });

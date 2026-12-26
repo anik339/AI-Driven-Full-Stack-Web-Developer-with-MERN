@@ -1,5 +1,7 @@
 # Project 05 — Launchpad Job & Internship Portal
 
+[Code ownership and modification guide (বাংলা)](CODE-GUIDE-BN.md)
+
 A responsive frontend-only job and internship discovery portal built with HTML5, CSS3, and vanilla JavaScript.
 
 ## Working features
@@ -29,6 +31,6 @@ Open `index.html` with VS Code Live Server. No npm install, API, backend, or dat
 
 ## Important limitations
 - All job listings are sample content. Employer-created listings are stored only in the current browser.
-- Applications are stored locally as demo history; they are not sent to employers.
+- Only job metadata and demo submission time are retained in new local application records. Applicant personal fields and resumes are not stored or submitted to an employer. Older browser storage is not automatically erased; clear it yourself if you previously entered personal information.
 - The resume file picker only reads the file name for the demo history. The file is not uploaded.
 - This project does not provide real employer accounts, authentication, or cross-device sync.

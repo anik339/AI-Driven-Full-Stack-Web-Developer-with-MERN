@@ -1,5 +1,7 @@
 # Project 03 — Northstar Admin Analytics Dashboard
 
+[Code ownership and modification guide (বাংলা)](CODE-GUIDE-BN.md)
+
 A responsive **frontend-only** analytics dashboard made with HTML5, CSS3, and vanilla JavaScript.
 
 ## Important: No backend is used

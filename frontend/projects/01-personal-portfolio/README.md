@@ -1,5 +1,7 @@
 # Project 01 — Anik Chandra Dey Personal Portfolio
 
+[Code ownership and modification guide (বাংলা)](CODE-GUIDE-BN.md)
+
 A responsive personal portfolio built with HTML5, CSS3, and vanilla JavaScript. It introduces Anik Chandra Dey, a CSE student at American International University-Bangladesh (AIUB), and links to the four other frontend projects in this pack.
 
 ## Included sections

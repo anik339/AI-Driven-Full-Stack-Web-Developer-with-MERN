@@ -34,13 +34,13 @@ const STORAGE = {
   notifications: "launchpad-notifications-v1",
   theme: "launchpad-theme"
 };
-function readStorage(key, fallback) {
-  try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
-  catch (error) { console.warn(`Could not read ${key}; using default data.`, error); return fallback; }
+function readStorage(key, fallback, itemValidator) {
+  return FrontendStorage.readJSON(() => window.localStorage, key, fallback, itemValidator);
 }
 function writeStorage(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-  catch (error) { toast("Browser storage is unavailable; changes may not persist."); console.error(error); return false; }
+  const saved = FrontendStorage.writeJSON(() => window.localStorage, key, value);
+  if (!saved) toast("Browser storage is unavailable; changes may not persist.");
+  return saved;
 }
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -53,18 +53,27 @@ function toast(message) {
   toast.timer = setTimeout(() => element.classList.remove("show"), 2300);
 }
 
-let employerJobs = readStorage(STORAGE.employerJobs, []);
+// A saved employer record is untrusted browser data; require the fields used by filters and cards.
+const validEmployerJob = job => job && typeof job.id === "string" &&
+  ["title", "company", "logo", "logoBg", "logoColor", "category", "type", "location", "mode", "experience", "salary", "posted", "description"].every(k => typeof job[k] === "string") &&
+  ["skills", "responsibilities", "requirements"].every(k => Array.isArray(job[k]) && job[k].every(value => typeof value === "string")) &&
+  /^#[0-9a-f]{6}$/i.test(job.logoBg) && /^#[0-9a-f]{6}$/i.test(job.logoColor);
+let employerJobs = readStorage(STORAGE.employerJobs, [], validEmployerJob);
 let jobs = [...seedJobs, ...employerJobs];
-let saved = readStorage(STORAGE.saved, []);
+let saved = readStorage(STORAGE.saved, [], id => jobs.some(job => String(job.id) === String(id)));
+saved = [...new Map(saved.map(id => [String(id), id])).values()];
 if (!Array.isArray(saved)) saved = [];
-let applications = readStorage(STORAGE.applications, []);
+// Keep demo job metadata, not applicant contact information or resume names.
+let applications = readStorage(STORAGE.applications, [], item => item && Number.isSafeInteger(item.id) &&
+  typeof item.title === "string" && typeof item.company === "string" && typeof item.submittedAt === "string")
+  .map(({ id, jobId, title, company, submittedAt }) => ({ id, jobId, title, company, submittedAt }));
 if (!Array.isArray(applications)) applications = [];
 let profile = readStorage(STORAGE.profile, { name: "Anik Chandra Dey", email: "anik65605@gmail.com" });
 let settings = readStorage(STORAGE.settings, { theme: "light", emailNotifications: true, showSalary: true });
 let notifications = readStorage(STORAGE.notifications, [
   { id: 1, title: "Welcome to Launchpad", detail: "Explore the sample job and internship listings.", read: false },
   { id: 2, title: "Profile checklist", detail: "Add your details before testing a demo application.", read: false }
-]);
+], item => item && Number.isSafeInteger(item.id) && typeof item.title === "string" && typeof item.detail === "string" && typeof item.read === "boolean");
 let activeJobId = null;
 let savedOnly = false;
 let page = 1;
@@ -217,7 +226,7 @@ $("#apply-form").addEventListener("submit", (event) => {
 
   const job = jobs.find((item) => String(item.id) === String(activeJobId));
   if (!job) return;
-  applications.unshift({ id: Date.now(), jobId: job.id, title: job.title, company: job.company, name: name.value.trim(), email: email.value.trim(), portfolio: link.value.trim(), resumeName: $("#resume-file").files[0]?.name || "Not attached", submittedAt: new Date().toLocaleString() });
+  applications.unshift({ id: Date.now(), jobId: job.id, title: job.title, company: job.company, submittedAt: new Date().toLocaleString() });
   writeStorage(STORAGE.applications, applications);
   notifications.unshift({ id: Date.now() + 1, title: "Demo application saved", detail: `Your local application for ${job.title} is in your profile history.`, read: false });
   writeStorage(STORAGE.notifications, notifications);
@@ -324,8 +333,8 @@ function renderProfile() {
       <button class="apply-submit" type="submit">Save profile & settings</button>
     </form>
     <h3 class="portal-subheading">My demo applications (${applications.length})</h3>
-    <div class="application-history">${applications.map((application) => `<article><strong>${escapeHTML(application.title)}</strong><p>${escapeHTML(application.company)} · ${escapeHTML(application.submittedAt)}</p><small>Applicant: ${escapeHTML(application.name)} · Resume: ${escapeHTML(application.resumeName)}</small></article>`).join("") || `<p class="portal-note">No demo applications have been submitted yet.</p>`}</div>
-    <p class="portal-note">Profile details and application history are stored in this browser only. No account is created.</p>`);
+    <div class="application-history">${applications.map((application) => `<article><strong>${escapeHTML(application.title)}</strong><p>${escapeHTML(application.company)} · ${escapeHTML(application.submittedAt)}</p><small>Local demo record — no applicant data saved.</small></article>`).join("") || `<p class="portal-note">No demo applications have been submitted yet.</p>`}</div>
+    <p class="portal-note">Profile settings and non-personal demo job history stay in this browser. No account is created.</p>`);
 }
 function renderNotifications() {
   const unread = notifications.filter((item) => !item.read).length;

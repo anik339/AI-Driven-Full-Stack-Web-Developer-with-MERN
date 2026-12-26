@@ -1,5 +1,7 @@
 # Module 05 — Claude Code and AI-Assisted Development
 
+[বাংলা revision and maintenance guide](../../FRONTEND-MASTERY-BN.md)
+
 This module introduces a careful workflow for using Claude Code as a coding assistant. The developer remains responsible for reviewing changes, testing behaviour and protecting project data.
 
 ## Start here
